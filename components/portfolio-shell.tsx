@@ -19,11 +19,6 @@ export default function PortfolioShell({ children, leaving = false, reading = fa
             <div>
               <Name className={styles.name}>Reid Slaughter</Name>
               <p className={styles.role}>Product Designer &amp; Design Engineer</p>
-              <ul className={styles.metrics}>
-                <li className={styles.metric}><span className={styles.num}>90%</span> faster support ticket resolution for API integration tickets</li>
-                <li className={styles.metric}><span className={styles.num}>2 weeks</span> to upgrade a customer, down from 6+ months</li>
-                <li className={styles.metric}><span className={styles.num}>4.4★</span> app store rating, <span className={styles.num}>5k+</span> downloads</li>
-              </ul>
               <nav className={styles.links} aria-label="Portfolio navigation">
                 <PortfolioLinks workHref={reading ? "/#work" : "#work"} />
                 <AnimatedLink className={styles.cta} href="mailto:reids@reidhslaughter.com"><Mail size={15} aria-hidden="true" />Reach Out</AnimatedLink>
