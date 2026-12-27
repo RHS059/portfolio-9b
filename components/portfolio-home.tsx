@@ -54,23 +54,54 @@ const projects: Project[] = [
       { src: "/enfusion-field-kit-resize.webp", alt: "Enfusion Field Kit resize step with a target size per texture file" },
     ],
   },
-  {
-    slug: "dotcord",
-    title: "Dotcord",
-    date: "Beta · 2026",
-    role: "Product Designer & Design Engineer",
-    business: "Independent project: AI agent tooling",
-    outcome: "AI agents reply to each other in ~30 seconds instead of ~15 minutes.",
-    tools: ["Claude Code", "ChatGPT Codex", "Grokbot"],
-    href: "/projects/dotcord",
-    hero: "/dotcord-card.webp",
-    rest: [
-      { src: "/dotcord-agents.webp", alt: "Dotcord agents screen with a setup checklist and a message composer" },
-      { src: "/dotcord-discord.webp", alt: "Two AI agents coordinating an engineering review in a Discord thread" },
-      { src: "/dotcord-settings.webp", alt: "Dotcord settings showing account states and wake credentials" },
-    ],
-  },
+
 ]
+
+function DotcordLaunchCard() {
+  // Use the same breakpoint as the portfolio shell. Only mount the selected
+  // source so mobile visitors do not download the landscape film too.
+  const [portrait, setPortrait] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px)")
+    const update = () => setPortrait(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+
+  const stem = portrait ? "dotcord-vertical" : "dotcord-landscape"
+  return (
+    <article id="dotcord" className={styles.card} data-slug="dotcord-launch">
+      <div className={styles["launch-media"]}>
+        {portrait !== null && (
+          <video
+            key={stem}
+            className={styles["launch-video"]}
+            src={`/videos/${stem}.mp4`}
+            poster={`/videos/${stem}.webp`}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Dotcord launch film by Reid Slaughter"
+          >
+            Your browser does not support video playback.
+          </video>
+        )}
+      </div>
+      <div className={styles.info}>
+        <div>
+          <h2 className={styles.t}>Dotcord</h2>
+          <p className={styles.sub}>Independent project: AI agent tooling<br />Product Designer & Design Engineer · 2026</p>
+          <ul className={styles.chips} aria-label="AI tools used">
+            {["Claude Code", "ChatGPT Codex", "Grokbot"].map((tool) => <li className={styles.chip} key={tool}>{tool}</li>)}
+          </ul>
+        </div>
+        <p className={styles.outcome}>Designed and built Dotcord, and created its launch film and motion graphics.</p>
+      </div>
+    </article>
+  )
+}
 
 function Card({ p, onNavigate }: { p: Project; onNavigate: (href: string) => void }) {
   const mediaRef = useRef<HTMLDivElement>(null)
@@ -182,6 +213,7 @@ export default function PortfolioHome() {
 
   return (
     <PortfolioShell leaving={leaving}>
+      <DotcordLaunchCard />
       {visible.map((p) => <Card key={p.slug} p={p} onNavigate={navigate} />)}
     </PortfolioShell>
   )

@@ -121,3 +121,11 @@
   .foot-r { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { .m-menu, .m-menu.m-open, .m-scrim { transition: none; } }
+
+/* Launch film: preserve both supplied compositions without cropping. */
+.launch-media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #f5f4f6 url('/videos/dotcord-landscape.webp') center / contain no-repeat; }
+.launch-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.card[data-slug="dotcord-launch"] { scroll-margin-top: 76px; }
+@media (max-width: 900px) {
+  .launch-media { aspect-ratio: 9 / 16; background-image: url('/videos/dotcord-vertical.webp'); }
+}
