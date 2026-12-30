@@ -1,25 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cat Find · 3D character</title><link rel="icon" href="./Cat-Find.svg">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#f5faff">
 <link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./agent.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf8f3;color:#131e39;font:20px/1.3 Grenze,Georgia,serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:15px}
+body{margin:0;background:#f5faff;color:#131e39;font:16px/1.3 "Cat Text",system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:15px}
 main{width:100%;text-align:center}
-h1{font:600 clamp(44px,8svh,80px)/1 "Grenze Gotisch",Georgia,serif;margin:0}
+h1{letter-spacing:-.065em;font:600 clamp(36px,6svh,60px)/1 "Cat Text",system-ui,sans-serif;margin:0}
 p{margin:5px 0 14px;color:#525766}
 [data-agent]{width:min(100%,66svh,640px);aspect-ratio:1;margin:auto}
 nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px;margin:auto}
-button,a{font:600 18px/1.1 Grenze,Georgia,serif;color:#292584;min-height:44px;touch-action:manipulation}
+button,a{font:600 15px/1.1 "Cat Text",system-ui,sans-serif;color:#203a60;min-height:44px;touch-action:manipulation}
 button{background:#fff;border:1px solid #c9c9dd;padding:7px 16px;border-radius:99px;cursor:pointer}
-button:first-child{background:#3736bb;color:white;border-color:#3736bb}
-button:hover{border-color:#3736bb}
+button:first-child{background:#173965;color:white;border-color:#173965}
+button:hover{border-color:#173965}
 a{display:inline-flex;align-items:center;margin-top:8px;text-underline-offset:4px}
 @media(max-width:470px){button{padding:6px 13px}nav{max-width:330px}}
 </style></head>
 <body><main><h1>Cat Find</h1><div data-agent></div>
 <p>Swipe to turn or use the arrow keys.</p>
-<nav aria-label="Model controls"><button data-spin>Spin 360°</button><button data-angle="0">Front</button><button data-angle="45">¾</button><button data-angle="90">Side</button><button data-angle="180">Back</button><button data-pause hidden>Pause</button></nav>
+<nav aria-label="Model controls"><button data-spin>Spin 360°</button><button data-angle="0">Front</button><button data-angle="45" aria-label="Three-quarter view">¾</button><button data-angle="90">Side</button><button data-angle="180">Back</button><button data-pause hidden>Pause</button></nav>
 <a href="/apps/cat-find">Try the library search ↗</a></main>
 <script src="./viewer.js"></script></body></html>

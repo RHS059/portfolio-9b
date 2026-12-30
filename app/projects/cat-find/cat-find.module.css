@@ -1,6 +1,5 @@
-@font-face{font-family:Grenze;src:url("/fonts/spine/Grenze.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:Grenze;src:url("/fonts/spine/Grenze-Italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Grenze Gotisch";src:url("/fonts/spine/GrenzeGotisch.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Cat Text";font-weight:400 500;src:url("/fonts/cat-find/DMSans_400Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Cat Text";font-weight:550 900;src:url("/fonts/cat-find/DMSans_700Bold.woff2") format("woff2");font-display:swap}
 .story { color: var(--cs-body); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; padding: 10px 0 35px; overflow-wrap: anywhere; }
 .story header, .story section { scroll-margin-top: 42px; }
 .story h1, .story h2, .story h3 { font-weight: 600; color: var(--cs-ink); text-wrap: balance; letter-spacing: -.04em; line-height: 1.1; margin: 0; }
@@ -33,16 +32,13 @@
 .endpoint code { display: block; user-select: all; font-size: 15px; color: var(--cs-accent); }
 @media(max-width: 630px) { .tryIt { display: flex; flex-direction: column-reverse; } .story section { margin-top: 40px; } .story blockquote { padding: 20px; } }
 
-.story{font-family:Grenze,Georgia,serif;font-size:clamp(19px,1.47vw,22px);letter-spacing:0;line-height:1.46}
-.story :is(h1,h2,h3,h4,h5,h6){font-family:"Grenze Gotisch",Georgia,serif;letter-spacing:-.012em;font-weight:600}
-.story h1{font-size:clamp(45px,5.1vw,76px)}
-.story h2{font-size:clamp(33px,3vw,46px)}
-.story h3{font-size:26px}
-.story blockquote{font-family:Grenze,Georgia,serif;letter-spacing:0}
-.kicker{display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.06em}
-.lede{font-size:clamp(22px,1.77vw,28px);letter-spacing:0}
-.links,.tryIt{font-size:19px}.story .role,.compare small,.compare figcaption{font-size:16px}
-.model{margin:24px 0;display:grid;align-items:center;grid-template-columns:42% 1fr;gap:22px;background:#faf8f3;border:1px solid #dbd9d3;border-radius:17px;padding:20px}
+
+.story{font-family:"Cat Text",system-ui,sans-serif}
+.story :is(h1,h2,h3,h4,h5,h6){font-family:inherit;letter-spacing:-.044em;font-weight:650}
+.story blockquote{font-family:inherit;letter-spacing:-.025em;background:#edf5ff;color:#173d70}
+.kicker{display:flex;align-items:center;gap:7px;letter-spacing:.045em}
+.compare .match{background:#eff9f6;border-color:#92cfbd;color:#08614d}
+.model{margin:24px 0;display:grid;align-items:center;grid-template-columns:42% 1fr;gap:22px;background:#f2f8ff;border:1px solid #dce6f2;border-radius:17px;padding:20px}
 .model img{width:100%;height:auto}
-.model figcaption{font-size:19px;line-height:1.33}
+.model figcaption{font-size:16px;line-height:1.44}
 @media(max-width:600px){.model{grid-template-columns:1fr;gap:0}.model img{max-width:260px;justify-self:center}}

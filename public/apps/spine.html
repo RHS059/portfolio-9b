@@ -1,94 +1,160 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9f7f1"><title>Cat Find · Find your edition nearby</title>
-<meta name="description" content="An independent library search prototype by Reid Slaughter. Identify a book, find libraries within five miles and check the catalog with Cat Find’s read-only MCP tools.">
-<link rel="icon" href="/cat-find/Cat-Find.svg"><link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find"><link rel="stylesheet" href="/cat-find/fonts.css"><link rel="stylesheet" href="/cat-find/agent.css"><style>
-*{box-sizing:border-box} :root{--paper:#f9f7f1;--ink:#1d2037;--blue:#3736bb;--muted:#646373;--line:#dbd9d3;--green:#146041;--accent:#fc6838;--serif:Georgia,'Times New Roman',serif}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Grenze,Georgia,serif;letter-spacing:-.025em}
-h1,h2,h3,p,figure{margin:0}a,button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}a{text-underline-offset:3px}a,button,select{cursor:pointer}button{background:none;border:0;padding:0}button:disabled{opacity:.55;cursor:default}button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e57036;outline-offset:3px}button:active{transform:translateY(1px)}
-nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1230px;width:92%;margin:auto;padding:20px 0;border-bottom:1px solid var(--line)}nav button,.flex,.pill,.primary,.back,.minor{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.logo{font:bold 34px/1 var(--serif);letter-spacing:-2px;color:var(--blue)}.navtools{display:flex;gap:20px;font-size:15px;font-weight:600}.navtools button,.back,.minor{min-height:44px}.navtools button:hover,.active,.minor,.back{color:var(--blue)}
-.badge{background:#e5e2fa;color:#332da3;border-radius:50px;min-width:23px;padding:2px 7px;font-size:13px}.ico{width:1.3em;height:1.3em;flex-shrink:0}main{width:min(92%,1080px);margin:auto;min-height:calc(100svh - 185px);padding:18px 0 52px}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.055em;text-wrap:balance}h1{font-size:clamp(43px,5.3vw,77px)}h1 i,h2 i{color:var(--blue);font-weight:400}h2{font-size:clamp(30px,3.1vw,44px)}h3{font-size:20px;line-height:1.18;letter-spacing:-.045em}.muted,small{color:var(--muted)}.small,small{font-size:14px}.over{font-weight:700;font-size:11px;color:var(--blue);letter-spacing:.13em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center;min-height:470px;padding:36px 0}.hero h1{margin:12px 0 14px}.hero p{font-size:18px;line-height:1.45;max-width:470px}.fan{position:relative;isolation:isolate;height:370px;display:grid;place-items:center;pointer-events:none}.cover{aspect-ratio:2/3;display:block;position:relative;flex-shrink:0;width:100%;border-radius:2px 4px 4px 2px;box-shadow:0 1px 1px #2d232735,0 5px 9px -4px #21191d38,0 10px 24px -12px #21191d40;overflow:hidden}
-.cover svg{display:block;width:100%;height:100%}.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0003,transparent 2%,#fff3 3%,#0002 4.8%,#fff1 6.5%,transparent 14%,#ffffff09 90%,#0001)}
-.fan .cover{position:absolute;width:48%;max-width:231px;box-shadow:-7px 6px 16px #18162b22,2px 22px 30px -16px #26243c66;transform:rotate(-18deg) translate(-41%,-4%);animation:lift .6s ease-out}.fan .cover:nth-child(2){transform:rotate(18deg) translate(41%,-5%)}.fan .cover:nth-child(3){transform:rotate(-3deg) translate(-2%,-4%)}
-@keyframes lift{from{opacity:.15;translate:0 14px}}.search{display:flex;gap:8px;align-items:center;padding:9px 10px 9px 19px;background:white;border:1px solid #c8c6d7;border-radius:18px;box-shadow:0 7px 18px -9px #241a4225;color:var(--blue)}.search:focus-within{outline:2px solid var(--blue);outline-offset:2px}.hero .search{margin:27px 0 13px}.search textarea{flex:1;resize:none;min-width:0;max-height:112px;outline:none;border:0;display:block;line-height:24px;min-height:24px;overflow:auto;padding:0;color:var(--ink);font-size:17px;background:white}.search button,.primary{border-radius:12px;background:var(--blue);color:#fff;min-height:46px;min-width:46px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}.primary{padding:12px 21px}.search button:hover,.primary:hover{background:#262481}.suggestions{display:flex;gap:5px;align-items:flex-start;flex-wrap:wrap}.suggestions button{color:var(--blue);font-size:14px;text-align:left;padding:8px 6px}.suggestions button:hover,.minor:hover,.back:hover{text-decoration:underline}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.shelf{border-top:1px solid var(--line);padding-top:23px;margin-top:10px}.shelf .row{margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px clamp(15px,2.8vw,44px)}.book{text-align:left;align-self:start;display:grid;gap:5px}.book b{line-height:1.22;letter-spacing:-.035em}.book .cover{transition:transform .22s;margin-bottom:9px}.book:hover .cover{transform:translateY(-5px)}.book small{line-height:1.2}.note{background:#eeebe3;color:#545368;border-radius:14px;padding:15px 18px;font-size:14px;margin-top:23px}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
-.sub{max-width:812px;margin:auto}.sub h1{font-size:clamp(36px,4vw,54px);margin:12px 0}.back{font-weight:600;font-size:15px}.sub>.search{margin-top:10px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 28px}.pill,.filters select{border:1px solid #cfcce4;color:#34319e;background:#efedff;border-radius:30px;padding:10px 13px;font-size:14px;font-weight:600;min-height:44px}.filters select{padding-right:5px;max-width:48%}.filters .minor{font-size:14px}.result{border:1px solid var(--line);background:#fffefa;display:flex;gap:24px;padding:24px;margin:16px 0;border-radius:19px;align-items:center;text-align:left;width:100%}.result:hover,.edition:hover,.branch:hover{border-color:var(--blue)}.result .cover{width:22%;max-width:138px}.result .body{flex:1;display:grid;gap:8px}.result h2{font-size:clamp(29px,4vw,42px)}.reason{font-size:16px;line-height:1.45;color:#515063}.go{display:inline-flex;gap:8px;font-size:15px;font-weight:600;color:var(--blue);align-items:center;margin-top:7px}.results-title{margin:20px 0 8px}.results-title h2{font-size:30px}.intro{display:flex;align-items:center;gap:25px;padding:18px 0 28px;border-bottom:1px solid var(--line);margin-bottom:24px}.intro .cover{width:25%;max-width:164px}.intro h1{margin:7px 0 5px}.intro p{margin-top:10px}.edition,.branch{width:100%;display:flex;align-items:center;text-align:left;gap:14px;padding:18px 16px;border:1px solid var(--line);border-radius:14px;background:#fffefa;margin-top:10px}.grow{flex:1}.grow b,.grow small{display:block}.edition .symbol,.branch .symbol{background:#ebe9ff;width:46px;height:46px;color:var(--blue);display:grid;place-items:center;border-radius:50%}.count{color:var(--green);font-size:14px;font-weight:600}.new{color:var(--blue)}.empty{padding:24px 0}.save{margin-top:24px;width:100%}.saved{background:#e1f3ea;color:var(--green)}.saved:hover{background:#d3ebdf}.live{padding:22px 0;margin-top:24px;border-top:1px solid var(--line)}.live a{color:var(--blue);display:block;padding:9px 0}.live a small{display:block}.live p{font-size:14px;color:var(--muted)}.live h3{margin-bottom:6px}.live .minor{font-weight:600}.savedRow{border-bottom:1px solid var(--line);padding:18px 0}.savedRow .row{margin-top:8px}.savedRow button{text-align:left}.savedRow .cover{width:76px}.savedRow .flex{gap:18px}.savedRow small{display:block;margin-top:5px}
-footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:13px;flex-wrap:wrap}#alert{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--ink);padding:11px 18px;color:white;border-radius:14px;width:max-content;max-width:90%;z-index:4}#alert:empty{display:none}
-@media(max-width:780px){.hero{grid-template-columns:1fr;gap:14px;min-height:0;padding:4px 0 24px}.fan{order:-1;height:185px}.fan .cover{width:107px}.grid{grid-template-columns:repeat(4,1fr)}.hero h1{max-width:510px}.hero p{font-size:16px}.hero .search{margin-top:19px}.navtools{gap:14px}main,nav,footer{width:90%}nav{padding:9px 0}.logo{font-size:30px}.navtools button{font-size:14px}.result{gap:15px;padding:17px}.result .cover{width:25%}.intro{gap:18px}.intro .cover{width:27%}}
-@media(max-width:530px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.book{font-size:14px}.book small{font-size:12px}.navtools button:first-child{display:none}.navtools .ico{width:20px}.navtools{gap:12px}main{padding-top:10px}.hero h1{font-size:clamp(39px,11.7vw,54px);margin:7px 0 12px}.hero .search{margin-bottom:6px}.search{padding:8px 8px 8px 12px;gap:8px}.search textarea{font-size:16px}.suggestions button{padding:6px 3px;font-size:13px;min-height:40px}.shelf{padding-top:14px;margin-top:1px}.shelf .row{margin-bottom:14px}.row h2{font-size:27px}.minor{font-size:14px}.result{align-items:flex-start}.reason{font-size:14px}.result .body{gap:6px}.result .cover{width:29%;margin-top:3px}.go{font-size:14px}.filters{gap:6px;margin-bottom:20px}.filters select{font-size:14px;padding-left:9px}.branch,.edition{padding:15px 12px;gap:10px}.branch .symbol,.edition .symbol{width:39px;height:39px}.branch small,.edition small,.count{font-size:13px}.intro{padding-top:10px;margin-bottom:17px;padding-bottom:20px}.intro h1{font-size:35px}.intro p{font-size:14px}.sub h2{font-size:30px}.navtools button{gap:6px}.note{margin-top:15px;padding:13px}.fan{height:169px}.fan .cover{width:98px}.results-title h2{font-size:28px}}
-@media(max-width:360px){.edition .symbol,.branch .symbol{display:none}.navtools{gap:8px}.logo{font-size:26px}.hero h1{font-size:37px}.filters select{max-width:48%}.result{padding:12px;gap:11px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-main, input, form, .hero>*, .sub, .body, .grow{min-width:0}
-main{overflow-wrap:anywhere}.hero h1{max-width:550px}.hero p{max-width:510px}.hero .search{margin-bottom:0}.search input{flex:1;outline:none;border:none;background:transparent;color:var(--ink);font-size:17px;line-height:28px;width:100%}
-.navtools button:first-child{display:inline-flex}.navtools{align-items:center}#saved{color:var(--blue)}
-.place{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 14px;color:var(--blue)}
-.place select,.place input{border:1px solid #c8c6d7;border-radius:10px;background:#fffefa;max-width:100%;padding:10px;min-height:44px}.place input{width:118px;color:var(--ink)}
-.try{margin-top:14px;display:inline-flex;align-items:center;text-align:left;font-weight:600;color:var(--blue);gap:8px;min-height:44px}.try:hover{text-decoration:underline}.case{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;border-block:1px solid var(--line);padding:26px 0;align-items:center}.case p{margin:6px 0 4px}.case button{border:1px solid #ccc9f9;background:#efedff;border-radius:16px;padding:20px;text-align:left;color:var(--blue);font:24px/1.25 var(--serif);letter-spacing:-.03em;transition:background .2s}.case button:hover{background:#e5e1ff}.case .go{display:flex;font:600 14px/1.4 Grenze,Georgia,serif}.case h2{font-size:32px}
-.sub h2{font-size:clamp(28px,3vw,36px)}.sub>.over{margin-top:20px}.sub .primary{text-decoration:none;text-align:center}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:15px}.actions .minor,.minor{font-weight:600;min-height:44px}.sub .intro{padding-top:22px}.intro .cover{width:20%}
-.sub .branch{padding:20px;flex-wrap:wrap;gap:14px}.branch .grow{flex-basis:60%}.branch b{font-size:18px;line-height:1.25}.branch small{margin-top:6px}.branch.hit{border:1px solid var(--blue);background:#efedff}.hit small{color:#3831a8}.distance{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
-.info{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}.info h2{margin:7px 0 10px}.info p+p{margin-top:6px}.info h3{margin:10px 0}.info p,.sub .reason{max-width:640px}.copy{font:15px/1.4 monospace;border:1px solid var(--line);border-radius:10px;background:#fffefa;display:block;margin-top:10px;user-select:all;padding:12px 15px}.sub label{font-size:14px;font-weight:600}.filters{margin:16px 0}.filters .pill[aria-pressed=true]{background:var(--blue);color:white}.filters .pill[aria-pressed=false]{background:transparent}.sub .note a{color:var(--blue)}.sub code{letter-spacing:-.035em}.sub .row{flex-wrap:wrap}.sub .meta{margin-top:14px}.sub .space{margin-top:24px}#alert{pointer-events:none}.spin{height:34px;width:34px;border-radius:50%;border:3px solid #ccc9f9;border-top-color:var(--blue);animation:spin .9s linear infinite;margin-top:32px}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:780px){.case{grid-template-columns:1fr;gap:12px;padding:20px 0}.case h2{font-size:27px}.case button{font-size:21px}.hero .fan{height:158px}.hero .fan .cover{width:91px}.info{padding:17px}.sub .branch{padding:15px;gap:9px}.sub .branch b{font-size:16px}.branch .grow{flex-basis:53%}.try{margin-top:6px;font-size:15px}.place{margin:8px 0 12px}.place select{max-width:calc(100% - 31px)}.search input{font-size:16px}.distance{font-size:14px}.sub .intro h1{font-size:32px}.sub .intro{gap:15px}.intro .cover{width:23%}}
-@media(max-width:420px){#saved .ico{display:none}.logo{font-size:28px;gap:4px}.logo svg{width:26px}.navtools button{font-size:13px}.badge{min-width:18px;padding:2px 5px}.hero h1{font-size:40px}.sub .info a.primary{width:100%}.case .go{font-size:13px}}
-:root{--serif:"Grenze Gotisch",Georgia,serif}
-body{font:19px/1.42 Grenze,Georgia,serif;letter-spacing:0}
-h1,h2,h3,h4,h5,h6,.logo,.row h2,.sub h1,.intro h1,.hero h1,.case h2,.sub h2,.sub .branch b{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.04}
-.hero h1{font-size:clamp(55px,5.8vw,84px);max-width:13ch;text-wrap:balance}
-.hero h1 i{font-style:normal;font-weight:600}
-.logo{font-size:39px;gap:7px;color:var(--ink);white-space:nowrap}
-.logo img{width:48px;height:auto}.navtools{font-size:18px}.navtools button{white-space:nowrap}
-.over{font-size:14px;letter-spacing:.105em}.hero p{font-size:22px;line-height:1.32;max-width:475px}
-.hero .search{margin:23px 0 14px}.search input{font-size:21px}.place{font-size:18px}
-.case button{font:400 26px/1.24 Grenze,Georgia,serif;letter-spacing:0}.case .go{font:600 17px/1.4 Grenze,Georgia,serif}
-.small,small,footer,.reason,.sub .reason,.sub label,.note,.note summary,.minor,.try,.filters .pill,.pill,.sub .back{font-size:17px;letter-spacing:0}
-.sub .branch b{font-size:24px}.sub .branch small{font-size:16px}.sub .muted{letter-spacing:0}
-.sub .info h3{font-size:26px;letter-spacing:.02em}
-.character{display:flex;flex-direction:column;align-items:center}
-.character [data-agent]{width:min(100%,466px);aspect-ratio:1}
-.view-controls{display:flex;gap:22px;color:var(--blue);font-size:17px;margin-top:-16px;position:relative;align-items:center}
-.view-controls a,.view-controls button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:550}.view-controls button[hidden]{display:none}
-.view-controls a:hover,.view-controls button:hover{text-decoration:underline}
-.agent-message{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:#e9f4fd;color:#202c4b;border-radius:18px;margin:15px 0;font-size:19px;line-height:1.3}.agent-message p{margin:0}
-@media(max-width:780px){
- .hero{gap:4px}.character{order:-1}.character [data-agent]{width:clamp(172px,28svh,252px)}
- .view-controls{margin-top:-16px;font-size:16px;gap:16px}
- .hero h1{font-size:clamp(39px,9.6vw,58px);max-width:none;margin:4px 0 10px}
- .hero p{font-size:19px}.hero .search{margin:17px 0 8px}.search input{font-size:18px}
- .navtools{gap:12px}.navtools button{font-size:16px}.logo{font-size:31px;gap:4px}.logo img{width:39px}
- .place,.try,.case .go,.distance,.sub .reason{font-size:16px}.sub .branch b{font-size:21px}.sub .branch small{font-size:16px}
- .over{font-size:13px}.case button{font-size:22px}.agent-message{font-size:17px;gap:6px}.agent-message [data-mini]{width:60px}
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Cat Find · Your library assistant</title>
+<meta name="theme-color" content="#f7faff">
+<meta name="description" content="Find the edition on your reading list and check libraries within five miles. An independent project by Reid Slaughter.">
+<link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find">
+<link rel="icon" href="/cat-find/Cat-Find.svg">
+<link rel="stylesheet" href="/cat-find/fonts.css"><link rel="stylesheet" href="/cat-find/agent.css">
+<style>:root{--ink:#132141;--muted:#566683;--blue:#145cb2;--line:#d9e3f1;--white:#fff;--font:"Cat Text",system-ui,sans-serif;--width:740px;--gutter:clamp(16px,4vw,44px)}
+*{box-sizing:border-box}
+[hidden],#motion{display:none!important}
+body,h1,h2,h3,p{margin:0}
+html{background:#f7faff;color:var(--ink)}
+body{font:400 16px/1.5 var(--font);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse 55% 53% at 50% 42%,#e1f2ff 0%,#e8f4ffab 50%,transparent 100%),linear-gradient(173deg,#f7faff,#f9fbff 76%,#fff);-webkit-font-smoothing:antialiased}
+body.started{background:linear-gradient(#f7fbff,#fcfdff 24%)}
+h1,h2,h3,h4,h5,h6,button,input,textarea,a,select{font-family:var(--font)}
+button,a,input,textarea{color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation}
+a{color:var(--blue);text-underline-offset:4px}
+button{display:inline-flex;align-items:center;justify-content:center;text-align:left;background:none;cursor:pointer;gap:8px;border:0;padding:0;min-height:44px}
+button:disabled{cursor:default}button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid #4281cc;outline-offset:3px}
+svg{width:20px;height:20px;flex:none;display:block}
+header,nav,.tools,.sheet-top,#foot,#starters,.actions,.row{display:flex;align-items:center}
+header{justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 10px;flex-shrink:0}
+#brand{font-size:24px;font-weight:700;letter-spacing:-.06em;gap:8px}
+#brand img{display:block;width:43px;height:auto}
+nav{gap:5px}.icon{width:44px;border-radius:50%;color:#334969;position:relative}.icon svg{width:21px;height:21px}
+#shelf.full:after{content:"";position:absolute;top:9px;right:10px;background:#218fe0;width:7px;height:7px;border-radius:50%;border:2px solid white}
+main{width:100%;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0 var(--gutter);overscroll-behavior:contain}
+#welcome{margin-top:auto;text-align:center;flex-shrink:0}
+#portrait{width:clamp(168px,27svh,272px);margin:0 auto -4px;aspect-ratio:1}
+h1{font-size:clamp(32px,3.6vw,53px);letter-spacing:-.056em;line-height:1.1;font-weight:600;text-wrap:balance}
+#dock{width:min(100%,var(--width));margin:32px auto auto;flex:none;padding-bottom:max(25px,5vh)}
+#compose{background:white;box-shadow:0 12px 32px -13px #31589934,0 3px 6px #28436907;border:1px solid #d4e1f0;border-radius:28px;padding:18px 17px 13px;transition:border-color .2s,box-shadow .2s}
+#compose:focus-within{border-color:#8bb4e9;box-shadow:0 0 0 3px #82bfff29,0 13px 38px -12px #3158992a}
+#q{width:100%;resize:none;display:block;padding:1px 5px 6px;min-height:63px;max-height:136px;font-size:18px;line-height:1.42;outline:none;border:0;letter-spacing:-.018em;background:none;overflow:auto;touch-action:auto}
+#q::placeholder{opacity:1;color:#687996}
+.tools{gap:5px;justify-content:flex-start}
+.tools button{font-size:14px;font-weight:500;letter-spacing:-.015em;color:#405673;padding:0 10px;border-radius:16px;white-space:nowrap}
+.tools svg{width:17px;height:17px}.tools button:first-child{margin-left:-4px;min-width:0;max-width:62%}
+#where span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tools #send,.tools #stop{background:var(--ink);color:white;margin-left:auto;padding:0;width:44px;height:44px;border-radius:50%;flex:none}
+.tools #send:disabled{background:#e6effa;color:#6f87a5}
+.tools #send svg,.tools #stop svg{width:23px;height:23px}
+#starters{margin:21px auto 0;gap:10px;justify-content:center;flex-wrap:wrap}
+#starters button,.pill{font-size:14px;line-height:1.3;font-weight:500;padding:9px 16px;border:1px solid var(--line);background:#ffffffc9;border-radius:24px;color:#304562;letter-spacing:-.012em}
+#starters svg{width:17px;height:17px;color:#38689c}
+#foot{justify-content:center;gap:10px;color:var(--muted);font-size:13px;margin-top:18px}
+.started #chat{overflow:hidden}
+.started #dock{margin:0 auto;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.started #compose{padding:13px 14px 10px;border-radius:23px}
+.started #q{min-height:36px;height:36px;font-size:16px}
+.started #foot,.started #starters,.started #welcome{display:none}
+#history{flex:1;overflow:auto;overscroll-behavior:contain;width:min(calc(var(--width) + 24px),100% + 24px);min-height:0;padding:12px 12px 15px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#c7d8ee transparent}
+.me{width:fit-content;margin:16px 0 28px auto;padding:12px 17px;max-width:83%;background:#e6f0ff;border-radius:22px 22px 5px 22px;overflow-wrap:anywhere;white-space:pre-line}
+.turn{position:relative;display:grid;grid-template-columns:53px minmax(0,1fr);gap:11px;margin:0 0 26px;align-items:start;letter-spacing:-.012em}
+.turn .speech{margin-top:10px;min-width:0;overflow-wrap:anywhere}
+.turn .avatar{width:53px;height:53px;position:relative}
+.avatar img{width:100%;height:auto}.avatar [data-mini]{width:100%;margin:0}
+.turn strong{font-weight:600}.turn p+p,.turn details{margin-top:10px}
+.pending{color:var(--muted)}.pending:after{content:"…";animation:breathe 1s infinite alternate}
+@keyframes breathe{to{opacity:0}}
+.actions{gap:9px;flex-wrap:wrap;margin-top:13px}
+button.pill,a.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;min-height:44px}
+.pill svg{width:17px;height:17px}.pill.solid{color:#fff;background:#18376a;border-color:#18376a}
+.row,.card,.item{border:1px solid var(--line);border-radius:19px;background:#fff;text-align:left;width:100%;padding:15px;margin-top:12px;gap:12px}
+.row{justify-content:space-between}.row b,.row span,.row small,.item span,.card span{display:block}
+.row b,.item b,h3{font-size:17px;line-height:1.3;letter-spacing:-.024em;font-weight:600}
+small,.fine,.item span,.card span{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+.fine{display:block;margin-top:14px}.row .dist{white-space:nowrap;font-weight:500;font-size:14px}
+.row.hit{background:#eff9f6;border-color:#b4dfd0}.row.hit small{color:#07614c}
+.card p{font-size:15px}.card h3{margin-bottom:8px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--blue);padding:8px 0}
+dialog{border:1px solid var(--line);padding:20px 24px 27px;border-radius:26px;max-height:86dvh;color:var(--ink);width:min(94%,455px);background:white;box-shadow:0 25px 90px #17274e22}
+dialog::backdrop{background:#152a4747;backdrop-filter:blur(4px)}
+.sheet-top{justify-content:space-between;margin-bottom:12px}
+h2{font-size:26px;letter-spacing:-.035em;line-height:1.12;font-weight:600}
+#inside{font-size:15px}#inside p{margin:10px 0 14px;color:#425572}#inside a.pill{margin:2px 0 5px}
+.menu{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:13px;min-height:51px;padding:10px 6px;text-decoration:none;border-top:1px solid #e5ebf5;font-weight:500;color:var(--ink)}
+.menu svg{color:#3263a1}.menu span{margin-left:auto;color:var(--muted);font-size:13px}
+#zipForm{display:flex;gap:12px;margin:14px 0 20px}
+input,code{font:inherit;padding:12px;border:1px solid var(--line);background:#f7faff;display:block;border-radius:12px;width:100%;overflow-wrap:anywhere;font-size:16px;min-width:0}
+code{user-select:all;font-size:14px}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:white;background:#132141;border-radius:35px;pointer-events:none;font-size:14px;max-width:90%;padding:12px 19px;text-align:center}#notice:empty{display:none}
+@media(hover:hover){
+.icon:hover,.tools button:not([disabled]):hover,.menu:hover{background:#e8f0fa}
+#starters button:hover,.row:hover,.pill:not(.solid):hover{border-color:#9fbce0;background:#f0f7ff}
+.pill.solid:hover,.tools #send:enabled:hover{background:#245594}
+#foot button:hover{color:var(--blue);text-decoration:underline}}
+@media(max-width:620px){
+body{background:radial-gradient(ellipse 95% 54% at 50% 34%,#e0f2ff,transparent),linear-gradient(#f5faff,#fff);font-size:16px}
+header{padding:calc(6px + env(safe-area-inset-top)) 12px 6px 16px}
+#brand{font-size:21px;gap:6px}#brand img{width:35px}nav{gap:0}.icon{width:41px}
+#portrait{width:clamp(144px,28svh,232px)}
+h1{font-size:clamp(27px,7.4vw,39px);letter-spacing:-.05em}
+#dock{margin-top:auto;display:flex;flex-direction:column;padding:18px 0 max(6px,env(safe-area-inset-bottom))}
+#starters{order:-1;gap:7px;margin:0 0 13px;flex-wrap:nowrap;overflow:auto;justify-content:flex-start;width:calc(100% + 2 * var(--gutter));margin-left:calc(-1 * var(--gutter));padding:4px var(--gutter);scrollbar-width:none}
+#starters button{flex:none;font-size:13px;padding:8px 13px;gap:6px}
+#q{font-size:16px;min-height:60px;padding:2px 3px 6px}
+#compose{padding:14px 12px 10px;border-radius:23px}.tools button{font-size:13px;padding:0 6px;gap:6px}.tools{gap:1px}
+#foot{margin:0;font-size:12px}#foot button{min-height:39px}
+.turn{grid-template-columns:37px minmax(0,1fr);gap:7px;margin-bottom:16px}
+.turn .avatar{width:37px;height:37px}.turn .speech{margin-top:5px}
+.me{font-size:15px;margin-bottom:18px}
+.row,.card,.item{padding:13px;border-radius:15px}.row b,.item b,h3{font-size:16px}.row{gap:8px}
+.started #dock{padding:5px 0 max(9px,env(safe-area-inset-bottom))}.started #compose{padding:9px 10px 6px}.started #q{min-height:31px;height:31px}
+dialog{padding:14px 18px 23px}
 }
-@media(max-width:380px){.logo{font-size:26px}.logo img{width:32px}.navtools{gap:9px}.navtools button{font-size:15px}.place select{padding:8px}.hero h1{font-size:37px}}
+@media(max-height:560px){#portrait{width:115px}#dock{margin-top:13px;padding-bottom:8px}#foot{display:none}#starters{margin-block:5px}#welcome{margin-top:0}#chat:focus-within #welcome{display:none}#chat:focus-within #dock{margin-block:auto}header{padding-block:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
-<body><nav aria-label="Primary"><button class="logo" data-action="home" aria-label="Cat Find home"><img src="/cat-find/Cat-Find.svg" alt="" width="48" height="39">Cat Find</button><div class="navtools"><button data-action="connect">Connect MCP</button><button data-action="shelf" id="saved"></button></div></nav>
-<main id="main" tabindex="-1" style="outline:0"></main><footer><span>Independent prototype by <a href="/projects/cat-find" target="_top">Reid Slaughter</a></span><span>Books via <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a> · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span></footer><div id="alert" role="status"></div>
-<script>
-"use strict"
-const normanCover="<span class=\"cover\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 300\"> \n<defs><g id=\"petal\"><ellipse cx=\"0\" cy=\"-32\" rx=\"15\" ry=\"39\" fill=\"none\" stroke=\"#FFF8DD\" stroke-width=\"1.8\"/></g></defs>\n<rect width=\"200\" height=\"300\" fill=\"#3937BB\"/>\n<g fill=\"#FFFAE3\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" letter-spacing=\"-1.1\">\n<text x=\"100\" y=\"33\">The Design of</text><text x=\"100\" y=\"58\">Everyday Things</text></g>\n<g transform=\"translate(100,160)\"><circle r=\"78\" fill=\"#ff6b39\"/>\n<use href=\"#petal\" transform=\"rotate(0)\"/><use href=\"#petal\" transform=\"rotate(15)\"/><use href=\"#petal\" transform=\"rotate(30)\"/><use href=\"#petal\" transform=\"rotate(45)\"/><use href=\"#petal\" transform=\"rotate(60)\"/><use href=\"#petal\" transform=\"rotate(75)\"/><use href=\"#petal\" transform=\"rotate(90)\"/><use href=\"#petal\" transform=\"rotate(105)\"/><use href=\"#petal\" transform=\"rotate(120)\"/><use href=\"#petal\" transform=\"rotate(135)\"/><use href=\"#petal\" transform=\"rotate(150)\"/><use href=\"#petal\" transform=\"rotate(165)\"/><use href=\"#petal\" transform=\"rotate(180)\"/><use href=\"#petal\" transform=\"rotate(195)\"/><use href=\"#petal\" transform=\"rotate(210)\"/><use href=\"#petal\" transform=\"rotate(225)\"/><use href=\"#petal\" transform=\"rotate(240)\"/><use href=\"#petal\" transform=\"rotate(255)\"/><use href=\"#petal\" transform=\"rotate(270)\"/><use href=\"#petal\" transform=\"rotate(285)\"/><use href=\"#petal\" transform=\"rotate(300)\"/><use href=\"#petal\" transform=\"rotate(315)\"/><use href=\"#petal\" transform=\"rotate(330)\"/><use href=\"#petal\" transform=\"rotate(345)\"/>\n<circle r=\"13\" fill=\"#3937BB\"/></g>\n<text fill=\"#fffadd\" font-family=\"Arial,sans-serif\" font-size=\"11\" x=\"100\" y=\"279\" text-anchor=\"middle\" letter-spacing=\"1.4\">DON NORMAN</text></svg>\n</span>"
-const main=document.querySelector('main'),saved=document.querySelector('#saved'),toast=document.querySelector('#alert')
-const icons={search:'<circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/>',go:'<path d="M4 12h16m-7-7 7 7-7 7"/>',back:'<path d="M20 12H4m7-7-7 7 7 7"/>',mark:'<path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/>',print:'<path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>',audio:'<path d="M3 15v-3a9 9 0 1 1 18 0v3M3 13h4v8H5q-2 0-2-2ZM21 13h-4v8h2q2 0 2-2Z"/>',ebook:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',loc:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',check:'<path d="m4 12 5 5L20 6"/>',arrow:'<path d="M5 19 19 5M5 5h14v14"/>'}
-function ico(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">'+icons[k]+'</svg>'}
-const escapeHTML=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-
-const e=escapeHTML, ENDPOINT='https://www.reidhslaughter.com/api/cat-find/mcp', ISBN='9780465050659'
-const places=[['tamu','Texas A&M · Student Center'],['cedar','Cedar Rapids · Downtown'],['zip','Enter a US ZIP code'],['device','Use my location']]
-let q='',place='tamu',zip='',radius=5,editions,book,results,library,shelf=[],serial=0,ready,job=0,timer,view='home',originView='home',lastError
-try{shelf=JSON.parse(localStorage.getItem('spine.notes.v2')||'[]');if(!Array.isArray(shelf))shelf=[]}catch{}
-function say(t){toast.textContent=t;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2600)}
-function badge(){saved.innerHTML=ico('mark')+'Saved <span class="badge">'+shelf.length+'</span>'}
-function link(href,label,css='minor'){
- if(!href||!/^https:\/\/[a-zA-Z0-9.-]+\//.test(href))return ''
- return `<a href="${e(href)}" target="_blank" rel="noopener noreferrer" class="${css}">${e(label)} ${ico('arrow')}</a>`
-}
-function btn(action,label,css='minor',index=''){return `<button class="${css}" type="button" data-action="${action}" data-i="${index}">${label}</button>`}
-function back(action='home',label='New search'){return btn(action,ico('back')+label,'back')}
-function show(page,html,keep=false){
- job++;view=page;badge()
- main.innerHTML=page==='home'?html:'<section class="sub">'+html+'</section>'
- window.placeCat?.(page)
- if(!keep){window.scrollTo(0,0);main.focus({preventScroll:true})}
-}
+<body>
+<header>
+  <button id="brand" data-do="reset" aria-label="Cat Find, new chat"><img alt="" width="40" height="32" src="/cat-find/Cat-Find.svg">Cat Find</button>
+  <nav>
+    <button data-do="reset" title="New chat" aria-label="New chat" class="icon" data-icon="new"></button>
+    <button data-do="shelf" title="Saved visits" aria-label="Saved visits" class="icon" data-icon="save" id="shelf"></button>
+    <button data-do="more" title="Settings and MCP" aria-label="Settings and MCP" class="icon" data-icon="more"></button>
+  </nav>
+</header>
+<main id="chat">
+  <section id="welcome">
+    <div id="portrait"><div data-agent></div></div>
+    <h1>What can I help you find?</h1>
+  </section>
+  <section id="history" aria-label="Conversation" role="log" aria-live="polite" aria-relevant="additions" hidden></section>
+  <section id="dock">
+    <form id="compose">
+      <textarea id="q" aria-label="Message Cat Find" rows="2" maxlength="420" placeholder="Ask about a book, paste a citation or enter an ISBN…" required></textarea>
+      <div class="tools">
+        <button type="button" id="where" data-do="place"></button>
+        <button type="button" id="range" data-do="range"></button>
+        <button type="submit" id="send" data-icon="send" disabled aria-label="Send message"></button>
+        <button type="button" id="stop" data-do="stop" data-icon="stop" hidden aria-label="Stop searching"></button>
+      </div>
+    </form>
+    <div id="starters">
+      <button data-do="example"><span data-icon="book"></span>Try a reading list</button>
+      <button data-do="isbn"><span data-icon="isbn"></span>Check an ISBN</button>
+      <button data-do="libraries"><span data-icon="pin"></span>Libraries nearby</button>
+    </div>
+    <p id="foot"><button data-do="more">How Cat Find works</button><span>·</span><button data-do="connect">Connect via MCP</button></p>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title"></h2><button data-do="close" aria-label="Close" class="icon" data-icon="close"></button></div><div id="inside"></div></dialog>
+<div id="notice" role="status"></div>
+<button data-pause hidden id="motion"></button>
+<script>'use strict'
+const $=s=>document.querySelector(s), box=$('#q'), log=$('#history'), dlg=$('#sheet'),inside=$('#inside')
+const e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const paths={new:'M21 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6 M10 14l1-4 8-8 3 3-8 8z',save:'M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z',more:'M4 12h.1M12 12h.1M20 12h.1',send:'M12 20V4m-7 7 7-7 7 7',stop:'M6 6h12v12H6z',pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',down:'M7 10l5 5 5-5',book:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14',isbn:'M3 5v14M6 5v14M10 5v14M15 5v14M17 5v14M21 5v14',close:'M5 5l14 14M19 5 5 19',copy:'M9 9h12v12H9z M15 5V3H3v12h2',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15M15 6v15',plug:'M8 8V3m8 5V3M5 8h14v3a7 7 0 0 1-14 0zM12 18v4',spin:'M3 12a9 9 0 1 0 3-6L3 9M3 3v6h6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',locate:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 1v5m0 12v5M1 12h5m12 0h5M12 11v2',go:'M5 12h14m-6-6 6 6-6 6'}
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${k==='stop'?'currentColor':'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${k==='more'?3.8:1.8}"><path d="${paths[k]}"/></svg>`
+document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon))
+const endpoint='https://www.reidhslaughter.com/api/cat-find/mcp',storage='spine.notes.v2'
+let ready,serial=0,token=0,pending,now,book=null,branch=null,editions=[],results=null,place='',radius=5,point='',mode='',saved=[],hints=[],timer,awaitPlace=false
+try{const s=JSON.parse(localStorage.getItem(storage));if(Array.isArray(s))saved=s.filter(x=>x?.b?.title&&x?.p?.name)}catch{}
 async function rpc(method,params={},notify=false){
  const r=await fetch('/api/cat-find/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(16500)})
  if(!r.ok)throw Error('Cat Find could not reach the library service. Please try again.')
@@ -109,128 +175,276 @@ async function call(name,args){
  if(!tools.some(t=>t.name===name))throw Error('Tool unavailable. Please try again.')
  return (await rpc('tools/call',{name,arguments:args})).structuredContent
 }
-function selector(){
- return `<div class="place">${ico('loc')}<select id="place" aria-label="Starting point">${places.map(([val,label])=>`<option value="${val}" ${val===place?'selected':''}>${label}</option>`).join('')}</select><input id="zip" inputmode="numeric" aria-label="US ZIP code" pattern="[0-9]{5}" placeholder="ZIP code" maxlength="5" value="${e(zip)}" ${place==='zip'?'required':'hidden disabled'}></div><p id="geo" class="small muted" ${place==='device'?'':'hidden'}>When you search nearby, your browser asks for location access. Cat Find sends a rounded map point to the server and a coarser one to OpenStreetMap. You can also choose a ZIP code.</p>`
+
+function toast(text){clearTimeout(timer);$('#notice').textContent=text;timer=setTimeout(()=>$('#notice').textContent='',2900)}
+function ctrl(action,label,style='pill',k=''){
+ return `<button type="button" class="${style}" data-do="${action}">${k?icon(k):''}${label}</button>`
 }
-function home(){
- show('home',`<section class="hero"><div><div class="over">Your library agent</div><h1>Which book do <i>you need?</i></h1><p class="muted">Give me a title, ISBN or citation. I’ll help you check your edition and find libraries within five miles.</p>
- <form id="search"><div class="search">${ico('search')}<input type="search" id="q" placeholder="Title, citation or ISBN" aria-label="Title, citation or ISBN" value="${e(q)}" maxlength="200" required enterkeyhint="search"><button aria-label="Find editions">${ico('go')}</button></div>${selector()}</form>
- ${btn('example','Try the Texas A&amp;M example '+ico('go'),'try')}</div>
- <div class="character"><div data-agent></div><div class="view-controls"><a href="/cat-find/model.html" target="_top">Explore in 3D ↗</a><button type="button" data-pause hidden>Pause</button></div></div></section>
- <section class="case"><div><h2>Already using an AI assistant?</h2><p class="muted">Connect Cat Find through MCP to look up books and nearby libraries in the same chat as your reading list.</p>${btn('connect','Connect to Cat Find '+ico('go'))}</div>
- <button data-action="example">“Where can I find the 2013 print edition of <i>The Design of Everyday Things</i> within five miles of the Texas A&amp;M Student Center?”<span class="go">Run this example ${ico('go')}</span></button></section>
- <details class="note"><summary>Coverage and privacy</summary><p>The campus example uses three selected libraries and one archived catalog record. The Cedar Rapids area includes links to the Metro Library Network catalog. For other books, Cat Find sends your search to Open Library. Other starting points use OpenStreetMap, with US ZIP centers from Zippopotam.us or an optional rounded device location. Results can be incomplete. Use a title or ISBN and leave personal details out of citations.</p><p>Cat Find does not access a library account or place holds. Saved notes live in this browser. This is an independent project with no library affiliation.</p></details>`)
+function act(label,fn,style,k){let n=hints.push(fn);return ctrl('!'+n,label,style,k)}
+function link(href,label,style='pill'){
+ return /^https:\/\/[a-z0-9.-]+\//i.test(href)?`<a class="${style}" href="${e(href)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:''
 }
-function busy(label,action='home'){
- show('loading',back(action,'Cancel')+`<div class="agent-message"><div data-agent data-mini></div><h1 style="font-size:29px" role="status">${label}</h1></div>`)
- return job
+function modal(title,body){
+ $('#sheet-title').textContent=title;inside.innerHTML=body
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
 }
-function fail(err,token,action){
- if(token!==job)return
- show('error',(action==='nearby'?back('choose','Change edition or place'):back())+`<h1>Search interrupted</h1><p class="reason">${e(err.name==='TimeoutError'?'The request timed out. Try again in a moment.':err.message)}</p><div class="actions">${btn(action,'Try again','primary')}${btn('example','Use the campus example')}</div>`)
+function update(){
+ const label=place==='tamu'?'Texas A&M':place==='cedar'?'Cedar Rapids':place==='device'?'My location':place||'Set location'
+ $('#where').innerHTML=icon('pin')+'<span>'+e(label)+'</span>'+icon('down')
+ $('#range').innerHTML=radius+' mi '+icon('down')
+ $('#shelf').classList.toggle('full',saved.length>0)
+ $('#send').disabled=!box.value.trim()
 }
-function meta(b){return [b.author,b.year,b.edition,b.format,b.isbn?'ISBN '+b.isbn:null].filter(Boolean).map(e).join(' · ')}
-function heading(b,lead){return `<div class="intro">${b.isbn===ISBN?normanCover:''}<div><div class="over">${lead}</div><h1>${e(b.title)}</h1><p class="muted">${meta(b)}</p></div></div>`}
-async function search(){
- const token=busy('Looking up the citation…')
+function size(){
+ box.style.height='auto';box.style.height=Math.min(144,box.scrollHeight+1)+'px'
+ $('#send').disabled=!box.value.trim()
+}
+function reset(){
+ stop();book=branch=results=null;editions=[];mode='';awaitPlace=false;hints=[]
+ log.replaceChildren();log.hidden=true;document.body.classList.remove('started')
+ $('#portrait').firstElementChild.setAttribute('data-agent','');window.placeCat?.('home')
+ box.value='';box.placeholder='Ask about a book, paste a citation or enter an ISBN…';box.rows=2;size();update()
+}
+function retire(){
+ const p=document.querySelector('[data-agent]')
+ if(!p)return
+ p.removeAttribute('data-agent')
+ if(p.hasAttribute('data-mini'))p.innerHTML='<img src="/cat-find/preview.webp" alt="">'
+}
+function stop(){
+ token++;pending?.remove();pending=null
+ $('#send').hidden=false;$('#stop').hidden=true;update()
+}
+function showTurn(n){
+ log.append(n)
+ log.scrollTop=n.offsetTop-log.offsetTop-6
+}
+function user(text){
+ stop();retire();document.body.classList.add('started');log.hidden=false
+ let n=document.createElement('p');n.className='me';n.textContent=text
+ showTurn(n);box.value='';box.rows=1;box.placeholder='Ask a follow-up…';size()
+}
+function reply(html,loading=false){
+ if(pending){pending.remove();pending=null}
+ retire()
+ const n=document.createElement('article');n.className='turn';n.setAttribute('aria-label','Cat Find')
+ n.innerHTML=`<div class="avatar"><div data-mini data-agent></div></div><div class="speech">${html}</div>`
+ showTurn(n);window.placeCat?.(loading?'loading':'reply')
+ if(loading)pending=n
+ $('#send').hidden=loading;$('#stop').hidden=!loading;update()
+}
+async function run(label,work,finish,retry){
+ const id=++token
+ reply('<p class="pending">'+e(label)+'</p>',true)
  try{
-  const data=await call('search_editions',{query:q});if(token!==job)return
-  editions=data;choose()
- }catch(err){fail(err,token,'retry')}
-}
-function choose(){
- const rows=editions.records
- show('choose',back('home','Edit search')+`<div class="over">01 &nbsp; / &nbsp; Identify the book</div><h1>${rows.length?'Check the edition':editions.retry?'Book lookup unavailable':'No matching edition'}</h1><div class="agent-message"><div data-agent data-mini></div><p>${e(editions.source)}. ${rows.length?'Does this match your reading list?':'You can still look for libraries using the text you entered.'}</p></div>
- <form id="choose">${selector()}${rows.map((b,i)=>`<article class="result">${b.isbn===ISBN?normanCover:''}<div class="body"><h2>${e(b.title)}</h2><p class="reason">${meta(b)}${!b.isbn&&!b.year?' · Edition unconfirmed':''}</p><div class="actions">${btn('pick','Find nearby libraries '+ico('go'),'primary',i)}${link(b.guide||b.record,b.guide?'Citation source':'Open Library')}</div></div></article>`).join('')}
- ${btn('direct','Search nearby using “'+e(q)+'” '+ico('go'),rows.length?'minor':'primary')}</form>
- <p class="note">A title match can cover many editions. For the most specific search, enter the ISBN from your syllabus. ${link(editions.retry,'Retry on Open Library')}</p>`)
+  const data=await work()
+  if(id===token)finish(data)
+ }catch(err){
+  if(id!==token)return
+  reply('<p>'+e(err.name==='TimeoutError'?'The lookup timed out.':err.message)+'</p><div class="actions">'+act('Try again',()=>{user('Try again');retry()})+ctrl('place','Change location')+'</div>')
+ }
 }
 function locationPoint(){
+ if(point)return Promise.resolve(point)
  return new Promise((resolve,reject)=>{
-  const denied=()=>reject(Error('Location unavailable. Choose a ZIP code or another starting point.'))
-  if(!navigator.geolocation){denied();return}
-  navigator.geolocation.getCurrentPosition(pos=>resolve(pos.coords.latitude.toFixed(3)+','+pos.coords.longitude.toFixed(3)),denied,{enableHighAccuracy:false,timeout:9000,maximumAge:60000})
+  const denied=()=>reject(Error('I couldn’t use your location. Try a US ZIP code instead.'))
+  if(!navigator.geolocation)return denied()
+  const started=token
+  navigator.geolocation.getCurrentPosition(p=>{
+    const value=p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3)
+    if(token===started)point=value
+    resolve(value)
+  },denied,{enableHighAccuracy:false,timeout:9000,maximumAge:60000})
  })
 }
-async function nearby(){
- const token=busy('Finding libraries…','choose')
- try{
-  const start=place==='device'?await locationPoint():place==='zip'?zip:place
-  if(token!==job)return
-  const data=await call('find_nearby_libraries',{query:book.isbn||book.title,place:start,radius_miles:5});if(token!==job)return
-  results=data;radius=5;branches()
- }catch(err){fail(err,token,'nearby')}
+function locations(){
+ modal('Where should I look?',`<form id="zipForm"><input name="zip" aria-label="US ZIP code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="US ZIP code"><button class="pill solid">Use ZIP</button></form>`+
+ ctrl('device','Use my location','menu','locate')+ctrl('cedar','Cedar Rapids <span>Downtown</span>','menu','pin')+ctrl('tamu','Texas A&amp;M <span>Campus example</span>','menu','book')+
+ '<p>If you choose your location, your browser will ask for permission when I look nearby. I send a rounded point to the server and a less precise point to OpenStreetMap. A ZIP search starts at its center.</p>')
 }
-function branches(keep=false){
- const rows=results.libraries.filter(x=>x.within?x.within.includes(radius):x.miles<=radius)
- show('branches',back('choose','Change edition or place')+heading(book,'02 &nbsp; / &nbsp; Locate a copy')+`<h2>Nearby libraries</h2><p class="muted">From ${e(results.origin)}</p><div class="filters" role="group" aria-label="Search radius">${[1,3,5].map(n=>`<button class="pill" data-action="radius" data-i="${n}" aria-pressed="${n===radius}">${n} mi</button>`).join('')}</div>
- <div class="agent-message"><div data-agent data-mini></div><p role="status">${rows.some(p=>p.record)?'I found one archived catalog match. Check availability before you go.':rows.length?'These are nearby libraries. No item record is verified for this search.':'No libraries returned in this radius. Try another starting point or a larger radius.'}</p></div>
- ${rows.map((p,i)=>btn('visit',`<span class="grow"><b>${e(p.name)}</b><small>${p.record?'Archived listing · Check availability':'No verified item record'}</small></span><span class="distance">${p.miles.toFixed(2)} mi</span>${ico('go')}`,'branch'+(p.record?' hit':''),i)).join('')}
- <p class="note">${e(results.coverage)} ${e(results.notice)}</p>${btn('home','Start another search '+ico('go'),'try')}`,keep)
- if(keep)main.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+function setPlace(p){
+ dlg.close();point='';place=p;update()
+ if(awaitPlace||results||pending&&book){
+  user('Look near '+(p==='tamu'?'Texas A&M':p==='cedar'?'downtown Cedar Rapids':p==='device'?'my location':p)+'.')
+  nearby()
+ }
 }
-function key(b,p){return [b.isbn||b.title,p.site].join('|')}
-function visit(){
- const p=library, has=shelf.some(x=>key(x.b,x.p)===key(book,p))
- show('visit',(originView==='shelf'?back('shelf','Saved notes'):back('branches','Nearby libraries'))+heading(book,'03 &nbsp; / &nbsp; Plan your visit')+`<div class="info"><div class="over">${p.record?'Archived catalog match':'Nearby library'}</div><h2>${e(p.name)}</h2><p class="reason">${e(p.holdings)}${p.record?'':' for this search. Contact the library to ask about this edition.'}</p>
- ${p.record?`<div class="meta"><p>Last listed in ${e(p.location)}</p><h3>${e(p.callNumber)}</h3></div>`:''}
- <p class="meta"><b>Current availability unknown.</b> Check access and borrowing rules with the library before traveling.</p><div class="actions">${link(p.record||p.catalog||p.site,p.record?'Check library catalog':p.catalog?(p.owner==='Texas A&M'?'Search campus catalog':'Search Metro Library Network'):p.owner==='OpenStreetMap'?'View map details':'Library website','primary')}${link(p.map,'Directions')}${p.record?link(p.catalog,'Search by ISBN'):''}${p.catalog?link(p.site,p.owner==='OpenStreetMap'?'Map details':'Visitor information'):''}</div></div>
- <div class="actions">${btn('save',ico(has?'check':'mark')+(has?'Saved · Remove':'Save visit note'),'pill')}${btn('copy','Copy note')}</div><p class="muted small">Notes stay in this browser. Saving a note does not reserve a book.</p><div id="text"></div>`)
+function distance(r){
+ radius=r;update()
+ if(results||pending&&book){user('Show me libraries within '+r+(r===1?' mile.':' miles.'));if(results)showLibraries(results);else nearby()}
 }
-function list(){
- show('shelf',back()+'<h1>Saved notes</h1><p class="muted">Saved on this device. Verify availability with each library.</p>'+ (shelf.length?shelf.map(({b,p},i)=>btn('reopen',`<span class="grow"><b>${e(b.title)}</b><small>${e(p.name)} ${p.callNumber?'· '+e(p.callNumber):''}</small></span>${ico('go')}`,'branch',i)).join(''):'<p class="note">Choose a library and save a visit note here.</p>'+btn('example','Try the campus example '+ico('go'))))
+function locatePrompt(){
+ awaitPlace=true;mode='locate'
+ reply('<p>Where should I start? Send a US ZIP code or pick a location.</p><div class="actions">'+ctrl('place','Choose location','pill solid','pin')+ctrl('tamu','Texas A&amp;M')+ctrl('cedar','Cedar Rapids')+'</div>')
+}
+const details=b=>[b.author,b.year,b.edition,b.format].filter(Boolean).map(e).join(' · ')
+function search(query){
+ book=branch=results=null;awaitPlace=false;mode='search';editions=[]
+ run('Checking the title and edition',()=>call('search_editions',{query}),d=>{
+  editions=d.records;mode='choose'
+  if(!editions.length){
+   mode='retry'
+   reply(`<p>${d.retry?'Open Library didn’t respond.':'I couldn’t match that citation.'} Send the ISBN or a shorter title, or I can check nearby libraries with your original text.</p><div class="actions">${act('Use my wording',()=>pick({title:query}))}${link(d.retry,'Open Library')}</div>`)
+   return
+  }
+  const message=editions.length===1?'Is this the book you need?':'Which one matches your reading list?'
+  reply(`<p>${message}</p>${editions.map((b,i)=>`<div class="item"><b>${e(b.title)}</b><span>${details(b)}</span><span>${b.isbn?'ISBN '+e(b.isbn):'Exact edition unconfirmed'}</span><div class="actions">${act(editions.length===1?'Find nearby libraries':'Choose this one',()=>pick(b),i===0?'pill solid':'pill')}${link(b.guide||b.record,'Source')}</div></div>`).join('')}<span class="fine">${e(d.source)}</span>`)
+ },()=>search(query))
+}
+function pick(b){
+ user('Find “'+b.title+'” nearby.');book=b;branch=results=null;nearby()
+}
+function nearby(){
+ mode='libraries';branch=null;results=null
+ if(!place)return locatePrompt()
+ awaitPlace=false
+ const q=book?.isbn||book?.title||'library directory'
+ run('Checking libraries within '+radius+(radius===1?' mile':' miles'),async()=>{
+  const id=token,origin=place==='device'?await locationPoint():place
+  if(id!==token)return
+  return call('find_nearby_libraries',{query:q,place:origin,radius_miles:5})
+ },showLibraries,nearby)
+}
+function showLibraries(data){
+ results=data;mode='results';branch=null
+ const b=book,rows=data.libraries.filter(x=>x.within?x.within.includes(radius):x.miles<=radius)
+ const n=rows.length,match=rows.find(x=>x.record)
+ const intro=!n?'I couldn’t find a library in that area. Try changing the distance or starting point.':!b?'Choose a library to get directions or share a book title to check its catalog.':match?'I found an archived listing at <strong>'+e(match.name)+'</strong>. Check the catalog before you leave.':'I can show you nearby libraries. I couldn’t confirm a copy of this book.'
+ const row=p=>act(`<span><b>${e(p.name)}</b><small>${!b?'Directions and website':p.record?'Archived listing · Check availability':p.catalog?'Search its catalog':'No verified item record'}</small></span><span class="dist">${p.miles.toFixed(2)} mi</span>`,()=>{user('Show me '+p.name+'.');book=b;results=data;visit(p)},'row'+(b&&p.record?' hit':''))
+ reply(`<p>${intro}</p><span class="fine">${e(data.origin)} · ${radius} mi radius</span>${rows.slice(0,5).map(row).join('')}${n>5?'<details><summary>Show '+(n-5)+' more</summary>'+rows.slice(5).map(row).join('')+'</details>':''}<span class="fine">${e(data.coverage)} Distances are straight-line estimates.</span><div class="actions">${match&&b?act('Show the call number',()=>{user('What’s the call number?');book=b;results=data;visit(match)},'pill solid'):''}${ctrl('place','Change location','pill','pin')}</div>`)
+}
+function key(b,p){return [b?.isbn||b?.title,p.site].join('|')}
+function note(b,p){return [b?.title,b?.author,b?.year,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,b?'Availability unknown. Check before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
+function visit(p){
+ branch=p;mode='visit'
+ const b=book
+ const info=!b?'Here are the directions and the library’s website.':p.record?'Here’s the last listed shelf location. Please confirm availability and visitor access with the library.':'I couldn’t verify this edition at this branch. Check with the library before you go.'
+ const options=(b?link(p.record||p.catalog,p.record?'Check library catalog':'Search catalog','pill solid'):'')+link(p.map,'Directions',b&&(p.record||p.catalog)?'pill':'pill solid')+link(p.site,'Library website')
+ const exists=()=>saved.some(x=>key(x.b,x.p)===key(b,p))
+ const save=b?act(exists()?'Remove note':'Save visit note',el=>{
+   const had=exists();saved=had?saved.filter(x=>key(x.b,x.p)!==key(b,p)):[{b,p},...saved].slice(0,60)
+   el.innerHTML=icon('save')+(had?'Save visit note':'Remove note');update()
+   try{localStorage.setItem(storage,JSON.stringify(saved));toast(had?'Note removed':'Visit note saved on this device')}catch{toast('Changes apply to this tab only')}
+ },'pill','save'):''
+ reply(`<p>${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+e(b.title)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
+}
+async function copy(s){
+ try{await navigator.clipboard.writeText(s);if(dlg.open){$('#status').textContent='Copied to clipboard.'}else toast('Copied to clipboard')}
+ catch{modal('Select and copy','<code style="white-space:pre-line">'+e(s)+'</code>')}
+}
+function settings(){
+ const motion=$('#motion')
+ modal('Cat Find',ctrl('connect','Connect via MCP','menu','plug')+
+ '<a href="/cat-find/model.html" class="menu" target="_top">'+icon('cube')+'Explore the cat in 3D</a>'+
+ (motion.hidden?'':ctrl('pause',e(motion.textContent)+' character motion','menu','spin'))+
+ '<a href="/projects/cat-find" class="menu" target="_top">'+icon('book')+'Read the case study</a>'+
+ '<p>This browser demo understands book and library requests using a small set of rules. Connect the same tools to your AI assistant for open-ended questions.</p><details><summary>Sources and privacy</summary><p>Book searches may go to <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>. Leave personal information out of citations. I use US ZIP centers from Zippopotam.us and library locations from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p><p>The Texas A&amp;M example uses three campus locations and one archived print listing. Cedar Rapids links to the regional catalog. Only a library can confirm current stock, access and checkout. Saved notes stay on this device.</p></details><p>Independent project by Reid Slaughter</p>')
 }
 function connectPage(){
- show('connect',back('home','Search in browser')+`<div class="over">Read-only MCP server</div><h1>Connect your assistant.</h1><p class="reason">In a client that supports remote Model Context Protocol servers, add Cat Find with Streamable HTTP and no authentication. Use this URL in its connection settings.</p><code class="copy">${ENDPOINT}</code><div class="actions">${btn('endpoint','Copy server URL','primary')}${btn('test','Test connection')}</div><p id="status" role="status"></p><div class="info"><h2>Try asking</h2><p>“I need the 2013 edition of <i>The Design of Everyday Things</i>. Which libraries are within five miles of the Texas A&amp;M Memorial Student Center? Which have a matching record?”</p>${btn('example','Run in browser '+ico('go'),'try')}</div><div class="note"><b>What gets shared</b><p><code>search_editions</code> uses a book citation or ISBN. <code>find_nearby_libraries</code> uses the title or ISBN and a starting point. Use <code>tamu</code> for the example, <code>cedar</code> for Cedar Rapids, a US ZIP code or a rounded map point you choose to share.</p><p>Other searches may go to Open Library, Zippopotam.us and OpenStreetMap. Leave personal details out. The assistant handles language. Cat Find returns records, distances and links. Only the library can confirm stock and place a hold.</p></div>`)
+ modal('Connect your AI assistant','<p>In a compatible assistant, add a remote MCP server using Streamable HTTP with no authentication.</p><code>'+endpoint+'</code><div class="actions">'+ctrl('copy','Copy URL','pill solid','copy')+ctrl('test','Test connection')+'</div><p id="status" role="status"></p><p>Try asking “Which libraries near Texas A&amp;M have a record for the 2013 print edition of The Design of Everyday Things?”</p><p>This read-only server looks up books and nearby libraries. It cannot access a library account or place holds.</p>')
 }
-async function copy(t){
- try{await navigator.clipboard.writeText(t);say('Copied')}catch{
- const target=main.querySelector('#text')||main.querySelector('#status');if(target){target.className='copy';target.textContent=t}
- say('Select the text to copy it')
+function shelf(){
+ modal('Saved visits',saved.length?saved.map(({b,p})=>act('<span><b>'+e(b.title)+'</b><small>'+e(p.name)+'</small></span>'+icon('go'),()=>{dlg.close();user('Show my note for '+b.title+'.');book=b;results=null;awaitPlace=false;visit(p)},'row')).join(''):'<p>Open a library in the conversation and select <strong>Save visit note</strong>. Your notes stay in this browser.</p>')
+}
+function hint(kind){
+ book=branch=results=null;editions=[];mode=kind;awaitPlace=false
+ if(kind==='libraries')nearby()
+ if(kind==='isbn'){reply('<p>Send the 10 or 13 digits above the barcode. Hyphens and spaces are fine.</p>');box.placeholder='Enter an ISBN…'}
+ if(kind==='help')reply('<p>Send a title, a citation or an ISBN and I’ll look for an edition. I can also show nearby libraries.</p><div class="actions">'+ctrl('example','Try a reading list','pill','book')+ctrl('libraries','Libraries nearby','pill','pin')+'</div>')
+}
+function ask(raw){
+ let s=raw.trim();if(!s)return
+ user(s)
+ let lower=s.toLowerCase().replace(/[!?.]+$/,'').trim()
+ if(/^(hi|hello|hey|help|how does this work|what can you do|how do i use this|hi cat|hi cat find)$/.test(lower))return hint('help')
+ if(/^(thank(s| you)|great|cool)( so much)?$/.test(lower))return reply('<p>You’re welcome. Send the next title whenever you’re ready.</p>')
+ const dist=lower.match(/\b([1-5]|one|two|three|four|five)\s*(mi|miles?)\b/)
+ const rad=dist?Number(dist[1])||['','one','two','three','four','five'].indexOf(dist[1]):0
+ if(rad){
+  if(![1,3,5].includes(rad)){reply('<p>Choose one, three or five miles for this search.</p><div class="actions">'+ctrl('range','Choose distance')+'</div>');return}
+  radius=rad;update()
  }
+ const zipcode=s.match(/(?:^|\b(?:near|in|by|around|zip|from|use|to)\s+)(\d{5})(?=$|[.?!,\s])/i)?.[1]
+ const area=zipcode||(/\b(?:texas a\s*(?:&|and)\s*m|tamu|college station)\b/i.test(s)?'tamu':/cedar rapids/i.test(s)?'cedar':'')
+ if(area){place=area;point='';update()}
+ if(/^(?:check |look up )?(?:an? )?isbn$/.test(lower))return hint('isbn')
+ const isbn=s.match(/\b(?:97[89][ -]?)?(?:\d[ -]?){9}[\dXx]\b/)?.[0]?.replace(/[ -]/g,'')
+ if(isbn)return search(isbn.toUpperCase())
+ const quoted=s.match(/["“]([^"”]{2,185})["”]/)?.[1]
+ if(quoted)return search(quoted)
+ if(/\bdesign of everyday things\b/i.test(s))return search(s.slice(0,200))
+ if(mode==='choose'&&editions.length){
+  const order=lower.match(/^(?:the |option |number |pick |choose )?(first|second|third|fourth|fifth|[1-5])(?: one| edition)?$/)?.[1]
+  const i=order?(Number(order)-1>=0?Number(order)-1:['first','second','third','fourth','fifth'].indexOf(order)):0
+  if(order||/^(yes|yeah|yep|correct|that's it|that’s it|that one|find it|find nearby libraries|yes please|go ahead|nearby|yes,? near .+)$/.test(lower)||area&&editions.length===1&&/^(near |in |at |use )?(\d{5}|cedar rapids|texas a&m)$/.test(lower)){
+    if(!editions[i])return reply('Choose an edition from the list above.')
+    book=editions[i];return nearby()
+  }
+  if(/^(no|nope|none|another edition)$/.test(lower))return reply('What’s different? Send the full title and year or the ISBN so I can narrow it down.')
+ }
+ if(results){
+  const rows=results.libraries.filter(p=>p.within?p.within.includes(radius):p.miles<=radius)
+  const match=rows.find(p=>p.record)
+  const named=rows.find(p=>lower.includes(p.name.toLowerCase())||lower.split(/\s+/).includes(p.name.split(' ')[0].toLowerCase()))
+  const closest=/\b(closest|nearest|first one)\b/.test(lower)
+  if(named||closest||/\b(directions?|available|availability|shelf|stock|call number|which one|catalog|checked out|copy|hours)\b/.test(lower)&&!/^(find|search|look up|i need) /.test(lower)){
+   const p=named||(closest?rows[0]:branch||match||rows[0])
+   if(p)return visit(p)
+  }
+ }
+ if(branch&&book&&/^save( it| that| note| this)?$/.test(lower)){
+   if(!saved.some(x=>key(x.b,x.p)===key(book,branch)))saved=[{b:book,p:branch},...saved].slice(0,60)
+   try{localStorage.setItem(storage,JSON.stringify(saved));reply('Saved this visit on your device. You can reopen it from the bookmark at the top.')}catch{reply('I could only save the visit in this tab.')}
+   return
+ }
+ if((area||rad)&&!/\b(book|edition|isbn|called|titled|copy of)\b/i.test(s)&&s.split(/\s+/).length<=12&&(!/[A-Za-z]/.test(s)||/^(only|within|show|search near|look near|change|set|make|use|try|in |from|near|at |around|how about|what about|cedar rapids|texas a&m|tamu|[1-5]|one |three |five |zip|can you|i.m in|i am in|switch|now |find librar)/i.test(lower))){
+  if(results&&rad&&!area)return showLibraries(results)
+  return nearby()
+ }
+ if(/^(?:show me |find |where are )?(?:the )?(?:libraries|library|nearby libraries|closest library|libraries nearby|libraries near me|a library near me|libraries around me|near me)$/.test(lower))return hint('libraries')
+ if(/^(?:is it |can i |do you |what is |what.s |where is )/.test(lower)&&!/\b(find|borrow|get|read)\b/.test(lower))return reply('I can look up a book or a library. Send the book title in quotation marks or paste its ISBN.')
+ const title=s.replace(/^(?:(?:please|hey|hi)[, ]+)?(?:(?:can|could|would) you (?:help me )?|where can i |help me |i(?:'m|’m| am) looking for |i need (?:to )?|i want (?:to )?)?(?:(?:find|locate|borrow|get|read|look up|search for|check out|show me) (?:me )?)?(?:(?:an? )?(?:print |physical |paperback )?copy of |the book )?/i,'').replace(/\s+(?:nearby|near me|in my area|within (?:one|three|five|\d+) miles?.*|(?:in|near|at|around) (?:cedar rapids|texas a&m|\d{5}).*)[?.!]*$/i,'').replace(/[?!]+$/,'').trim()
+ if(!title||title.length>200||/^(a book|books|something|a textbook|my book|a library|it|a copy|book)$/i.test(title))return hint('help')
+ search(title)
 }
-document.addEventListener('input',ev=>{if(ev.target.id==='q')q=ev.target.value;if(ev.target.id==='zip')zip=ev.target.value})
-document.addEventListener('change',ev=>{
- if(ev.target.id!=='place')return
- place=ev.target.value
- document.querySelector('#geo').hidden=place!=='device'
- const z=document.querySelector('#zip');z.disabled=z.hidden=place!=='zip';z.required=!z.disabled;if(!z.disabled)z.focus()
+document.addEventListener('click',async ev=>{
+ const el=ev.target.closest('button[data-do]');if(!el)return
+ const op=el.dataset.do
+ if(op.startsWith('!')){hints[Number(op.slice(1))-1]?.(el);return}
+ switch(op){
+  case 'reset':reset();break
+  case 'stop':stop();reply('I stopped the search. Send another request when you’re ready.');break
+  case 'close':dlg.close();break
+  case 'more':settings();break
+  case 'connect':connectPage();break
+  case 'pause':$('#motion').click();settings();break
+  case 'copy':copy(endpoint);break
+  case 'test':{
+   const status=$('#status');status.textContent='Connecting…'
+   try{ready=null;const tools=await handshake();status.textContent='Connected · '+tools.map(t=>t.name).join(' · ')}
+   catch{status.textContent='Connection unavailable. Please try again.'}break
+  }
+  case 'place':locations();break
+  case 'device':case 'tamu':case 'cedar':setPlace(op);break
+  case 'range':modal('Search radius',[1,3,5].map(r=>act(r+(r===1?' mile':' miles')+(radius===r?'<span>Selected</span>':''),()=>{dlg.close();distance(r)},'menu','pin')).join(''));break
+  case 'example':ask('Where can I find the 2013 print edition of The Design of Everyday Things near Texas A&M?');break
+  case 'isbn':user('I want to check an ISBN.');hint('isbn');box.focus();break
+  case 'libraries':user('Show me nearby libraries.');hint('libraries');break
+  case 'shelf':shelf();break
+ }
 })
+box.addEventListener('input',size)
+box.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();if(!pending)$('#compose').requestSubmit()}})
 document.addEventListener('submit',ev=>{
  ev.preventDefault()
- if(ev.target.id==='search'){q=ev.target.querySelector('#q').value.trim();if(q)search();else say('Enter a title or ISBN')}
+ if(ev.target.id==='zipForm')return setPlace(new FormData(ev.target).get('zip'))
+ if(ev.target.id==='compose'&&!pending){box.blur();ask(box.value)}
 })
-document.addEventListener('click',async ev=>{
- const el=ev.target.closest('button[data-action]');if(!el)return
- const act=el.dataset.action,i=+el.dataset.i
- switch(act){
- case 'home':home();break
- case 'connect':connectPage();break
- case 'endpoint':copy(ENDPOINT);break
- case 'test':{
- const status=document.querySelector('#status');status.textContent='Connecting…'
- try{ready=null;const tools=await handshake();status.textContent='Connected · '+tools.map(t=>t.name).join(' · ')}catch{status.textContent='Connection unavailable. Please retry.'}
- break}
- case 'example':q='The Design of Everyday Things, 2013';place='tamu';search();break
- case 'retry':search();break
- case 'pick':case 'direct':
- if(!document.querySelector('#choose').reportValidity())return
- book=act==='pick'?editions.records[i]:{title:q};nearby();break
- case 'choose':choose();break
- case 'nearby':nearby();break
- case 'radius':radius=i;branches(true);break
- case 'branches':branches();break
- case 'visit':originView='branches';library=results.libraries[i];visit();break
- case 'shelf':list();break
- case 'reopen':originView='shelf';book=shelf[i].b;library=shelf[i].p;visit();break
- case 'save':{
- const k=key(book,library),had=shelf.some(x=>key(x.b,x.p)===k)
- shelf=had?shelf.filter(x=>key(x.b,x.p)!==k):[{b:book,p:library},...shelf].slice(0,60)
- let msg=had?'Note removed':'Visit note saved'
- try{localStorage.setItem('spine.notes.v2',JSON.stringify(shelf))}catch{msg='Changes apply to this tab only'}
- visit();say(msg);break}
- case 'copy':copy([book.title,book.author,book.year,book.isbn,library.name,library.holdings,library.location,library.callNumber,'Availability unknown. Check before visiting.',library.record||library.catalog||library.site,library.map].filter(Boolean).join('\n'));break
- }
-})
-home()
+dlg.addEventListener('click',ev=>{if(ev.target===dlg){const r=dlg.getBoundingClientRect();if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right)dlg.close()}})
+if(window.visualViewport){
+ const adjust=()=>{if(window.visualViewport.scale===1)document.body.style.height=Math.round(window.visualViewport.height)+'px'}
+ window.visualViewport.addEventListener('resize',adjust);adjust()
+}
+update()
 </script><script src="/cat-find/viewer.js" data-base="/cat-find/"></script></body></html>

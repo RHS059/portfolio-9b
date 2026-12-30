@@ -62,10 +62,10 @@ export default function CatFindProject() {
             <iframe title="Interactive Cat Find library search" src="/apps/cat-find" loading="lazy" width="390" height="700" />
             <div>
               <h3>Follow the citation</h3>
-              <p>Choose the Texas A&amp;M example. Check the year and ISBN, then select <strong>Find nearby libraries</strong>.</p>
-              <p>Compare Cushing with Evans. Open the Evans result and save the visit note. It stays in this browser.</p>
+              <p>Choose <strong>Try a reading list</strong> for the Texas A&amp;M example. Check the year and ISBN, then select <strong>Find nearby libraries</strong>.</p>
+              <p>Ask “Which is closest?” Then open the Evans result and save the visit note. It stays in this browser.</p>
               <h3>Change the search</h3>
-              <p>Try a different title or US ZIP code. The directory can still help you find a library when there’s no matching item record.</p>
+              <p>Send a different title or a US ZIP code in the same conversation. The directory can still help you find a library when there’s no matching item record.</p>
               <a href="/apps/cat-find">Open full screen ↗</a>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function CatFindProject() {
             <dt>find_nearby_libraries</dt>
             <dd>Pairs that choice with a starting point the reader provides. It calculates distances up to five miles and returns any matching catalog evidence separately.</dd>
           </dl>
-          <p>The assistant interprets the question. The server does the lookups. On a phone, the browser can call the server directly without downloading a language model.</p>
+          <p>A connected AI assistant interprets the question. The browser demo uses rules to recognize titles, ISBNs, locations and follow-up questions. Both call the same server. That keeps the mobile experience light.</p>
           <div className={styles.endpoint}>
             <strong>Connect Cat Find</strong>
             <p>In a compatible MCP client, add a remote server using Streamable HTTP with no authentication. Paste this address into the server URL field.</p>
