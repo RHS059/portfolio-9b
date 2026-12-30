@@ -44,16 +44,16 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "spine",
+    slug: "cat-find",
     film: "spine",
-    title: "Spine",
+    title: "Cat Find",
     date: "2026",
     role: "Product Designer & Design Engineer",
     business: "Independent project · Library search",
-    outcome: "I built an MCP server that helps students and researchers take a citation to a library within five miles.",
-    tools: ["ChatGPT Codex"],
-    href: "/projects/spine",
-    demo: "/apps/spine",
+    outcome: "I built an MCP server that helps students and researchers find a specific edition and check libraries within five miles.",
+    tools: ["Google Flow", "ChatGPT Codex"],
+    href: "/projects/cat-find",
+    demo: "/apps/cat-find",
     hero: "/videos/spine-landscape.webp",
     rest: [],
   },
@@ -125,7 +125,7 @@ function DotcordLaunchCard() {
 function FilmCard({ p }: { p: Project }) {
   if (!p.film || !p.demo || !p.href) return null
   return (
-    <article id={p.film} className={styles.card} data-slug={p.slug}>
+    <article id={p.film === "spine" ? p.slug : p.film} className={styles.card} data-slug={p.slug}>
       <ProjectFilm film={p.film} />
       <div className={styles.info}>
         <div>

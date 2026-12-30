@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9f7f1"><title>Spine · Find your edition nearby</title>
-<meta name="description" content="An independent library search prototype by Reid Slaughter. Identify a book, find libraries within five miles and check the catalog with Spine’s read-only MCP tools.">
-<style>
+<meta name="theme-color" content="#f9f7f1"><title>Cat Find · Find your edition nearby</title>
+<meta name="description" content="An independent library search prototype by Reid Slaughter. Identify a book, find libraries within five miles and check the catalog with Cat Find’s read-only MCP tools.">
+<link rel="icon" href="/cat-find/Cat-Find.svg"><link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find"><link rel="stylesheet" href="/cat-find/fonts.css"><link rel="stylesheet" href="/cat-find/agent.css"><style>
 *{box-sizing:border-box} :root{--paper:#f9f7f1;--ink:#1d2037;--blue:#3736bb;--muted:#646373;--line:#dbd9d3;--green:#146041;--accent:#fc6838;--serif:Georgia,'Times New Roman',serif}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Grenze,Georgia,serif;letter-spacing:-.025em}
 h1,h2,h3,p,figure{margin:0}a,button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}a{text-underline-offset:3px}a,button,select{cursor:pointer}button{background:none;border:0;padding:0}button:disabled{opacity:.55;cursor:default}button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e57036;outline-offset:3px}button:active{transform:translateY(1px)}
 nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1230px;width:92%;margin:auto;padding:20px 0;border-bottom:1px solid var(--line)}nav button,.flex,.pill,.primary,.back,.minor{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .logo{font:bold 34px/1 var(--serif);letter-spacing:-2px;color:var(--blue)}.navtools{display:flex;gap:20px;font-size:15px;font-weight:600}.navtools button,.back,.minor{min-height:44px}.navtools button:hover,.active,.minor,.back{color:var(--blue)}
@@ -25,40 +25,53 @@ main{overflow-wrap:anywhere}.hero h1{max-width:550px}.hero p{max-width:510px}.he
 .navtools button:first-child{display:inline-flex}.navtools{align-items:center}#saved{color:var(--blue)}
 .place{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 14px;color:var(--blue)}
 .place select,.place input{border:1px solid #c8c6d7;border-radius:10px;background:#fffefa;max-width:100%;padding:10px;min-height:44px}.place input{width:118px;color:var(--ink)}
-.try{margin-top:14px;display:inline-flex;align-items:center;text-align:left;font-weight:600;color:var(--blue);gap:8px;min-height:44px}.try:hover{text-decoration:underline}.case{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;border-block:1px solid var(--line);padding:26px 0;align-items:center}.case p{margin:6px 0 4px}.case button{border:1px solid #ccc9f9;background:#efedff;border-radius:16px;padding:20px;text-align:left;color:var(--blue);font:24px/1.25 var(--serif);letter-spacing:-.03em;transition:background .2s}.case button:hover{background:#e5e1ff}.case .go{display:flex;font:600 14px/1.4 Inter,sans-serif}.case h2{font-size:32px}
+.try{margin-top:14px;display:inline-flex;align-items:center;text-align:left;font-weight:600;color:var(--blue);gap:8px;min-height:44px}.try:hover{text-decoration:underline}.case{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;border-block:1px solid var(--line);padding:26px 0;align-items:center}.case p{margin:6px 0 4px}.case button{border:1px solid #ccc9f9;background:#efedff;border-radius:16px;padding:20px;text-align:left;color:var(--blue);font:24px/1.25 var(--serif);letter-spacing:-.03em;transition:background .2s}.case button:hover{background:#e5e1ff}.case .go{display:flex;font:600 14px/1.4 Grenze,Georgia,serif}.case h2{font-size:32px}
 .sub h2{font-size:clamp(28px,3vw,36px)}.sub>.over{margin-top:20px}.sub .primary{text-decoration:none;text-align:center}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:15px}.actions .minor,.minor{font-weight:600;min-height:44px}.sub .intro{padding-top:22px}.intro .cover{width:20%}
 .sub .branch{padding:20px;flex-wrap:wrap;gap:14px}.branch .grow{flex-basis:60%}.branch b{font-size:18px;line-height:1.25}.branch small{margin-top:6px}.branch.hit{border:1px solid var(--blue);background:#efedff}.hit small{color:#3831a8}.distance{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
 .info{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}.info h2{margin:7px 0 10px}.info p+p{margin-top:6px}.info h3{margin:10px 0}.info p,.sub .reason{max-width:640px}.copy{font:15px/1.4 monospace;border:1px solid var(--line);border-radius:10px;background:#fffefa;display:block;margin-top:10px;user-select:all;padding:12px 15px}.sub label{font-size:14px;font-weight:600}.filters{margin:16px 0}.filters .pill[aria-pressed=true]{background:var(--blue);color:white}.filters .pill[aria-pressed=false]{background:transparent}.sub .note a{color:var(--blue)}.sub code{letter-spacing:-.035em}.sub .row{flex-wrap:wrap}.sub .meta{margin-top:14px}.sub .space{margin-top:24px}#alert{pointer-events:none}.spin{height:34px;width:34px;border-radius:50%;border:3px solid #ccc9f9;border-top-color:var(--blue);animation:spin .9s linear infinite;margin-top:32px}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:780px){.case{grid-template-columns:1fr;gap:12px;padding:20px 0}.case h2{font-size:27px}.case button{font-size:21px}.hero .fan{height:158px}.hero .fan .cover{width:91px}.info{padding:17px}.sub .branch{padding:15px;gap:9px}.sub .branch b{font-size:16px}.branch .grow{flex-basis:53%}.try{margin-top:6px;font-size:15px}.place{margin:8px 0 12px}.place select{max-width:calc(100% - 31px)}.search input{font-size:16px}.distance{font-size:14px}.sub .intro h1{font-size:32px}.sub .intro{gap:15px}.intro .cover{width:23%}}
 @media(max-width:420px){#saved .ico{display:none}.logo{font-size:28px;gap:4px}.logo svg{width:26px}.navtools button{font-size:13px}.badge{min-width:18px;padding:2px 5px}.hero h1{font-size:40px}.sub .info a.primary{width:100%}.case .go{font-size:13px}}
+:root{--serif:"Grenze Gotisch",Georgia,serif}
+body{font:19px/1.42 Grenze,Georgia,serif;letter-spacing:0}
+h1,h2,h3,h4,h5,h6,.logo,.row h2,.sub h1,.intro h1,.hero h1,.case h2,.sub h2,.sub .branch b{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.04}
+.hero h1{font-size:clamp(55px,5.8vw,84px);max-width:13ch;text-wrap:balance}
+.hero h1 i{font-style:normal;font-weight:600}
+.logo{font-size:39px;gap:7px;color:var(--ink);white-space:nowrap}
+.logo img{width:48px;height:auto}.navtools{font-size:18px}.navtools button{white-space:nowrap}
+.over{font-size:14px;letter-spacing:.105em}.hero p{font-size:22px;line-height:1.32;max-width:475px}
+.hero .search{margin:23px 0 14px}.search input{font-size:21px}.place{font-size:18px}
+.case button{font:400 26px/1.24 Grenze,Georgia,serif;letter-spacing:0}.case .go{font:600 17px/1.4 Grenze,Georgia,serif}
+.small,small,footer,.reason,.sub .reason,.sub label,.note,.note summary,.minor,.try,.filters .pill,.pill,.sub .back{font-size:17px;letter-spacing:0}
+.sub .branch b{font-size:24px}.sub .branch small{font-size:16px}.sub .muted{letter-spacing:0}
+.sub .info h3{font-size:26px;letter-spacing:.02em}
+.character{display:flex;flex-direction:column;align-items:center}
+.character [data-agent]{width:min(100%,466px);aspect-ratio:1}
+.view-controls{display:flex;gap:22px;color:var(--blue);font-size:17px;margin-top:-16px;position:relative;align-items:center}
+.view-controls a,.view-controls button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:550}.view-controls button[hidden]{display:none}
+.view-controls a:hover,.view-controls button:hover{text-decoration:underline}
+.agent-message{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:#e9f4fd;color:#202c4b;border-radius:18px;margin:15px 0;font-size:19px;line-height:1.3}.agent-message p{margin:0}
+@media(max-width:780px){
+ .hero{gap:4px}.character{order:-1}.character [data-agent]{width:clamp(172px,28svh,252px)}
+ .view-controls{margin-top:-16px;font-size:16px;gap:16px}
+ .hero h1{font-size:clamp(39px,9.6vw,58px);max-width:none;margin:4px 0 10px}
+ .hero p{font-size:19px}.hero .search{margin:17px 0 8px}.search input{font-size:18px}
+ .navtools{gap:12px}.navtools button{font-size:16px}.logo{font-size:31px;gap:4px}.logo img{width:39px}
+ .place,.try,.case .go,.distance,.sub .reason{font-size:16px}.sub .branch b{font-size:21px}.sub .branch small{font-size:16px}
+ .over{font-size:13px}.case button{font-size:22px}.agent-message{font-size:17px;gap:6px}.agent-message [data-mini]{width:60px}
+}
+@media(max-width:380px){.logo{font-size:26px}.logo img{width:32px}.navtools{gap:9px}.navtools button{font-size:15px}.place select{padding:8px}.hero h1{font-size:37px}}
 </style></head>
-<body><nav aria-label="Primary"><button class="logo" data-action="home" aria-label="Spine home"><svg width="33" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M1 5Q11 4 16 10V32Q10 26 1 27Z M33 5Q23 4 18 10V32Q24 26 33 27Z" fill="currentColor"/><path d="M21 1H28V19L24.5 16L21 19Z" fill="#ff6832"/></svg>Spine</button><div class="navtools"><button data-action="connect">Connect MCP</button><button data-action="shelf" id="saved"></button></div></nav>
-<main id="main" tabindex="-1" style="outline:0"></main><footer><span>Independent prototype by <a href="/projects/spine" target="_top">Reid Slaughter</a></span><span>Books via <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a> · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span></footer><div id="alert" role="status"></div>
+<body><nav aria-label="Primary"><button class="logo" data-action="home" aria-label="Cat Find home"><img src="/cat-find/Cat-Find.svg" alt="" width="48" height="39">Cat Find</button><div class="navtools"><button data-action="connect">Connect MCP</button><button data-action="shelf" id="saved"></button></div></nav>
+<main id="main" tabindex="-1" style="outline:0"></main><footer><span>Independent prototype by <a href="/projects/cat-find" target="_top">Reid Slaughter</a></span><span>Books via <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a> · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span></footer><div id="alert" role="status"></div>
 <script>
 "use strict"
-const books=[["Moby-Dick", "Herman Melville"], ["The Secret Garden", "Frances Hodgson Burnett"], ["Around the World in 80 Days", "Jules Verne"], ["Frankenstein", "Mary Shelley"], ["Pride and Prejudice", "Jane Austen"], ["The Time Machine", "H. G. Wells"], ["Twenty Thousand Leagues Under the Seas", "Jules Verne"], ["Little Women", "Louisa May Alcott"], ["Treasure Island", "Robert Louis Stevenson"], ["The Wonderful Wizard of Oz", "L. Frank Baum"], ["Alice\u2019s Adventures in Wonderland", "Lewis Carroll"], ["The Hound of the Baskervilles", "Arthur Conan Doyle"], ["Dracula", "Bram Stoker"], ["A Tale of Two Cities", "Charles Dickens"], ["The War of the Worlds", "H. G. Wells"], ["The Odyssey", "Homer"]],normanCover="<span class=\"cover\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 300\"> \n<defs><g id=\"petal\"><ellipse cx=\"0\" cy=\"-32\" rx=\"15\" ry=\"39\" fill=\"none\" stroke=\"#FFF8DD\" stroke-width=\"1.8\"/></g></defs>\n<rect width=\"200\" height=\"300\" fill=\"#3937BB\"/>\n<g fill=\"#FFFAE3\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" letter-spacing=\"-1.1\">\n<text x=\"100\" y=\"33\">The Design of</text><text x=\"100\" y=\"58\">Everyday Things</text></g>\n<g transform=\"translate(100,160)\"><circle r=\"78\" fill=\"#ff6b39\"/>\n<use href=\"#petal\" transform=\"rotate(0)\"/><use href=\"#petal\" transform=\"rotate(15)\"/><use href=\"#petal\" transform=\"rotate(30)\"/><use href=\"#petal\" transform=\"rotate(45)\"/><use href=\"#petal\" transform=\"rotate(60)\"/><use href=\"#petal\" transform=\"rotate(75)\"/><use href=\"#petal\" transform=\"rotate(90)\"/><use href=\"#petal\" transform=\"rotate(105)\"/><use href=\"#petal\" transform=\"rotate(120)\"/><use href=\"#petal\" transform=\"rotate(135)\"/><use href=\"#petal\" transform=\"rotate(150)\"/><use href=\"#petal\" transform=\"rotate(165)\"/><use href=\"#petal\" transform=\"rotate(180)\"/><use href=\"#petal\" transform=\"rotate(195)\"/><use href=\"#petal\" transform=\"rotate(210)\"/><use href=\"#petal\" transform=\"rotate(225)\"/><use href=\"#petal\" transform=\"rotate(240)\"/><use href=\"#petal\" transform=\"rotate(255)\"/><use href=\"#petal\" transform=\"rotate(270)\"/><use href=\"#petal\" transform=\"rotate(285)\"/><use href=\"#petal\" transform=\"rotate(300)\"/><use href=\"#petal\" transform=\"rotate(315)\"/><use href=\"#petal\" transform=\"rotate(330)\"/><use href=\"#petal\" transform=\"rotate(345)\"/>\n<circle r=\"13\" fill=\"#3937BB\"/></g>\n<text fill=\"#fffadd\" font-family=\"Arial,sans-serif\" font-size=\"11\" x=\"100\" y=\"279\" text-anchor=\"middle\" letter-spacing=\"1.4\">DON NORMAN</text></svg>\n</span>"
+const normanCover="<span class=\"cover\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 300\"> \n<defs><g id=\"petal\"><ellipse cx=\"0\" cy=\"-32\" rx=\"15\" ry=\"39\" fill=\"none\" stroke=\"#FFF8DD\" stroke-width=\"1.8\"/></g></defs>\n<rect width=\"200\" height=\"300\" fill=\"#3937BB\"/>\n<g fill=\"#FFFAE3\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" letter-spacing=\"-1.1\">\n<text x=\"100\" y=\"33\">The Design of</text><text x=\"100\" y=\"58\">Everyday Things</text></g>\n<g transform=\"translate(100,160)\"><circle r=\"78\" fill=\"#ff6b39\"/>\n<use href=\"#petal\" transform=\"rotate(0)\"/><use href=\"#petal\" transform=\"rotate(15)\"/><use href=\"#petal\" transform=\"rotate(30)\"/><use href=\"#petal\" transform=\"rotate(45)\"/><use href=\"#petal\" transform=\"rotate(60)\"/><use href=\"#petal\" transform=\"rotate(75)\"/><use href=\"#petal\" transform=\"rotate(90)\"/><use href=\"#petal\" transform=\"rotate(105)\"/><use href=\"#petal\" transform=\"rotate(120)\"/><use href=\"#petal\" transform=\"rotate(135)\"/><use href=\"#petal\" transform=\"rotate(150)\"/><use href=\"#petal\" transform=\"rotate(165)\"/><use href=\"#petal\" transform=\"rotate(180)\"/><use href=\"#petal\" transform=\"rotate(195)\"/><use href=\"#petal\" transform=\"rotate(210)\"/><use href=\"#petal\" transform=\"rotate(225)\"/><use href=\"#petal\" transform=\"rotate(240)\"/><use href=\"#petal\" transform=\"rotate(255)\"/><use href=\"#petal\" transform=\"rotate(270)\"/><use href=\"#petal\" transform=\"rotate(285)\"/><use href=\"#petal\" transform=\"rotate(300)\"/><use href=\"#petal\" transform=\"rotate(315)\"/><use href=\"#petal\" transform=\"rotate(330)\"/><use href=\"#petal\" transform=\"rotate(345)\"/>\n<circle r=\"13\" fill=\"#3937BB\"/></g>\n<text fill=\"#fffadd\" font-family=\"Arial,sans-serif\" font-size=\"11\" x=\"100\" y=\"279\" text-anchor=\"middle\" letter-spacing=\"1.4\">DON NORMAN</text></svg>\n</span>"
 const main=document.querySelector('main'),saved=document.querySelector('#saved'),toast=document.querySelector('#alert')
 const icons={search:'<circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/>',go:'<path d="M4 12h16m-7-7 7 7-7 7"/>',back:'<path d="M20 12H4m7-7-7 7 7 7"/>',mark:'<path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/>',print:'<path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>',audio:'<path d="M3 15v-3a9 9 0 1 1 18 0v3M3 13h4v8H5q-2 0-2-2ZM21 13h-4v8h2q2 0 2-2Z"/>',ebook:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',loc:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',check:'<path d="m4 12 5 5L20 6"/>',arrow:'<path d="M5 19 19 5M5 5h14v14"/>'}
 function ico(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">'+icons[k]+'</svg>'}
 const escapeHTML=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const palette=['182C65 F5CE65 4393C3 FFF7DD','125849 FFA881 B1DCA7 FDF1C2','EC6935 FCF0B2 8A302C FFF3DE','31264C D3ED78 8666B9 F9F1D3','FACDD1 9C3650 DB6660 5E1546','ECAC33 1C2453 F8D690 151B4F','097D8E FBA44E 9DD4D7 FFF5D1','81304D F3AC49 C65074 FDE4BC','E7C46B 1C6555 BD5C34 242A42','2A644A FFDE63 74BC79 FDF2D2','584FB6 FF9F80 AB96EA FFEBC0','293331 D5CF90 98AA7D FFFFF0','581F32 F83D37 C71C2C FFD8BC','183959 FA8867 4186B0 F1DBBA','952B26 FFCE63 F37348 FFE8BA','394476 FFCC7A 808FD7 FFF1BE']
-const lines=['Moby-Dick','The Secret|Garden','Around the|World in|80 Days','Frankenstein','Pride and|Prejudice','The Time|Machine','Twenty|Thousand|Leagues Under|the Seas','Little Women','Treasure|Island','The Wonderful|Wizard of Oz','Alice’s Adventures|in Wonderland','The Hound of|the Baskervilles','Dracula','A Tale of|Two Cities','The War of|the Worlds','The Odyssey']
-function artwork(n){
- const [base,sun,tint,fg]=palette[n].split(' ').map(h=>'#'+h),title=lines[n].split('|'),fs=Math.min(n===2?28:34,Math.floor(317/Math.max(...title.map(l=>l.length)))),multi=(k,f)=>Array.from({length:k},(_,j)=>f(j)).join('')
- let shapes='',circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
- if([0,6,15].includes(n)){
- shapes=circle(112,164,46,sun)+multi(13,i=>'<path d="M-25 '+(172+i*10)+'q40 '+(-27+i)+' 83 -3t87 -4 90 -9v26H-25Z" fill="'+(i%2?base:tint)+'" stroke="'+(i%2?fg:tint)+'" stroke-width="1.4"/>')
- if(!n)shapes+='<path fill="'+fg+'" d="M91 190Q94 176 80 168T58 144Q77 148 88 152Q96 156 99 165Q106 146 136 145Q131 162 114 168Q101 174 102 188Z"/>'
- }else if([1,4,7,9].includes(n)){
- shapes=multi(6,k=>{let x=12+k*36,y=125+(k%3)*24;return '<path stroke="'+fg+'" stroke-width="2" d="M'+x+' '+y+'v170"/>'+multi(5,i=>'<ellipse rx="9" ry="22" cx="'+x+'" cy="'+(y+30+i*24)+'" fill="'+(i%2?fg:tint)+'" transform="rotate('+(i%2?-45:45)+' '+x+' '+(y+30+i*24)+')"/>')+multi(7,i=>'<ellipse rx="9" ry="16" cx="'+x+'" cy="'+(y-11)+'" transform="rotate('+i*360/7+' '+x+' '+y+')" fill="'+sun+'"/>')+circle(x,y,6,base)})
- }else if([2,5,10,14].includes(n)){
- shapes=circle(100,190,71,sun)+multi(12,i=>'<ellipse transform="rotate('+i*15+' 100 190)" cx="100" cy="190" rx="89" ry="35" stroke="'+fg+'" fill="none" stroke-width="1.2"/>')+circle(100,190,21,base)+circle(164,130,9,tint)
- }else shapes=circle(98,175,60,sun)+multi(7,i=>'<path d="M-10 '+(249+i*8)+'l'+(63+i*9)+' -'+(70-i*5)+' 34 30 30 -'+(65-i*3)+' 97 98v35H-10Z" fill="'+(i%2?base:tint)+'" stroke="'+fg+'" stroke-width="1.2"/>')
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" aria-hidden="true"><path fill="'+base+'" d="M0 0H200V300H0Z"/>'+shapes+'<path d="M16 263H184V290H16Z" fill="'+base+'"/><g font-family="Georgia,serif" text-anchor="middle" fill="'+fg+'">'+title.map((l,i)=>'<text x="102" y="'+(24+fs*.74+i*fs*.99)+'" font-size="'+fs+'" letter-spacing="-1.4">'+l+'</text>').join('')+'<text x="101" y="281" font-family="Arial,sans-serif" font-size="10.5" letter-spacing=".4">'+books[n][1].toUpperCase()+'</text></g></svg>'
-}
-const cover=n=>'<span class="cover">'+artwork(n)+'</span>'
 
-const e=escapeHTML, ENDPOINT='https://www.reidhslaughter.com/api/spine/mcp', ISBN='9780465050659'
+const e=escapeHTML, ENDPOINT='https://www.reidhslaughter.com/api/cat-find/mcp', ISBN='9780465050659'
 const places=[['tamu','Texas A&M · Student Center'],['cedar','Cedar Rapids · Downtown'],['zip','Enter a US ZIP code'],['device','Use my location']]
 let q='',place='tamu',zip='',radius=5,editions,book,results,library,shelf=[],serial=0,ready,job=0,timer,view='home',originView='home',lastError
 try{shelf=JSON.parse(localStorage.getItem('spine.notes.v2')||'[]');if(!Array.isArray(shelf))shelf=[]}catch{}
@@ -73,11 +86,12 @@ function back(action='home',label='New search'){return btn(action,ico('back')+la
 function show(page,html,keep=false){
  job++;view=page;badge()
  main.innerHTML=page==='home'?html:'<section class="sub">'+html+'</section>'
+ window.placeCat?.(page)
  if(!keep){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 async function rpc(method,params={},notify=false){
- const r=await fetch('/api/spine/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(16500)})
- if(!r.ok)throw Error('Spine could not reach the library service. Please try again.')
+ const r=await fetch('/api/cat-find/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(16500)})
+ if(!r.ok)throw Error('Cat Find could not reach the library service. Please try again.')
  if(notify)return
  const data=await r.json()
  if(data.error)throw Error(data.error.message)
@@ -85,7 +99,7 @@ async function rpc(method,params={},notify=false){
  return data.result
 }
 async function connect(){
- await rpc('initialize',{protocolVersion:'2025-11-25',clientInfo:{name:'spine-browser',version:'1.0.0'},capabilities:{}})
+ await rpc('initialize',{protocolVersion:'2025-11-25',clientInfo:{name:'cat-find-browser',version:'1.0.0'},capabilities:{}})
  await rpc('notifications/initialized',{},true)
  return (await rpc('tools/list')).tools
 }
@@ -96,19 +110,19 @@ async function call(name,args){
  return (await rpc('tools/call',{name,arguments:args})).structuredContent
 }
 function selector(){
- return `<div class="place">${ico('loc')}<select id="place" aria-label="Starting point">${places.map(([val,label])=>`<option value="${val}" ${val===place?'selected':''}>${label}</option>`).join('')}</select><input id="zip" inputmode="numeric" aria-label="US ZIP code" pattern="[0-9]{5}" placeholder="ZIP code" maxlength="5" value="${e(zip)}" ${place==='zip'?'required':'hidden disabled'}></div><p id="geo" class="small muted" ${place==='device'?'':'hidden'}>When you search nearby, your browser asks for location access. Spine sends a rounded map point to the server and a coarser one to OpenStreetMap. You can also choose a ZIP code.</p>`
+ return `<div class="place">${ico('loc')}<select id="place" aria-label="Starting point">${places.map(([val,label])=>`<option value="${val}" ${val===place?'selected':''}>${label}</option>`).join('')}</select><input id="zip" inputmode="numeric" aria-label="US ZIP code" pattern="[0-9]{5}" placeholder="ZIP code" maxlength="5" value="${e(zip)}" ${place==='zip'?'required':'hidden disabled'}></div><p id="geo" class="small muted" ${place==='device'?'':'hidden'}>When you search nearby, your browser asks for location access. Cat Find sends a rounded map point to the server and a coarser one to OpenStreetMap. You can also choose a ZIP code.</p>`
 }
 function home(){
- show('home',`<section class="hero"><div><div class="over">Library search &nbsp; / &nbsp; 5 mile radius</div><h1>Find your edition <i>nearby.</i></h1><p class="muted">Start with a citation from your syllabus. Check the edition, then see which libraries to try.</p>
+ show('home',`<section class="hero"><div><div class="over">Your library agent</div><h1>Which book do <i>you need?</i></h1><p class="muted">Give me a title, ISBN or citation. I’ll help you check your edition and find libraries within five miles.</p>
  <form id="search"><div class="search">${ico('search')}<input type="search" id="q" placeholder="Title, citation or ISBN" aria-label="Title, citation or ISBN" value="${e(q)}" maxlength="200" required enterkeyhint="search"><button aria-label="Find editions">${ico('go')}</button></div>${selector()}</form>
  ${btn('example','Try the Texas A&amp;M example '+ico('go'),'try')}</div>
- <div class="fan" aria-hidden="true">${cover(1)+cover(2)+normanCover}</div></section>
- <section class="case"><div><h2>Ask from your AI assistant.</h2><p class="muted">Spine gives a compatible assistant the same two library tools this page uses.</p>${btn('connect','Connect to Spine '+ico('go'))}</div>
+ <div class="character"><div data-agent></div><div class="view-controls"><a href="/cat-find/model.html" target="_top">Explore in 3D ↗</a><button type="button" data-pause hidden>Pause</button></div></div></section>
+ <section class="case"><div><h2>Already using an AI assistant?</h2><p class="muted">Connect Cat Find through MCP to look up books and nearby libraries in the same chat as your reading list.</p>${btn('connect','Connect to Cat Find '+ico('go'))}</div>
  <button data-action="example">“Where can I find the 2013 print edition of <i>The Design of Everyday Things</i> within five miles of the Texas A&amp;M Student Center?”<span class="go">Run this example ${ico('go')}</span></button></section>
- <details class="note"><summary>Coverage and privacy</summary><p>The campus example uses three selected libraries and one archived catalog record. The Cedar Rapids area includes links to the Metro Library Network catalog. For other books, Spine sends your search to Open Library. Other starting points use OpenStreetMap, with US ZIP centers from Zippopotam.us or an optional rounded device location. Results can be incomplete. Use a title or ISBN and leave personal details out of citations.</p><p>Spine does not access a library account or place holds. Saved notes live in this browser. This is an independent project with no library affiliation.</p></details>`)
+ <details class="note"><summary>Coverage and privacy</summary><p>The campus example uses three selected libraries and one archived catalog record. The Cedar Rapids area includes links to the Metro Library Network catalog. For other books, Cat Find sends your search to Open Library. Other starting points use OpenStreetMap, with US ZIP centers from Zippopotam.us or an optional rounded device location. Results can be incomplete. Use a title or ISBN and leave personal details out of citations.</p><p>Cat Find does not access a library account or place holds. Saved notes live in this browser. This is an independent project with no library affiliation.</p></details>`)
 }
 function busy(label,action='home'){
- show('loading',back(action,'Cancel')+`<div class="spin"></div><h1 role="status">${label}</h1>`)
+ show('loading',back(action,'Cancel')+`<div class="agent-message"><div data-agent data-mini></div><h1 style="font-size:29px" role="status">${label}</h1></div>`)
  return job
 }
 function fail(err,token,action){
@@ -126,7 +140,7 @@ async function search(){
 }
 function choose(){
  const rows=editions.records
- show('choose',back('home','Edit search')+`<div class="over">01 &nbsp; / &nbsp; Identify the book</div><h1>${rows.length?'Check the edition':editions.retry?'Book lookup unavailable':'No matching edition'}</h1><p class="reason">${e(editions.source)}. ${rows.length?'Check the details against your reading list.':'You can still look for libraries using the text you entered.'}</p>
+ show('choose',back('home','Edit search')+`<div class="over">01 &nbsp; / &nbsp; Identify the book</div><h1>${rows.length?'Check the edition':editions.retry?'Book lookup unavailable':'No matching edition'}</h1><div class="agent-message"><div data-agent data-mini></div><p>${e(editions.source)}. ${rows.length?'Does this match your reading list?':'You can still look for libraries using the text you entered.'}</p></div>
  <form id="choose">${selector()}${rows.map((b,i)=>`<article class="result">${b.isbn===ISBN?normanCover:''}<div class="body"><h2>${e(b.title)}</h2><p class="reason">${meta(b)}${!b.isbn&&!b.year?' · Edition unconfirmed':''}</p><div class="actions">${btn('pick','Find nearby libraries '+ico('go'),'primary',i)}${link(b.guide||b.record,b.guide?'Citation source':'Open Library')}</div></div></article>`).join('')}
  ${btn('direct','Search nearby using “'+e(q)+'” '+ico('go'),rows.length?'minor':'primary')}</form>
  <p class="note">A title match can cover many editions. For the most specific search, enter the ISBN from your syllabus. ${link(editions.retry,'Retry on Open Library')}</p>`)
@@ -150,7 +164,7 @@ async function nearby(){
 function branches(keep=false){
  const rows=results.libraries.filter(x=>x.within?x.within.includes(radius):x.miles<=radius)
  show('branches',back('choose','Change edition or place')+heading(book,'02 &nbsp; / &nbsp; Locate a copy')+`<h2>Nearby libraries</h2><p class="muted">From ${e(results.origin)}</p><div class="filters" role="group" aria-label="Search radius">${[1,3,5].map(n=>`<button class="pill" data-action="radius" data-i="${n}" aria-pressed="${n===radius}">${n} mi</button>`).join('')}</div>
- <p class="reason" role="status">${rows.some(p=>p.record)?'One archived catalog match. Check availability before you go.':rows.length?'These are nearby libraries. No item record is verified for this search.':'No libraries returned in this radius. Try another starting point or a larger radius.'}</p>
+ <div class="agent-message"><div data-agent data-mini></div><p role="status">${rows.some(p=>p.record)?'I found one archived catalog match. Check availability before you go.':rows.length?'These are nearby libraries. No item record is verified for this search.':'No libraries returned in this radius. Try another starting point or a larger radius.'}</p></div>
  ${rows.map((p,i)=>btn('visit',`<span class="grow"><b>${e(p.name)}</b><small>${p.record?'Archived listing · Check availability':'No verified item record'}</small></span><span class="distance">${p.miles.toFixed(2)} mi</span>${ico('go')}`,'branch'+(p.record?' hit':''),i)).join('')}
  <p class="note">${e(results.coverage)} ${e(results.notice)}</p>${btn('home','Start another search '+ico('go'),'try')}`,keep)
  if(keep)main.querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -167,7 +181,7 @@ function list(){
  show('shelf',back()+'<h1>Saved notes</h1><p class="muted">Saved on this device. Verify availability with each library.</p>'+ (shelf.length?shelf.map(({b,p},i)=>btn('reopen',`<span class="grow"><b>${e(b.title)}</b><small>${e(p.name)} ${p.callNumber?'· '+e(p.callNumber):''}</small></span>${ico('go')}`,'branch',i)).join(''):'<p class="note">Choose a library and save a visit note here.</p>'+btn('example','Try the campus example '+ico('go'))))
 }
 function connectPage(){
- show('connect',back('home','Search in browser')+`<div class="over">Read-only MCP server</div><h1>Connect your assistant.</h1><p class="reason">In a client that supports remote Model Context Protocol servers, add Spine with Streamable HTTP and no authentication. Use this URL in its connection settings.</p><code class="copy">${ENDPOINT}</code><div class="actions">${btn('endpoint','Copy server URL','primary')}${btn('test','Test connection')}</div><p id="status" role="status"></p><div class="info"><h2>Try asking</h2><p>“I need the 2013 edition of <i>The Design of Everyday Things</i>. Which libraries are within five miles of the Texas A&amp;M Memorial Student Center? Which have a matching record?”</p>${btn('example','Run in browser '+ico('go'),'try')}</div><div class="note"><b>What gets shared</b><p><code>search_editions</code> uses a book citation or ISBN. <code>find_nearby_libraries</code> uses the title or ISBN and a starting point. Use <code>tamu</code> for the example, <code>cedar</code> for Cedar Rapids, a US ZIP code or a rounded map point you choose to share.</p><p>Other searches may go to Open Library, Zippopotam.us and OpenStreetMap. Leave personal details out. The assistant handles language. Spine returns records, distances and links. Only the library can confirm stock and place a hold.</p></div>`)
+ show('connect',back('home','Search in browser')+`<div class="over">Read-only MCP server</div><h1>Connect your assistant.</h1><p class="reason">In a client that supports remote Model Context Protocol servers, add Cat Find with Streamable HTTP and no authentication. Use this URL in its connection settings.</p><code class="copy">${ENDPOINT}</code><div class="actions">${btn('endpoint','Copy server URL','primary')}${btn('test','Test connection')}</div><p id="status" role="status"></p><div class="info"><h2>Try asking</h2><p>“I need the 2013 edition of <i>The Design of Everyday Things</i>. Which libraries are within five miles of the Texas A&amp;M Memorial Student Center? Which have a matching record?”</p>${btn('example','Run in browser '+ico('go'),'try')}</div><div class="note"><b>What gets shared</b><p><code>search_editions</code> uses a book citation or ISBN. <code>find_nearby_libraries</code> uses the title or ISBN and a starting point. Use <code>tamu</code> for the example, <code>cedar</code> for Cedar Rapids, a US ZIP code or a rounded map point you choose to share.</p><p>Other searches may go to Open Library, Zippopotam.us and OpenStreetMap. Leave personal details out. The assistant handles language. Cat Find returns records, distances and links. Only the library can confirm stock and place a hold.</p></div>`)
 }
 async function copy(t){
  try{await navigator.clipboard.writeText(t);say('Copied')}catch{
@@ -219,4 +233,4 @@ document.addEventListener('click',async ev=>{
  }
 })
 home()
-</script></body></html>
+</script><script src="/cat-find/viewer.js" data-base="/cat-find/"></script></body></html>

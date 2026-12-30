@@ -2,13 +2,14 @@
 const nextConfig = {
   async redirects() {
     return [
+      { source: "/apps/spine", destination: "/apps/cat-find", permanent: true },
       // The Texture Wizard's features now live in the Enfusion Field Kit; send its old URL to that case study.
       { source: "/projects/arma-reforger-texture-wizard", destination: "/projects/enfusion-field-kit", permanent: true },
     ]
   },
   async rewrites() {
     return [
-      { source: "/apps/spine", destination: "/apps/spine.html" },
+      { source: "/apps/cat-find", destination: "/apps/spine.html" },
       { source: "/enfusion_field_kit_beta", destination: "/enfusion-field-kit-beta/index.html?demo=1" },
       // Fleet Console publishes a path-aware build with each successful Pages deployment.
       // Serve it as a standalone document, keeping its React runtime and CSS isolated.

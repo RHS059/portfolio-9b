@@ -1,3 +1,6 @@
+@font-face{font-family:Grenze;src:url("/fonts/spine/Grenze.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Grenze;src:url("/fonts/spine/Grenze-Italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url("/fonts/spine/GrenzeGotisch.woff2") format("woff2");font-weight:100 900;font-display:swap}
 .page {
   --page: #fbfafc;
   --sidebar: oklch(0.972 0.008 92);
@@ -138,3 +141,10 @@
 .page .filmLinks a:last-child:hover { text-decoration: underline; text-underline-offset: 3px; }
 .page .info a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) { .filmLinks { margin-top: 12px; } .info > div + div { margin-top: 6px; } }
+
+.card[data-slug="cat-find"] .info{font-family:Grenze,Georgia,serif}
+.card[data-slug="cat-find"] .t{font:600 31px/1.1 "Grenze Gotisch",Georgia,serif;letter-spacing:0}
+.card[data-slug="cat-find"] .sub{font-size:16px;line-height:1.25}
+.card[data-slug="cat-find"] .outcome{font-size:19px;line-height:1.3}
+.card[data-slug="cat-find"] .chip{font-size:14px}
+.card[data-slug="cat-find"] .filmLinks a{font-size:17px}

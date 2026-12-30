@@ -1,0 +1,5 @@
+.cat-agent{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:2px;border-radius:30%}
+.cat-agent:active{cursor:grabbing}.cat-agent:focus-visible{outline:2px solid #3736bb}
+.cat-agent:after{position:absolute;content:"";inset:87% 17% 4%;z-index:-1;background:radial-gradient(ellipse closest-side,#121d3836,transparent)}
+.cat-agent img,.cat-agent canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cat-agent canvas{opacity:0}.cat-agent img[hidden]{display:none}
+[data-mini]{width:77px;flex:none;margin:-5px 0}[data-mini] .cat-agent{pointer-events:none}[data-mini] .cat-agent:after{display:none}
