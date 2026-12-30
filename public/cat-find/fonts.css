@@ -1,2 +1,1 @@
-@font-face{font-family:"Cat Text";font-weight:400 500;src:url("/fonts/cat-find/DMSans_400Regular.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"Cat Text";font-weight:550 900;src:url("/fonts/cat-find/DMSans_700Bold.woff2") format("woff2");font-display:swap}
+:root{--cat-font:"Helvetica Neue",Helvetica,"Nimbus Sans",Arial,"Liberation Sans",sans-serif}
