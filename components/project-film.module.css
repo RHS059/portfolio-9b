@@ -1,0 +1,5 @@
+.frame { width: 100%; background: #f8f8f6; aspect-ratio: 16 / 9; overflow: hidden; }
+.frame :is(video, picture, img) { width: 100%; height: 100%; display: block; object-fit: contain; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .frame { aspect-ratio: 9 / 16; max-width: 56.25svh; margin-inline: auto; }
+}

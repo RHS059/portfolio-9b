@@ -1,3 +1,4 @@
+import ProjectFilm from "../../../components/project-film"
 import ProjectLayout from "../../../components/project-layout"
 import ProjectHero from "../../../components/project-hero"
 import ProjectSection from "../../../components/project-section"
@@ -268,6 +269,7 @@ export default function FleetFuelIntegrationProject() {
     <ProjectLayout sections={sections}>
       <div className="space-y-8 md:space-y-10">
         <ProjectHero {...projectData} />
+        <ProjectFilm film="fleet" />
 
         {sectionContent.map((section) => (
           <ProjectSection key={section.id} id={section.id} title={section.title} content={section.content} imagesSideBySide={section.id === "system-architecture" || section.id === "planning-collaboration"} />

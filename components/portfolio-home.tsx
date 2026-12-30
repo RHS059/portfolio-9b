@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import ProjectFilm from "./project-film"
 import PortfolioShell from "./portfolio-shell"
 import styles from "./portfolio-home.module.css"
 
@@ -9,6 +10,8 @@ const CFG = { shot: 2600, lead: 420, drift: true }
 const ROUTE_FADE_MS = 220
 
 type Project = {
+  film?: "fleet" | "spine"
+  demo?: string
   slug: string
   title: string
   date: string
@@ -24,6 +27,8 @@ type Project = {
 const projects: Project[] = [
   {
     slug: "fleet-fuel",
+    film: "fleet",
+    demo: "/apps/fleet-management",
     title: "Streamlining Fuel Management for Large Fleets",
     date: "2021",
     role: "Product Designer",
@@ -37,6 +42,20 @@ const projects: Project[] = [
       { src: "/fleet-management-vehicles.webp", alt: "Collective Fleet vehicle management interface showing fleet asset records" },
       { src: "/fleet-management-live-map.webp", alt: "Collective Fleet live map interface showing fleet vehicles and asset locations" },
     ],
+  },
+  {
+    slug: "spine",
+    film: "spine",
+    title: "Spine",
+    date: "2026",
+    role: "Product Designer & Design Engineer",
+    business: "Independent project · Library search",
+    outcome: "I built an MCP server that helps students and researchers take a citation to a library within five miles.",
+    tools: ["ChatGPT Codex"],
+    href: "/projects/spine",
+    demo: "/apps/spine",
+    hero: "/videos/spine-landscape.webp",
+    rest: [],
   },
   {
     slug: "enfusion-field-kit",
@@ -98,6 +117,31 @@ function DotcordLaunchCard() {
           </ul>
         </div>
         <p className={styles.outcome}>Designed and built Dotcord, and created its launch film and motion graphics.</p>
+      </div>
+    </article>
+  )
+}
+
+function FilmCard({ p }: { p: Project }) {
+  if (!p.film || !p.demo || !p.href) return null
+  return (
+    <article id={p.film} className={styles.card} data-slug={p.slug}>
+      <ProjectFilm film={p.film} />
+      <div className={styles.info}>
+        <div>
+          <h2 className={styles.t}><a href={p.href}>{p.title}</a></h2>
+          <p className={styles.sub}>{p.business}<br />{p.role} · {p.date}</p>
+          <ul className={styles.chips} aria-label="AI tools used">
+            {p.tools.map((tool) => <li className={styles.chip} key={tool}>{tool}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p className={styles.outcome}>{p.outcome}</p>
+          <div className={styles.filmLinks}>
+            <a href={p.href} aria-label={"Read case study for " + p.title}>Read case study</a>
+            <a href={p.demo} aria-label={"Open demo for " + p.title}>Open demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
     </article>
   )
@@ -214,7 +258,10 @@ export default function PortfolioHome() {
   return (
     <PortfolioShell leaving={leaving}>
       <DotcordLaunchCard />
-      {visible.map((p) => <Card key={p.slug} p={p} onNavigate={navigate} />)}
+      {visible.map((p) => p.film
+        ? <FilmCard key={p.slug} p={p} />
+        : <Card key={p.slug} p={p} onNavigate={navigate} />
+      )}
     </PortfolioShell>
   )
 }
