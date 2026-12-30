@@ -59,7 +59,7 @@ function artwork(n){
 const cover=n=>'<span class="cover">'+artwork(n)+'</span>'
 
 const e=escapeHTML, ENDPOINT='https://www.reidhslaughter.com/api/spine/mcp', ISBN='9780465050659'
-const places=[['tamu','Texas A&M · Student Center'],['cedar','Cedar Rapids · Downtown'],['zip','Enter a US ZIP code']]
+const places=[['tamu','Texas A&M · Student Center'],['cedar','Cedar Rapids · Downtown'],['zip','Enter a US ZIP code'],['device','Use my location']]
 let q='',place='tamu',zip='',radius=5,editions,book,results,library,shelf=[],serial=0,ready,job=0,timer,view='home',originView='home',lastError
 try{shelf=JSON.parse(localStorage.getItem('spine.notes.v2')||'[]');if(!Array.isArray(shelf))shelf=[]}catch{}
 function say(t){toast.textContent=t;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2600)}
@@ -96,7 +96,7 @@ async function call(name,args){
  return (await rpc('tools/call',{name,arguments:args})).structuredContent
 }
 function selector(){
- return `<div class="place">${ico('loc')}<select id="place" aria-label="Starting point">${places.map(([val,label])=>`<option value="${val}" ${val===place?'selected':''}>${label}</option>`).join('')}</select><input id="zip" inputmode="numeric" aria-label="US ZIP code" pattern="[0-9]{5}" placeholder="ZIP code" maxlength="5" value="${e(zip)}" ${place==='zip'?'required':'hidden disabled'}></div>`
+ return `<div class="place">${ico('loc')}<select id="place" aria-label="Starting point">${places.map(([val,label])=>`<option value="${val}" ${val===place?'selected':''}>${label}</option>`).join('')}</select><input id="zip" inputmode="numeric" aria-label="US ZIP code" pattern="[0-9]{5}" placeholder="ZIP code" maxlength="5" value="${e(zip)}" ${place==='zip'?'required':'hidden disabled'}></div><p id="geo" class="small muted" ${place==='device'?'':'hidden'}>When you search nearby, your browser asks for location access. Spine sends a rounded map point to the server and a coarser one to OpenStreetMap. You can also choose a ZIP code.</p>`
 }
 function home(){
  show('home',`<section class="hero"><div><div class="over">Library search &nbsp; / &nbsp; 5 mile radius</div><h1>Find your edition <i>nearby.</i></h1><p class="muted">Start with a citation from your syllabus. Check the edition, then see which libraries to try.</p>
@@ -105,7 +105,7 @@ function home(){
  <div class="fan" aria-hidden="true">${cover(1)+cover(2)+normanCover}</div></section>
  <section class="case"><div><h2>Ask from your AI assistant.</h2><p class="muted">Spine gives a compatible assistant the same two library tools this page uses.</p>${btn('connect','Connect to Spine '+ico('go'))}</div>
  <button data-action="example">“Where can I find the 2013 print edition of <i>The Design of Everyday Things</i> within five miles of the Texas A&amp;M Student Center?”<span class="go">Run this example ${ico('go')}</span></button></section>
- <details class="note"><summary>Coverage and privacy</summary><p>The campus example uses three selected libraries and one archived catalog record. For other books, Spine sends your search to Open Library. Other starting points use OpenStreetMap, with US ZIP centers from Zippopotam.us. Results can be incomplete. Use a title or ISBN and leave personal details out of citations.</p><p>Spine does not access a library account or place holds. Saved notes live in this browser. This is an independent project with no library affiliation.</p></details>`)
+ <details class="note"><summary>Coverage and privacy</summary><p>The campus example uses three selected libraries and one archived catalog record. The Cedar Rapids area includes links to the Metro Library Network catalog. For other books, Spine sends your search to Open Library. Other starting points use OpenStreetMap, with US ZIP centers from Zippopotam.us or an optional rounded device location. Results can be incomplete. Use a title or ISBN and leave personal details out of citations.</p><p>Spine does not access a library account or place holds. Saved notes live in this browser. This is an independent project with no library affiliation.</p></details>`)
 }
 function busy(label,action='home'){
  show('loading',back(action,'Cancel')+`<div class="spin"></div><h1 role="status">${label}</h1>`)
@@ -113,7 +113,7 @@ function busy(label,action='home'){
 }
 function fail(err,token,action){
  if(token!==job)return
- show('error',back()+`<h1>Search interrupted</h1><p class="reason">${e(err.name==='TimeoutError'?'The request timed out. Try again in a moment.':err.message)}</p><div class="actions">${btn(action,'Try again','primary')}${btn('example','Use the campus example')}</div>`)
+ show('error',(action==='nearby'?back('choose','Change edition or place'):back())+`<h1>Search interrupted</h1><p class="reason">${e(err.name==='TimeoutError'?'The request timed out. Try again in a moment.':err.message)}</p><div class="actions">${btn(action,'Try again','primary')}${btn('example','Use the campus example')}</div>`)
 }
 function meta(b){return [b.author,b.year,b.edition,b.format,b.isbn?'ISBN '+b.isbn:null].filter(Boolean).map(e).join(' · ')}
 function heading(b,lead){return `<div class="intro">${b.isbn===ISBN?normanCover:''}<div><div class="over">${lead}</div><h1>${e(b.title)}</h1><p class="muted">${meta(b)}</p></div></div>`}
@@ -126,15 +126,24 @@ async function search(){
 }
 function choose(){
  const rows=editions.records
- show('choose',back('home','Edit search')+`<div class="over">01 &nbsp; / &nbsp; Identify the book</div><h1>${rows.length?'Check the edition':'No matching edition'}</h1><p class="reason">${e(editions.source)}. ${rows.length?'Check the details against your reading list.':'You can still look for libraries using the text you entered.'}</p>
- <form id="choose">${selector()}${rows.map((b,i)=>`<article class="result">${b.isbn===ISBN?normanCover:''}<div class="body"><h2>${e(b.title)}</h2><p class="reason">${meta(b)||'Edition details unavailable'}</p><div class="actions">${btn('pick','Find nearby libraries '+ico('go'),'primary',i)}${link(b.guide||b.record,b.guide?'Citation source':'Open Library')}</div></div></article>`).join('')}
+ show('choose',back('home','Edit search')+`<div class="over">01 &nbsp; / &nbsp; Identify the book</div><h1>${rows.length?'Check the edition':editions.retry?'Book lookup unavailable':'No matching edition'}</h1><p class="reason">${e(editions.source)}. ${rows.length?'Check the details against your reading list.':'You can still look for libraries using the text you entered.'}</p>
+ <form id="choose">${selector()}${rows.map((b,i)=>`<article class="result">${b.isbn===ISBN?normanCover:''}<div class="body"><h2>${e(b.title)}</h2><p class="reason">${meta(b)}${!b.isbn&&!b.year?' · Edition unconfirmed':''}</p><div class="actions">${btn('pick','Find nearby libraries '+ico('go'),'primary',i)}${link(b.guide||b.record,b.guide?'Citation source':'Open Library')}</div></div></article>`).join('')}
  ${btn('direct','Search nearby using “'+e(q)+'” '+ico('go'),rows.length?'minor':'primary')}</form>
  <p class="note">A title match can cover many editions. For the most specific search, enter the ISBN from your syllabus. ${link(editions.retry,'Retry on Open Library')}</p>`)
+}
+function locationPoint(){
+ return new Promise((resolve,reject)=>{
+  const denied=()=>reject(Error('Location unavailable. Choose a ZIP code or another starting point.'))
+  if(!navigator.geolocation){denied();return}
+  navigator.geolocation.getCurrentPosition(pos=>resolve(pos.coords.latitude.toFixed(3)+','+pos.coords.longitude.toFixed(3)),denied,{enableHighAccuracy:false,timeout:9000,maximumAge:60000})
+ })
 }
 async function nearby(){
  const token=busy('Finding libraries…','choose')
  try{
-  const data=await call('find_nearby_libraries',{query:book.isbn||book.title,place:place==='zip'?zip:place,radius_miles:5});if(token!==job)return
+  const start=place==='device'?await locationPoint():place==='zip'?zip:place
+  if(token!==job)return
+  const data=await call('find_nearby_libraries',{query:book.isbn||book.title,place:start,radius_miles:5});if(token!==job)return
   results=data;radius=5;branches()
  }catch(err){fail(err,token,'nearby')}
 }
@@ -151,7 +160,7 @@ function visit(){
  const p=library, has=shelf.some(x=>key(x.b,x.p)===key(book,p))
  show('visit',(originView==='shelf'?back('shelf','Saved notes'):back('branches','Nearby libraries'))+heading(book,'03 &nbsp; / &nbsp; Plan your visit')+`<div class="info"><div class="over">${p.record?'Archived catalog match':'Nearby library'}</div><h2>${e(p.name)}</h2><p class="reason">${e(p.holdings)}${p.record?'':' for this search. Contact the library to ask about this edition.'}</p>
  ${p.record?`<div class="meta"><p>Last listed in ${e(p.location)}</p><h3>${e(p.callNumber)}</h3></div>`:''}
- <p class="meta"><b>Current availability unknown.</b> Check access and borrowing rules with the library before traveling.</p><div class="actions">${link(p.record||p.catalog||p.site,p.record?'Check library catalog':p.catalog?'Search campus catalog':p.owner==='OpenStreetMap'?'View map details':'Library website','primary')}${link(p.map,'Directions')}${p.record?link(p.catalog,'Search by ISBN'):''}${p.catalog?link(p.site,'Visitor information'):''}</div></div>
+ <p class="meta"><b>Current availability unknown.</b> Check access and borrowing rules with the library before traveling.</p><div class="actions">${link(p.record||p.catalog||p.site,p.record?'Check library catalog':p.catalog?(p.owner==='Texas A&M'?'Search campus catalog':'Search Metro Library Network'):p.owner==='OpenStreetMap'?'View map details':'Library website','primary')}${link(p.map,'Directions')}${p.record?link(p.catalog,'Search by ISBN'):''}${p.catalog?link(p.site,p.owner==='OpenStreetMap'?'Map details':'Visitor information'):''}</div></div>
  <div class="actions">${btn('save',ico(has?'check':'mark')+(has?'Saved · Remove':'Save visit note'),'pill')}${btn('copy','Copy note')}</div><p class="muted small">Notes stay in this browser. Saving a note does not reserve a book.</p><div id="text"></div>`)
 }
 function list(){
@@ -170,6 +179,7 @@ document.addEventListener('input',ev=>{if(ev.target.id==='q')q=ev.target.value;i
 document.addEventListener('change',ev=>{
  if(ev.target.id!=='place')return
  place=ev.target.value
+ document.querySelector('#geo').hidden=place!=='device'
  const z=document.querySelector('#zip');z.disabled=z.hidden=place!=='zip';z.required=!z.disabled;if(!z.disabled)z.focus()
 })
 document.addEventListener('submit',ev=>{

@@ -46,3 +46,28 @@ test("Geographic matching, item validation and live records",async t=>{
  assert.deepEqual(r.libraries.map(x=>x.name),['Inside'])
  assert.equal((await call('search_editions',{query:'A book'})).structuredContent.records[0].record,'https://openlibrary.org/books/OL1M')
 })
+test('Cedar Rapids directory merges duplicate pins and links to a shared catalog without inferring stock',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>Response.json({elements:[{type:'way',id:133,center:{lat:41.9774,lon:-91.6630},tags:{name:'Cedar Rapids Public Library'}},{type:'node',id:134,lat:41.984,lon:-91.67,tags:{name:'Other Library'}}]}))
+ const r=(await call('find_nearby_libraries',{place:'cedar',query:'9780141439518'})).structuredContent
+ assert.equal(r.libraries.length,2)
+ assert.equal(r.libraries[0].catalog,'https://crpl.na.iiivega.com/search?searchType=everything&query=9780141439518')
+ assert.equal(r.libraries[1].catalog,null)
+ assert.equal(r.libraries[0].record,null)
+ assert.equal(r.libraries[0].availability,'Unknown')
+})
+test('A failed edition lookup can recover title-only results without making up an edition',async t=>{
+ t.mock.method(globalThis,'fetch',async url=>{
+   if(!new URL(url).searchParams.has('title'))throw Error('timed out')
+   return Response.json({docs:[{key:'/works/OL7W',title:'Pride and Prejudice',author_name:['Jane Austen']}]})
+ })
+ const result=(await call('search_editions',{query:'Pride and Prejudice'})).structuredContent
+ assert.match(result.source,/unconfirmed/)
+ assert.equal(result.records[0].isbn,null)
+ assert.equal(result.records[0].year,null)
+})
+test('ISBN requests do not silently select a different edition',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>Response.json({docs:[{key:'/works/OL7W',title:'Example',editions:{docs:[{key:'/books/OL111M',isbn:['1234567890123']},{key:'/books/OL222M',isbn:['9780141439518']}]}}]}))
+ const result=(await call('search_editions',{query:'978-0-14-143951-8'})).structuredContent
+ assert.equal(result.records[0].record,'https://openlibrary.org/books/OL222M')
+ assert.equal((await call('search_editions',{query:'9780141439519'})).structuredContent.records.length,0)
+})
