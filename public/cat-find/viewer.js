@@ -1,4 +1,4 @@
-// Cat Find viewer. Uses the three uncompressed meshes in Cat-Find.glb.
+// Cat Find viewer. Uses six meshes and the Reading animation in Cat-Find.glb.
 // Angle stills from the same geometry are requested only when WebGL is unavailable.
 (() => {
   'use strict'
@@ -8,7 +8,7 @@
   agent.innerHTML='<img alt="" draggable="false"><canvas aria-hidden="true"></canvas>'
   agent.tabIndex=0
   agent.setAttribute('role','slider')
-  agent.setAttribute('aria-label','Rotate the Cat Find library agent')
+  agent.setAttribute('aria-label','Rotate the cat holding an open book')
   agent.setAttribute('aria-valuemin','0')
   agent.setAttribute('aria-valuemax','359')
   const [photo,canvas]=agent.children
@@ -46,11 +46,10 @@
       return
     }
     const t=paused?0:time
-    let blink=1
-    for(const p of [1.605,4.805])blink=Math.min(blink,Math.max(.085,Math.min(1,(Math.abs(t%6-p)-.015)*10)))
-    const idle=(!paused&&!turning&&!start)
-    const look=idle?(status==='loading'?.46*Math.sin(t*3.1):status==='home'?.132*Math.sin(t*tau/6):.28+.08*Math.sin(t*2)):0
-    render(yaw+look,tilt,blink,idle?.035*Math.sin(t*tau/3):0)
+    const idle=!paused&&!turning&&!start
+    const look=idle?(status==="loading"? .16*Math.sin(t*3.1):status==="reply"? .14:.045*Math.sin(t*tau/6)):0
+    const phase=idle ? (status==="loading"? t*1.35 : status==="reply"? 3.45+.18*Math.sin(t*1.7) : t) : 0
+    render(yaw+look,tilt,phase%6)
   }
   function wake(){
     if(raf||document.hidden||!active||!agent.isConnected||(!turning&&(paused||!render)))return
@@ -126,36 +125,38 @@
     }
     shader(gl.VERTEX_SHADER,`
       attribute vec3 position, normal, pigment;
-      attribute vec2 uv;
+      uniform vec4 joint;
+      uniform vec3 offset;
       uniform vec3 origin;
       uniform vec4 pose;
       uniform vec2 scale;
       uniform float lid, bob;
       varying mediump vec3 N, base;
-      varying mediump vec2 U;
       vec3 turn(vec3 p) {
         vec3 q=vec3(p.x*pose.x+p.z*pose.y,p.y,p.z*pose.x-p.x*pose.y);
         return vec3(q.x,q.y*pose.z-q.z*pose.w,q.z*pose.z+q.y*pose.w);
       }
+      vec3 rotateLocal(vec3 p){
+        return p+2.*cross(joint.xyz,cross(joint.xyz,p)+joint.w*p);
+      }
       void main(){
-        vec3 p=turn(position*vec3(1.,lid,1.)+origin);
-        gl_Position=vec4((p.xy+vec2(0.,bob-.05))*scale,-p.z*.6,1.);
-        N=turn(normal);base=pigment;U=uv;
+        vec3 p=turn(rotateLocal(position*vec3(1.,lid,1.)+origin)+offset);
+        gl_Position=vec4((p.xy+vec2(0.,bob+.181))*scale,-p.z*.6,1.);
+        N=turn(rotateLocal(normal));base=pigment;
       }`)
     shader(gl.FRAGMENT_SHADER,`
       precision mediump float;
-      uniform sampler2D coat;
       uniform float glass;
       varying mediump vec3 N,base;
-      varying mediump vec2 U;
       void main(){
         vec3 n=normalize(N);
         vec3 l=normalize(vec3(-.48,.78,.66));
         float key=max(dot(n,l),0.);
         float fill=max(dot(n,normalize(vec3(.7,.12,.6))),0.);
-        vec3 light=vec3(.536,.548,.612)+vec3(.50,.483,.442)*key+.133*fill+.165*n.y;
-        vec3 fiber=texture2D(coat,U).rgb;
-        vec3 c=base*light*mix(fiber*fiber,vec3(1.),glass);
+        vec3 light=vec3(.465,.489,.53)+vec3(.50,.483,.442)*key+.117*fill+.125*n.y;
+        vec3 c=base*light;
+        float satiny=pow(max(0.,dot(n,normalize(vec3(-.4,.52,.76)))),19.);
+        c+=vec3(.049,.052,.055)*satiny*smoothstep(.02,.4,base.b);
         float edge=1.-clamp(n.z,0.,1.);
         c+=vec3(.076,.102,.145)*edge*edge*(.65+.35*n.y)*smoothstep(.04,.5,base.b);
         if(glass>.5){
@@ -168,42 +169,57 @@
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
     gl.useProgram(program)
     const U={},A={}
-    for(const k of ['origin','pose','scale','lid','bob','glass','coat'])U[k]=gl.getUniformLocation(program,k)
-    for(const k of ['position','normal','pigment','uv'])A[k]=gl.getAttribLocation(program,k)
+    for(const k of ['origin','offset','joint','pose','scale','lid','bob','glass'])U[k]=gl.getUniformLocation(program,k)
+    for(const k of ['position','normal','pigment'])A[k]=gl.getAttribLocation(program,k)
     const buf=model.bufferViews.map((v,i)=>{
       if(!v.target)return null
       const b=gl.createBuffer();gl.bindBuffer(v.target,b);gl.bufferData(v.target,bytes(i),gl.STATIC_DRAW);return b
     })
-    const img=new Image(),file=model.images[0]
-    img.src=URL.createObjectURL(new Blob([bytes(file.bufferView)],{type:file.mimeType}))
-    try{await img.decode()}finally{URL.revokeObjectURL(img.src)}
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img)
-    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
-    gl.uniform1i(U.coat,0);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE)
+    gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE)
+    // Sample the exported glTF keyframes directly. Each child part stays in
+    // the frame of its parent, including the two detached paws.
+    function floats(i){
+      const b=bytes(model.accessors[i].bufferView)
+      return new Float32Array(b.buffer,b.byteOffset,b.byteLength/4)
+    }
+    const motion=model.animations[0],nodes=model.nodes
+    const tracks=motion.channels.map(channel=>{
+      const {input,output}=motion.samplers[channel.sampler],times=floats(input),values=floats(output)
+      const {node,path}=channel.target,n=path==="rotation"?4:3
+      const vector=nodes[node][path]=new Float32Array(n)
+      return t=>{
+        let j=0
+        while(j<times.length-2&&times[j+1]<t)j++
+        const a=(t-times[j])/(times[j+1]-times[j])
+        for(let k=0;k<n;k++)vector[k]=(1-a)*values[j*n+k]+a*values[(j+1)*n+k]
+        if(n===4){const len=Math.hypot(...vector);for(let k=0;k<4;k++)vector[k]/=len}
+      }
+    })
     function bind(loc,i,count){
-      if(i===undefined){gl.disableVertexAttribArray(loc);gl.vertexAttrib2f(loc,0,0);return}
       const v=model.accessors[i]
       gl.bindBuffer(gl.ARRAY_BUFFER,buf[v.bufferView]);gl.enableVertexAttribArray(loc)
       gl.vertexAttribPointer(loc,count,v.componentType,!!v.normalized,0,0)
     }
-    const shapes=model.nodes.filter(n=>n.mesh!==undefined).map(n=>{
+    const zero=[0,0,0],shapes=nodes.slice(1).map((n,i)=>{
+      const cluster=nodes[0].children.map(id=>nodes[id]).find(group=>group===n||group.children.includes(i+1))
       const p=model.meshes[n.mesh].primitives[0],a=p.attributes,ix=model.accessors[p.indices]
-      return blink=>{
-        bind(A.position,a.POSITION,3);bind(A.normal,a.NORMAL,3);bind(A.pigment,a.COLOR_0,4);bind(A.uv,a.TEXCOORD_0,2)
-        gl.uniform3fv(U.origin,n.translation)
-        gl.uniform1f(U.lid,p.material?blink:1);gl.uniform1f(U.glass,p.material)
+      return ()=>{
+        bind(A.position,a.POSITION,3);bind(A.normal,a.NORMAL,3);bind(A.pigment,a.COLOR_0,4)
+        gl.uniform3fv(U.origin,n===cluster?zero:n.translation)
+        gl.uniform3fv(U.offset,cluster.translation);gl.uniform4fv(U.joint,cluster.rotation)
+        gl.uniform1f(U.lid,n.scale?n.scale[1]:1);gl.uniform1f(U.glass,p.material)
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf[ix.bufferView]);gl.drawElements(gl.TRIANGLES,ix.count,ix.componentType,0)
       }
     })
-    render=(a,b,blink,y)=>{
+    render=(a,b,t)=>{
+      for(const sample of tracks)sample(t)
       const w=Math.min(880,Math.round(agent.clientWidth*Math.min(2,devicePixelRatio)))
       if(!w)return
       if(canvas.width!==w||canvas.height!==w){canvas.width=canvas.height=w;gl.viewport(0,0,w,w)}
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
       gl.uniform4f(U.pose,Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b))
-      gl.uniform1f(U.bob,y);gl.uniform2f(U.scale,2/2.77,2/2.77)
-      for(const draw of shapes)draw(blink)
+      gl.uniform1f(U.bob,nodes[0].translation[1]);gl.uniform2f(U.scale,2/3.11,2/3.11)
+      for(const draw of shapes)draw()
       if(!photo.hidden){photo.hidden=true;canvas.style.opacity='1'}
     }
     pauseLabel();paint();wake()

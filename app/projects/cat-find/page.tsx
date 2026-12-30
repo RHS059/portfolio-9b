@@ -72,12 +72,12 @@ export default function CatFindProject() {
         </section>
         <section id="agent">
           <h2 tabIndex={-1}>Giving the search a face</h2>
-          <p>I wanted a student to be able to tell when Cat Find was looking something up and when it needed a decision. The cat looks around during a search. When the results arrive, it moves beside the question about the edition or the note about what the catalog confirms.</p>
+          <p>I wanted a student to be able to tell when Cat Find was looking something up and when it needed a decision. The cat reads during a search. When the results arrive, it moves beside the question about the edition or the note about what the catalog confirms.</p>
           <figure className={styles.model}>
-            <img src="/cat-find/preview.webp" width="512" height="512" alt="Sky-blue floating cat with a white face, white inner ears and six whiskers" loading="lazy" />
+            <img src="/cat-find/preview.webp" width="512" height="512" alt="Smooth blue cat holding an open book in two floating paws" loading="lazy" />
             <figcaption>
               <h3>One character at two sizes</h3>
-              <p>I drew a flat mark for the small navigation bar and built a 3D head for the conversation. The model uses a single fur texture and two independently animated eyes. The file weighs about 680 KB.</p>
+              <p>I kept the navigation icon simple. In the conversation, the cat holds a book, scans the pages and looks up. I attached the paws to the book so they stay on the covers as it moves. The model uses color directly on its surfaces and weighs 392 KB.</p>
               <a href="/cat-find/model.html">Turn the model around ↗</a>
             </figcaption>
           </figure>
