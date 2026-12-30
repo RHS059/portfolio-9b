@@ -8,6 +8,7 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/apps/spine", destination: "/apps/spine.html" },
       { source: "/enfusion_field_kit_beta", destination: "/enfusion-field-kit-beta/index.html?demo=1" },
       // Fleet Console publishes a path-aware build with each successful Pages deployment.
       // Serve it as a standalone document, keeping its React runtime and CSS isolated.
