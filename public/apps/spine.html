@@ -109,6 +109,18 @@ dialog{padding:14px 18px 23px}
 }
 @media(max-height:560px){#portrait{width:115px}#dock{margin-top:13px;padding-bottom:8px}#foot{display:none}#starters{margin-block:5px}#welcome{margin-top:0}#chat:focus-within #welcome{display:none}#chat:focus-within #dock{margin-block:auto}header{padding-block:2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.short{display:none}
+@media(max-width:620px){
+  #starters .long{display:none}#starters .short{display:inline}
+  #starters{justify-content:center;gap:clamp(6px,2.4vw,12px);margin-bottom:12px;width:100%;margin-left:0;padding:0;overflow:visible}
+  #starters button{font-weight:500;padding-inline:clamp(8px,3.2vw,17px);flex:1;white-space:nowrap}
+  #starters svg{height:16px;width:16px}
+  #dock{margin-bottom:0}
+  #foot{margin-top:6px}
+}
+@media(max-width:345px){#starters button{padding:7px;gap:4px}#starters svg{width:14px}#starters{gap:5px}}
+@media(max-width:310px){#starters button [data-icon]{display:none}}
 </style></head>
 <body>
 <header>
@@ -136,9 +148,9 @@ dialog{padding:14px 18px 23px}
       </div>
     </form>
     <div id="starters">
-      <button data-do="example"><span data-icon="book"></span>Try a reading list</button>
-      <button data-do="isbn"><span data-icon="isbn"></span>Check an ISBN</button>
-      <button data-do="libraries"><span data-icon="pin"></span>Libraries nearby</button>
+      <button data-do="example"><span data-icon="book"></span><span class="long">Try a reading list</span><span class="short">Example</span></button>
+      <button data-do="isbn"><span data-icon="isbn"></span><span class="long">Check an ISBN</span><span class="short">ISBN</span></button>
+      <button data-do="libraries"><span data-icon="pin"></span><span class="long">Libraries nearby</span><span class="short">Nearby</span></button>
     </div>
     <p id="foot"><button data-do="more">How Cat Find works</button><span>·</span><button data-do="connect">Connect via MCP</button></p>
   </section>
@@ -204,7 +216,7 @@ function reset(){
  stop();book=branch=results=null;editions=[];mode='';awaitPlace=false;hints=[]
  log.replaceChildren();log.hidden=true;document.body.classList.remove('started')
  $('#portrait').firstElementChild.setAttribute('data-agent','');window.placeCat?.('home')
- box.value='';box.placeholder='Ask about a book, paste a citation or enter an ISBN…';box.rows=2;size();update()
+ box.value='';box.placeholder=emptyHint;box.rows=2;size();update()
 }
 function retire(){
  const p=document.querySelector('[data-agent]')
@@ -316,9 +328,10 @@ function showLibraries(data){
 }
 function key(b,p){return [b?.isbn||b?.title,p.site].join('|')}
 function note(b,p){return [b?.title,b?.author,b?.year,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,b?'Availability unknown. Check before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
-function visit(p){
+function visit(p,closest=false){
  branch=p;mode='visit'
  const b=book
+ const lead=closest?'<strong>'+e(p.name)+'</strong> is closest at '+p.miles.toFixed(2)+' miles. ':''
  const info=!b?'Here are the directions and the library’s website.':p.record?'Here’s the last listed shelf location. Please confirm availability and visitor access with the library.':'I couldn’t verify this edition at this branch. Check with the library before you go.'
  const options=(b?link(p.record||p.catalog,p.record?'Check library catalog':'Search catalog','pill solid'):'')+link(p.map,'Directions',b&&(p.record||p.catalog)?'pill':'pill solid')+link(p.site,'Library website')
  const exists=()=>saved.some(x=>key(x.b,x.p)===key(b,p))
@@ -327,8 +340,9 @@ function visit(p){
    el.innerHTML=icon('save')+(had?'Save visit note':'Remove note');update()
    try{localStorage.setItem(storage,JSON.stringify(saved));toast(had?'Note removed':'Visit note saved on this device')}catch{toast('Changes apply to this tab only')}
  },'pill','save'):''
- reply(`<p>${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+e(b.title)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
+ reply(`<p>${lead}${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+e(b.title)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
 }
+const emptyHint=typeof matchMedia==='function'&&matchMedia('(max-width: 620px)').matches?'Ask for a book or paste a citation…':'Ask about a book, paste a citation or enter an ISBN…';box.placeholder=emptyHint
 async function copy(s){
  try{await navigator.clipboard.writeText(s);if(dlg.open){$('#status').textContent='Copied to clipboard.'}else toast('Copied to clipboard')}
  catch{modal('Select and copy','<code style="white-space:pre-line">'+e(s)+'</code>')}
@@ -390,7 +404,7 @@ function ask(raw){
   const closest=/\b(closest|nearest|first one)\b/.test(lower)
   if(named||closest||/\b(directions?|available|availability|shelf|stock|call number|which one|catalog|checked out|copy|hours)\b/.test(lower)&&!/^(find|search|look up|i need) /.test(lower)){
    const p=named||(closest?rows[0]:branch||match||rows[0])
-   if(p)return visit(p)
+   if(p)return visit(p,closest&&p===rows[0])
   }
  }
  if(branch&&book&&/^save( it| that| note| this)?$/.test(lower)){

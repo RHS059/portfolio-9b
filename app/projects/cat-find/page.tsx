@@ -62,7 +62,7 @@ export default function CatFindProject() {
             <iframe title="Interactive Cat Find library search" src="/apps/cat-find" loading="lazy" width="390" height="700" />
             <div>
               <h3>Follow the citation</h3>
-              <p>Choose <strong>Try a reading list</strong> for the Texas A&amp;M example. Check the year and ISBN, then select <strong>Find nearby libraries</strong>.</p>
+              <p>Tap <strong>Example</strong> on the phone or <strong>Try a reading list</strong> on desktop to start at Texas A&amp;M. Check the year and ISBN, then select <strong>Find nearby libraries</strong>.</p>
               <p>Ask “Which is closest?” Then open the Evans result and save the visit note. It stays in this browser.</p>
               <h3>Change the search</h3>
               <p>Send a different title or a US ZIP code in the same conversation. The directory can still help you find a library when there’s no matching item record.</p>
