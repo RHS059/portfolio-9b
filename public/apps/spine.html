@@ -114,7 +114,7 @@ h1 {
   #q:focus-visible { outline: none }
 }
 #q::placeholder, input::placeholder { color: var(--muted); opacity: 1 }
-.tools { flex-wrap: wrap; gap: 4px }
+.tools { flex-wrap: wrap; gap: 4px; align-items: center }
 .tools button { font: var(--md-sys-typescale-label-large); padding: 0 10px; border-radius: var(--pill); color: var(--ink) }
 .tools svg { height: 18px; width: 18px }
 .tools svg:last-child { color: var(--muted) }
@@ -160,14 +160,15 @@ h1 {
 /* Keep the log independently scrollable. Do not shrink the answer beneath the composer. */
 .started header { border-bottom: 1px solid var(--divider) }
 .started #welcome, .started #foot, .started #starters { display: none }
-.started #dock { margin: 0 auto; padding: 12px 0 max(16px,env(safe-area-inset-bottom)) }
+.started #chat { padding-inline: 0 }
+.started #dock { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 12px 0 max(16px,env(safe-area-inset-bottom)) }
 .started #compose { padding: 12px 12px 10px; border-radius: 24px }
 .started #q { min-height: 36px; height: 36px; font-size: 1rem }
 #history {
   flex: 1 0 112px;
   overflow: auto;
-  width: min(calc(var(--width) + 24px),100% + 24px);
-  padding: 12px;
+  width: min(calc(var(--width) + 2 * var(--gutter)), 100%);
+  padding: 12px var(--gutter);
   scroll-padding: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--outline) transparent;
@@ -262,6 +263,8 @@ h2 { font: var(--md-sys-typescale-headline-small); letter-spacing: -.025em; min-
 }
 .menu svg { color: var(--primary) }
 .menu span { margin-left: auto; font: var(--md-sys-typescale-body-medium); color: var(--muted); text-align: right }
+.reading-size { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; border-block: 1px solid var(--divider); padding: 10px 4px; font-weight: 500 }
+.reading-size select { font: inherit; color: var(--ink); background: var(--container); padding: 6px 12px; min-height: 48px; max-width: 100%; border: 1px solid var(--outline); border-radius: 8px }
 #zipForm { display: flex; gap: 10px; margin: 14px 0 20px; flex-wrap: wrap }
 #zipForm input { flex: 1 1 8rem }
 input,code {
@@ -341,7 +344,6 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
 @media (max-width:21rem) {
   #foot span { display: none }
   #foot { justify-content: space-around }
-  .row { gap: 8px }
   .menu { flex-wrap: wrap; row-gap: 4px }
   .menu span { margin-left: auto; text-align: right }
 }
@@ -351,7 +353,6 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
   nav { margin-left: auto }
   #brand { font-size: 1.125rem }
   .tools { gap: 4px }
-  #foot span { display: none }
   .tools #where { max-width: 100%; margin-left: 0 }
   #starters button { flex: 1 1 7rem }
   #foot button { padding-inline: 6px }
@@ -380,6 +381,26 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
   .row.hit { border: 3px double Highlight }
   .tools #send, .tools #stop { border: 1px solid ButtonText }
   dialog { border: 1px solid CanvasText }
+}
+
+/* Large text can wrap buttons and scroll vertically without cutting off the composer. */
+@media (max-width:620px) {
+  html[data-size="150"] .row,
+  html[data-size="200"] .row { flex-wrap: wrap; row-gap: 6px }
+  html[data-size="150"] .menu,
+  html[data-size="200"] .menu { flex-wrap: wrap }
+  html[data-size] #foot span { display: none }
+  html[data-size] #foot button { padding-inline: 4px }
+  html[data-size] #brand { max-width: 100% }
+  html[data-size] #portrait { width: min(150px,22svh) }
+  html[data-size] #starters button { flex: 1 1 44%; max-width: 100% }
+  html[data-size] #starters button::before { inset: 2px 0 }
+  html[data-size] .tools #where { margin-left: 0 }
+  html[data-size] nav { margin-left: auto }
+  html[data-size] #q { min-height: 2.5rem }
+  html[data-size] .started #chat { display: block }
+  html[data-size] #history { max-height: none; overflow: visible }
+  html[data-size] .started #dock { margin: 0 auto }
 }
 </style></head>
 <body class="cat-page">
@@ -494,7 +515,8 @@ function stop(){
 }
 function showTurn(n){
  log.append(n)
- log.scrollTop=n.offsetTop-log.offsetTop-6
+ const scroller=log.scrollHeight>log.clientHeight?log:log.parentElement||log
+ scroller.scrollTop=n.offsetTop-scroller.offsetTop-6
 }
 function user(text){
  stop();retire();document.body.classList.add('started');log.hidden=false
@@ -615,12 +637,34 @@ async function copy(s){
  try{await navigator.clipboard.writeText(s);if(dlg.open){$('#status').textContent='Copied to clipboard.'}else toast('Copied to clipboard')}
  catch{modal('Select and copy','<code style="white-space:pre-line">'+e(s)+'</code>')}
 }
+const sizes=[100,125,150,200]
+let textSize=100
+function applyTextSize(value){
+ if(!sizes.includes(value))return
+ textSize=value
+ const root=document.documentElement
+ root.style.fontSize=value===100?'':value+'%'
+ if(value===100)delete root.dataset.size
+ else root.dataset.size=String(value)
+ size()
+}
+try{
+ const preferred=Number(localStorage.getItem('cat-find.text-size'))
+ if(preferred!==100&&sizes.includes(preferred))applyTextSize(preferred)
+}catch{}
+document.addEventListener('change',event=>{
+ if(event.target.id!=='text-size')return
+ applyTextSize(Number(event.target.value))
+ try{localStorage.setItem('cat-find.text-size',String(textSize))}catch{}
+ event.target.scrollIntoView({block:'nearest'})
+})
 function settings(){
  const motion=$('#motion')
  modal('Cat Find',ctrl('connect','Connect via MCP','menu','plug')+
  '<a href="/cat-find/model.html" class="menu" target="_top">'+icon('cube')+'Explore the cat in 3D</a>'+
  (motion.hidden?'':ctrl('pause',e(motion.textContent)+' character motion','menu','spin'))+
  '<a href="/projects/cat-find" class="menu" target="_top">'+icon('book')+'Read the case study</a>'+
+ '<label class="reading-size" for="text-size">Text size<select id="text-size">'+sizes.map(n=>'<option value="'+n+'"'+(n===textSize?' selected':'')+'>'+n+'%</option>').join('')+'</select></label>'+
  '<p>This browser demo understands book and library requests using a small set of rules. Connect the same tools to your AI assistant for open-ended questions.</p><details><summary>Sources and privacy</summary><p>Book searches may go to <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>. Leave personal information out of citations. I use US ZIP centers from Zippopotam.us and library locations from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p><p>The Texas A&amp;M example uses three campus locations and one archived print listing. Cedar Rapids links to the regional catalog. Only a library can confirm current stock, access and checkout. Saved notes stay on this device.</p></details><p>Independent project by Reid Slaughter</p>')
 }
 function connectPage(){
