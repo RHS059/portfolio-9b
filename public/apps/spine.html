@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Cat Find · Your library assistant</title>
-<meta name="theme-color" content="#2a0e16">
+<meta name="theme-color" content="#d9d3de">
 <meta name="description" content="Find the edition on your reading list and check libraries within five miles. An independent project by Reid Slaughter.">
 <link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find">
 <link rel="icon" href="/cat-find/Cat-Find.svg">
@@ -11,9 +11,8 @@
 *{box-sizing:border-box}
 [hidden],#motion{display:none!important}
 body,h1,h2,h3,p{margin:0}
-html{background:#f9f5f4;color:var(--ink)}
+html{background:var(--lilac);color:var(--ink)}
 body{font:400 16px/1.5 var(--font);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
-body.started{background:linear-gradient(#f8f2ee,#fcf9f7 24%)}
 h1,h2,h3,h4,h5,h6,button,input,textarea,a,select{font-family:var(--font)}
 button,a,input,textarea{color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation}
 a{color:var(--ember);text-underline-offset:4px}
@@ -52,8 +51,8 @@ h1{font-size:clamp(32px,3.6vw,53px);letter-spacing:-.037em;line-height:1.1;font-
 .started #compose{padding:13px 14px 10px;border-radius:23px}
 .started #q{min-height:36px;height:36px;font-size:16px}
 .started #foot,.started #starters,.started #welcome{display:none}
-#history{flex:1;overflow:auto;overscroll-behavior:contain;width:min(calc(var(--width) + 24px),100% + 24px);min-height:0;padding:12px 12px 15px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#cbbac2 transparent}
-.me{width:fit-content;margin:16px 0 28px auto;padding:12px 17px;max-width:83%;background:#e8e2eb;border-radius:22px 22px 5px 22px;overflow-wrap:anywhere;white-space:pre-line}
+#history{flex:1;overflow:auto;overscroll-behavior:contain;width:min(calc(var(--width) + 24px),100% + 24px);min-height:0;padding:12px 12px 15px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#ad9ca9 transparent}
+.me{width:fit-content;margin:16px 0 28px auto;padding:12px 17px;max-width:83%;background:#fffdfbe8;border-radius:22px 22px 5px 22px;overflow-wrap:anywhere;white-space:pre-line}
 .turn{position:relative;display:grid;grid-template-columns:53px minmax(0,1fr);gap:11px;margin:0 0 26px;align-items:start;letter-spacing:-.005em}
 .turn .speech{margin-top:10px;min-width:0;overflow-wrap:anywhere}
 .turn .avatar{width:53px;height:53px;position:relative}
@@ -122,28 +121,26 @@ dialog{padding:14px 18px 23px}
 @media(max-width:345px){#starters button{padding:7px;gap:4px}#starters svg{width:14px}#starters{gap:5px}}
 @media(max-width:310px){#starters button [data-icon]{display:none}}
 
-body:not(.started) header,body:not(.started) .icon{color:#fff8f2}
-body:not(.started) header :focus-visible{outline-color:white}
-body:not(.started) .icon:hover{background:#ffffff20}
-#brand img{filter:drop-shadow(0 1px 3px #2a0e1633)}
-body:not(.started) #compose{background:#fffdfbfa;border-color:#fffaf5;box-shadow:0 13px 38px -14px #36112549,0 2px 3px #3816270a}
+header,.icon{color:var(--plum)}
+.icon:hover{background:#ffffff55}
+#brand img{filter:drop-shadow(0 1px 3px #2a0e1615)}
+body:not(.started) #compose{background:#fffffffa;border-color:#fffaf5;box-shadow:0 13px 38px -14px #36112532,0 2px 3px #3816270a}
 body:not(.started) #compose:focus-within{border-color:var(--ember);box-shadow:0 0 0 3px #fff6,0 15px 38px -14px #36112549}
-body:not(.started) #starters button{background:#fffaf0bf;border-color:#fff9ec99;box-shadow:0 2px 5px #3615210a;font-weight:500}
+body:not(.started) #starters button{background:#fffdfbc4;border-color:#ffffffae;box-shadow:0 2px 5px #3615210a;font-weight:500}
 body:not(.started) #starters button:hover{background:#fffdf8}
 #foot{color:#4b303b}
 #send:enabled,.tools #stop{background:var(--ember)}
 #q:focus{outline:none}
 #portrait{margin-bottom:3px}
-body.started{background:linear-gradient(#f8f1ef 0%,#fcfaf9 18%,#fcfaf9 85%,#ece7ee)}
-.started header{border-bottom:1px solid #3c172008}
+.started header{border-bottom:1px solid #3c172019}
 @media(min-width:621px){#welcome h1{font-size:clamp(34px,3.5vw,52px)}#portrait{width:clamp(164px,29svh,320px)}}
-@media(max-height:560px){.ember-sky:not(.started):before{background:linear-gradient(var(--plum),var(--ember) 15%,#d9b4a3 40%,var(--mist) 72%,var(--lilac))}#portrait{width:112px}}
+@media(max-height:560px){#portrait{width:112px}}
 /* Selected edition */
 .edition-summary{margin:14px 0 12px;border-left:3px solid var(--clay);padding-left:12px;line-height:1.3}
 .edition-summary small,.card small,.edition-summary span{display:block;color:var(--muted);font-size:14px;margin-top:5px}
 .edition-summary span{color:var(--ember);font-size:14px}
 </style></head>
-<body class="ember-sky">
+<body class="cat-page">
 <header>
   <button id="brand" data-do="reset" aria-label="Cat Find, new chat"><img alt="" width="40" height="32" src="/cat-find/Cat-Find.svg">Cat Find</button>
   <nav>
