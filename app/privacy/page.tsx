@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <article>
         <header className={styles.content}>
           <h1 className={styles.heading}>Privacy Policy</h1>
-          <p className={styles.meta}>Last updated October 14, 2026</p>
+          <p className={styles.meta}>Last updated December 31, 2026</p>
         </header>
         <div className={styles.content}>
           <div className={styles.body}>
@@ -24,6 +24,9 @@ export default function PrivacyPage() {
               site collects, when, and how you can change your choice.
             </p>
 
+            <h2 id="cat-find">Cat Find searches</h2>
+            <p>The app interprets requests on your device. It sends search details such as book titles, author names, ISBNs and your chosen starting point to this site. Book searches may reach Open Library and the public catalogs of the Metro Library Network, Coralville and North Liberty. ZIP searches use Zippopotam.us. Nearby searches can send an approximate location to OpenStreetMap’s Overpass service. You can enter a ZIP instead of sharing your location.</p>
+            <p>Saved visits and display settings stay in this browser. You can clear them in your browser’s site data settings. A connected AI assistant has its own privacy policy.</p>
             <h2 id="cookies">Cookies and analytics</h2>
             <p>
               No analytics, tracking cookies, or tracking scripts load until you click <strong>Accept</strong> on the

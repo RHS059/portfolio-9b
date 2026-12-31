@@ -50,7 +50,7 @@ const projects: Project[] = [
     date: "2026",
     role: "Product Designer & Design Engineer",
     business: "Independent project · Library search",
-    outcome: "I built an MCP server that helps students and researchers find a specific edition and check libraries within five miles.",
+    outcome: "I built a book search agent that checks live catalogs at six Iowa branches within a 50-mile search radius.",
     tools: ["Google Flow", "ChatGPT Codex"],
     href: "/projects/cat-find",
     demo: "/apps/cat-find",

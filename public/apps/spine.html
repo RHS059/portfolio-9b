@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Cat Find · Your library assistant</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Find the edition on your reading list and check libraries within five miles. An independent project by Reid Slaughter.">
+<meta name="description" content="Find the edition on your reading list and check libraries within 50 miles. An independent project by Reid Slaughter.">
 <link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find">
 <link rel="icon" href="/cat-find/Cat-Find.svg">
 <link rel="stylesheet" href="/cat-find/fonts.css"><link rel="stylesheet" href="/cat-find/agent.css">
@@ -222,6 +222,8 @@ h1 {
 /* Keep the log independently scrollable. Do not shrink the answer beneath the composer. */
 .started header { border-bottom: 1px solid var(--divider) }
 .started #welcome, .started #foot, .started #starters { display: none }
+.sessionHeading{display:none}
+.started .sessionHeading{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .started #chat { padding-inline: 0 }
 .started #dock { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 12px 0 max(16px,env(safe-area-inset-bottom)) }
 .started #compose { padding: 12px 12px 10px; border-radius: 24px }
@@ -475,13 +477,33 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
   html[data-size] #history { max-height: none; overflow: visible }
   html[data-size] .started #dock { margin: 0 auto }
 }
+
+.skip {position:fixed;top:6px;left:8px;padding:8px;background:white;z-index:10;transform:translateY(-160%)}
+.skip:focus {transform:none}
+.turn {scroll-margin-top:10px}
+.turn:focus-visible {outline-offset:3px;border-radius:6px}
+.holding {margin-top:14px;padding:12px 0 0;border-top:1px solid var(--outline)}
+.holding a {margin-top:10px}
+#radiusForm {margin:12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#radiusForm label {width:100%}
+#custom-distance {width:5em;border:1px solid var(--outline);padding:8px;border-radius:8px;font:inherit}
+.card h2 {font-size:1.125rem;line-height:1.4}
+@media(max-width:620px){
+ #starters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+ #starters button {width:100%;padding-inline:6px}
+ #portrait {width:min(100%,clamp(130px,26svh,220px))}
+}
+@media(max-width:370px){
+ #where span {max-width:12ch}
+}
+@media(max-height:610px){#portrait {width:125px}#dock{margin-top:12px}#foot{margin-top:4px}}
 </style></head>
 <body class="cat-page">
 <div id="welcome-light" aria-hidden="true">
   <span class="lilac"></span><span class="sky"></span>
   <span class="periwinkle"></span><span class="aqua"></span>
 </div>
-<header>
+<a class="skip" href="#q">Skip to message</a><header>
   <button id="brand" data-do="reset" aria-label="Cat Find, new chat"><img alt="" width="40" height="32" src="/cat-find/Cat-Find.svg">Cat Find</button>
   <nav aria-label="Chat tools">
     <button data-do="reset" title="New chat" aria-label="New chat" class="icon" data-icon="new"></button>
@@ -490,6 +512,7 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
   </nav>
 </header>
 <main id="chat">
+  <h1 class="sessionHeading">Cat Find conversation</h1>
   <section id="welcome">
     <div id="portrait"><div data-agent></div></div>
     <h1>What can I help you find?</h1>
@@ -506,7 +529,8 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
       </div>
     </form>
     <div id="starters" role="group" aria-label="Suggestions">
-      <button data-do="example"><span data-icon="book"></span><span class="long">Try a reading list</span><span class="short">Example</span></button>
+      <button data-do="live"><span data-icon="book"></span><span class="long">Try a live search</span><span class="short">Live search</span></button>
+      <button data-do="example"><span data-icon="book"></span><span class="long">Campus example</span><span class="short">Campus</span></button>
       <button data-do="isbn"><span data-icon="isbn"></span><span class="long">Check an ISBN</span><span class="short">ISBN</span></button>
       <button data-do="libraries"><span data-icon="pin"></span><span class="long">Libraries nearby</span><span class="short">Nearby</span></button>
     </div>
@@ -523,7 +547,8 @@ const paths={new:'M21 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6 M10 1
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${k==='stop'?'currentColor':'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${k==='more'?3.8:1.8}"><path d="${paths[k]}"/></svg>`
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon))
 const endpoint='https://www.reidhslaughter.com/api/cat-find/mcp',storage='spine.notes.v2'
-let ready,serial=0,token=0,pending,now,book=null,branch=null,editions=[],results=null,place='',radius=5,point='',mode='',saved=[],hints=[],timer,awaitPlace=false
+let moveToAnswer=false
+let ready,serial=0,token=0,pending,now,book=null,branch=null,editions=[],results=null,place='',radius=50,point='',mode='',saved=[],hints=[],timer,awaitPlace=false
 try{const s=JSON.parse(localStorage.getItem(storage));if(Array.isArray(s))saved=s.filter(x=>x?.b?.title&&x?.p?.name)}catch{}
 async function rpc(method,params={},notify=false){
  const r=await fetch('/api/cat-find/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(16500)})
@@ -558,12 +583,12 @@ function modal(title,body){
  $('#sheet-title').textContent=title;inside.innerHTML=body
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
- if(!dlg.contains?.(document.activeElement))dlg.querySelector?.('button')?.focus()
+ if(!dlg.contains?.(document.activeElement)||!document.activeElement?.isConnected)dlg.querySelector?.('button')?.focus()
 }
 function update(){
  const label=place==='tamu'?'Texas A&M':place==='cedar'?'Cedar Rapids':place==='device'?'My location':place||'Set location'
  $('#where').setAttribute('aria-label',place?'Search location, '+label:'Set location')
- $('#range').setAttribute('aria-label','Search radius, '+radius+(radius===1?' mile':' miles'))
+ $('#range').setAttribute('aria-label',radius+' mi search radius')
  $('#where').innerHTML=icon('pin')+'<span>'+e(label)+'</span>'+icon('down')
  $('#where').classList.toggle('chosen',Boolean(place))
  $('#range').innerHTML=radius+' mi '+icon('down')
@@ -575,7 +600,7 @@ function size(){
  $('#send').disabled=!box.value.trim()
 }
 function reset(){
- stop();book=branch=results=null;editions=[];mode='';awaitPlace=false;hints=[]
+ moveToAnswer=false;stop();book=branch=results=null;editions=[];mode='';awaitPlace=false;hints=[]
  log.replaceChildren();log.hidden=true;document.body.classList.remove('started')
  $('#portrait').firstElementChild.setAttribute('data-agent','');window.placeCat?.('home')
  box.value='';box.placeholder=emptyHint;box.rows=2;size();update()
@@ -596,7 +621,7 @@ function showTurn(n){
  scroller.scrollTop=n.offsetTop-scroller.offsetTop-6
 }
 function user(text){
- stop();retire();document.body.classList.add('started');log.hidden=false
+ moveToAnswer=true;stop();retire();document.body.classList.add('started');log.hidden=false
  let n=document.createElement('p');n.className='me';n.textContent=text
  showTurn(n);box.value='';box.rows=1;box.placeholder='Ask a follow-up…';size()
 }
@@ -607,6 +632,12 @@ function reply(html,loading=false){
  n.innerHTML=`<div class="avatar"><div data-mini data-agent></div></div><div class="speech">${html}</div>`
  showTurn(n);window.placeCat?.(loading?'loading':'reply')
  if(loading)pending=n
+ if(moveToAnswer&&!dlg.open){
+   n.tabIndex=-1
+   n.focus({preventScroll:true})
+   n.scrollIntoView({block:'start'})
+ }
+ if(!loading)moveToAnswer=false
  $('#send').hidden=loading;$('#stop').hidden=!loading;update()
 }
 async function run(label,work,finish,retry){
@@ -635,8 +666,8 @@ function locationPoint(){
 }
 function locations(){
  modal('Where should I look?',`<form id="zipForm"><input name="zip" aria-label="US ZIP code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="US ZIP code" autocomplete="postal-code"><button class="pill solid">Use ZIP</button></form>`+
- ctrl('device','Use my location','menu','locate')+ctrl('cedar','Cedar Rapids <span>Downtown</span>','menu','pin')+ctrl('tamu','Texas A&amp;M <span>Campus example</span>','menu','book')+
- '<p>If you choose your location, your browser will ask for permission when I look nearby. I send a rounded point to the server and a less precise point to OpenStreetMap. A ZIP search starts at its center.</p>')
+ ctrl('device','Use my location','menu','locate')+ctrl('cedar','Cedar Rapids <span>Live catalogs</span>','menu','pin')+ctrl('tamu','Texas A&amp;M <span>Campus example</span>','menu','book')+
+ '<p>If you choose your location, your browser will ask for permission when I look nearby. I send a rounded point to the server and a less precise point to OpenStreetMap. Live copy counts cover six branches in eastern Iowa. Elsewhere I can find libraries and help identify a book. A ZIP search starts at its center.</p>')
 }
 function setPlace(p){
  dlg.close();point='';place=p;update()
@@ -647,11 +678,11 @@ function setPlace(p){
 }
 function distance(r){
  radius=r;update()
- if(results||pending&&book){user('Show me libraries within '+r+(r===1?' mile.':' miles.'));if(results)showLibraries(results);else nearby()}
+ if(results||pending&&book){user('Show me libraries within '+r+(r===1?' mile.':' miles.'));nearby()}
 }
 function locatePrompt(){
  awaitPlace=true;mode='locate'
- reply('<p>Where should I start? Send a US ZIP code or pick a location.</p><div class="actions">'+ctrl('place','Choose location','pill solid','pin')+ctrl('tamu','Texas A&amp;M')+ctrl('cedar','Cedar Rapids')+'</div>')
+ reply('<p>Where should I start? Send a US ZIP code or pick a location.</p><p>Six Iowa branches share live copy counts. Elsewhere I can look up books and nearby libraries.</p><div class="actions">'+ctrl('place','Choose location','pill solid','pin')+ctrl('tamu','Texas A&amp;M')+ctrl('cedar','Cedar Rapids')+'</div>')
 }
 const details=b=>[b.author,b.year,b.edition,b.format].filter(Boolean).map(e).join(' · ')
 const editionLine=b=>[b.year,b.format,b.isbn?'ISBN '+b.isbn:''].filter(Boolean).join(' · ')
@@ -662,7 +693,7 @@ function search(query){
   editions=d.records;mode='choose'
   if(!editions.length){
    mode='retry'
-   reply(`<p>${d.retry?'Open Library didn’t respond.':'I couldn’t match that citation.'} Send the ISBN or a shorter title, or I can check nearby libraries with your original text.</p><div class="actions">${act('Use my wording',()=>pick({title:query}))}${link(d.retry,'Open Library')}</div>`)
+   reply(`<p>${d.retry?'Open Library didn’t respond.':'I couldn’t match that citation.'} Send the ISBN or a shorter title, or I can check nearby libraries with your original text.</p><div class="actions">${act('Check the catalogs directly',()=>pick(/^([0-9]{9}[0-9X]|[0-9]{13})$/i.test(query)?{title:query,isbn:query}:{title:query}))}${link(d.retry,'Open Library')}</div>`)
    return
   }
   const message=editions.length===1?'Is this the book you need?':'Which one matches your reading list?'
@@ -680,34 +711,60 @@ function nearby(){
  run('Checking libraries within '+radius+(radius===1?' mile':' miles'),async()=>{
   const id=token,origin=place==='device'?await locationPoint():place
   if(id!==token)return
-  return call('find_nearby_libraries',{query:q,place:origin,radius_miles:5})
+  return call('find_nearby_libraries',{query:q,place:origin,radius_miles:radius,...(book?.author&&!book?.isbn?{author:book.author}:{})})
  },showLibraries,nearby)
 }
+const when=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+const inStock=p=>p.availability==='Available'&&p.offers?.some(o=>o.available>0)
+const stamp=p=>p.checkedAt?'Checked '+when(p.checkedAt):''
+function refresh(b){book=b;user('Check the catalogs again.');nearby()}
 function showLibraries(data){
  results=data;mode='results';branch=null
- const b=book,rows=data.libraries.filter(x=>x.within?x.within.includes(radius):x.miles<=radius)
- const n=rows.length,match=rows.find(x=>x.record)
- const intro=!n?'I couldn’t find a library in that area. Try changing the distance or starting point.':!b?'Choose a library to get directions or share a book title to check its catalog.':match?'I found an archived listing at <strong>'+e(match.name)+'</strong>. Check the catalog before you leave.':'I can show you nearby libraries. I couldn’t confirm a copy of this book.'
- const count=rows.filter(x=>x.record).length
- const summary=b?'<div class="edition-summary">'+chosenBook(b)+(n?'<span>'+n+' '+(n===1?'library':'libraries')+' nearby'+(count?' · '+count+' archived listing'+(count===1?'':'s')+' · Availability unknown':'')+'</span>':'')+'</div>':''
- const row=p=>act(`<span><b>${e(p.name)}</b><small>${!b?'Directions and website':p.record?'Archived listing · Check availability':p.catalog?'Search its catalog':'No verified item record'}</small></span><span class="dist">${p.miles.toFixed(2)} mi</span>`,()=>{user('Show me '+p.name+'.');book=b;results=data;visit(p)},'row'+(b&&p.record?' hit':''))
- reply(`<p>${intro}</p>${summary}<span class="fine">${e(data.origin)} · ${radius} mi radius</span>${rows.slice(0,5).map(row).join('')}${n>5?'<details><summary>Show '+(n-5)+' more</summary>'+rows.slice(5).map(row).join('')+'</details>':''}<span class="fine">${e(data.coverage)} Distances are straight-line estimates.</span><div class="actions">${match&&b?act('Show the call number',()=>{user('What’s the call number?');book=b;results=data;visit(match)},'pill solid'):''}${ctrl('place','Change location','pill','pin')}</div>`)
+ const b=book,rows=data.libraries,live=rows.filter(p=>p.evidence==='live'),yes=live.filter(inStock)
+ const archived=rows.find(p=>p.evidence==='archived')
+ const n=yes.length
+ const miss=(data.catalogs||[]).filter(c=>c.state==='unavailable').length
+ const info=!b?'Pick a library for directions, or send me a book title.':
+ n?'<strong>'+n+(n===1?' branch reports':' branches report')+' available copies.</strong> '+e(yes[0].name)+' is closest at '+yes[0].miles.toFixed(2)+' mi.':
+ live.length?'No copies available at the '+live.length+(live.length===1?' matching branch.':' matching branches.')+' Other locations are unconfirmed.':
+ archived?'I found an archived listing at '+e(archived.name)+'. Its current availability is unknown.':
+ !data.catalogs?.length?'I don’t have live catalog coverage here. I can show you nearby libraries and directions.':
+ miss===data.catalogs.length?'The catalogs didn’t respond. Availability is unknown.':
+ 'No verified print match in the catalogs I could check. Another edition may be available.'
+ const row=p=>{
+   const status=!b?'Directions and website':p.evidence==='live'?p.holdings:p.evidence==='archived'?'Archived listing · Check availability':p.evidence==='unavailable'?'Catalog unavailable · Try again':p.evidence==='no-match'?'No confirmed match':'Availability unknown'
+   return act('<span><b>'+e(p.name)+'</b><small>'+e(status)+'</small>'+(p.checkedAt?'<small>'+e(stamp(p))+'</small>':'')+'</span><span class="dist">'+p.miles.toFixed(2)+' mi</span>',()=>{user('Show me '+p.name+'.');book=b;results=data;visit(p)},'row'+(inStock(p)||p===archived?' hit':''))
+ }
+ const connected=rows.filter(p=>p.evidence!=='directory')
+ const extra=rows.filter(p=>p.evidence==='directory')
+ const group=(label,list,show=false)=>list.length?'<details'+(show?' open':'')+'><summary>'+label+' ('+list.length+')</summary>'+list.map(row).join('')+'</details>':''
+ const title=b?'<div class="edition-summary">'+chosenBook(b)+'<span>'+(b.isbn?'Exact ISBN':'Print title · Editions can vary')+'</span></div>':''
+ const sub=(!rows.length?'No nearby locations found. ':'')+e(data.origin)+' · '+data.radius_miles+' mi radius'
+ const known=connected.filter(p=>!inStock(p))
+ const listing=!b?rows.slice(0,5).map(row).join('')+group('More libraries',rows.slice(5)):
+  yes.map(row).join('')+group('Other catalog results',known,!n)+group('Libraries without live status',extra,!connected.length)
+ const retry=act('Refresh availability',()=>refresh(b),'pill','spin')
+ const lookup=b&&!b.isbn?act('Find an exact edition',()=>{user('Find an edition of '+b.title);search(b.title)}):''
+ const broaden=b?.isbn&&b.title!==b.isbn?act('Try other print editions',()=>pick({title:b.title.split(' : ')[0],author:b.author,format:'Print'})):''
+ const notes=(miss?miss+' catalog'+(miss===1?' was':'s were')+' unreachable. ':'')+(data.truncated?'Showing the closest 80 locations plus connected branches. ':'')+e(data.coverage)+' Straight-line distances. Confirm access and status before traveling.'
+ reply('<p>'+info+'</p>'+title+'<span class="fine">'+sub+'</span><div class="actions">'+(b?retry+broaden+lookup:'')+ctrl('place','Change location','pill','pin')+'</div>'+listing+'<span class="fine">'+notes+'</span>')
 }
 function key(b,p){return [b?.isbn||b?.title,p.site].join('|')}
-function note(b,p){return [b?.title,b?.author,b?.year,b?.format,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,b?'Availability unknown. Check before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
-function visit(p,closest=false){
+function note(b,p){return [b?.title,b?.author,b?.year,b?.format,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,stamp(p),b?'Confirm current availability before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
+function visit(p,closest=false,past=false){
  branch=p;mode='visit'
  const b=book
- const lead=closest?'<strong>'+e(p.name)+'</strong> is closest at '+p.miles.toFixed(2)+' miles. ':''
- const info=!b?'Here are the directions and the library’s website.':p.record?'Here’s the last listed shelf location. Please confirm availability and visitor access with the library.':'I couldn’t verify this edition at this branch. Check with the library before you go.'
- const options=(b?link(p.record||p.catalog,p.record?'Check library catalog':'Search catalog','pill solid'):'')+link(p.map,'Directions',b&&(p.record||p.catalog)?'pill':'pill solid')+link(p.site,'Library website')
+ const lead=closest?'<strong>'+e(p.name)+'</strong> '+(b?'has the closest confirmed copy at ':'is closest at ')+p.miles.toFixed(2)+' miles. ':''
+ const info=!b?'Here are the directions and the library’s website.':past?'This is a saved snapshot. Check again before traveling.':p.checkedAt?'The catalog reports '+(inStock(p)?'available copies.':'no available copy of this edition.')+' Confirm borrowing access with the library.':p.record?'This is an archived listing. Check the current catalog.':'I couldn’t verify this edition at this branch. Check with the library before you go.'
+ const offers=(p.offers||[]).map(o=>'<div class="holding"><strong>'+o.available+' of '+o.total+' available</strong><span>'+e([o.title,o.author,o.year].filter(Boolean).join(' · '))+'</span><span>'+e([o.isbn?'ISBN '+o.isbn:'ISBN unconfirmed',o.shelf,o.callNumber].filter(Boolean).join(' · '))+'</span><span>Checked '+e(when(o.checkedAt))+'</span>'+link(o.record,'Check library catalog','pill solid')+'</div>').join('')
+ const options=(b&&!offers?link(p.record||p.catalog,p.record?'Check library catalog':'Search catalog','pill solid'):'')+link(p.map,'Directions',b&&(p.record||p.catalog)?'pill':'pill solid')+link(p.site,'Library website')
  const exists=()=>saved.some(x=>key(x.b,x.p)===key(b,p))
  const save=b?act(exists()?'Remove note':'Save visit note',el=>{
    const had=exists();saved=had?saved.filter(x=>key(x.b,x.p)!==key(b,p)):[{b,p},...saved].slice(0,60)
    el.innerHTML=icon('save')+(had?'Save visit note':'Remove note');update()
    try{localStorage.setItem(storage,JSON.stringify(saved));toast(had?'Note removed':'Visit note saved on this device')}catch{toast('Changes apply to this tab only')}
  },'pill','save'):''
- reply(`<p>${lead}${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+chosenBook(b)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
+ reply('<p>'+lead+info+'</p><div class="card"><h2>'+e(p.name)+'</h2>'+(b?'<p>'+chosenBook(b)+'</p>':'')+offers+(p.record&&b&&!offers?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':'')+'<div class="actions">'+options+'</div></div><div class="actions">'+save+act('Copy note',()=>copy(note(b,p)),'pill','copy')+(b?act('Refresh availability',()=>refresh(b),'pill','spin'):'')+'</div>')
 }
 const emptyHint=typeof matchMedia==='function'&&matchMedia('(max-width: 620px)').matches?'Ask for a book or paste a citation…':'Ask about a book, paste a citation or enter an ISBN…';box.placeholder=emptyHint
 async function copy(s){
@@ -753,13 +810,13 @@ function settings(){
  '<a href="/projects/cat-find" class="menu" target="_top">'+icon('book')+'Read the case study</a>'+
  '<label class="ambient-choice">Animate welcome background<input id="animate-welcome" type="checkbox"'+(animateWelcome?' checked':'')+'></label>'+
  '<label class="reading-size" for="text-size">Text size<select id="text-size">'+sizes.map(n=>'<option value="'+n+'"'+(n===textSize?' selected':'')+'>'+n+'%</option>').join('')+'</select></label>'+
- '<p>This browser demo understands book and library requests using a small set of rules. Connect the same tools to your AI assistant for open-ended questions.</p><details><summary>Sources and privacy</summary><p>Book searches may go to <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>. Leave personal information out of citations. I use US ZIP centers from Zippopotam.us and library locations from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p><p>The Texas A&amp;M example uses three campus locations and one archived print listing. Cedar Rapids links to the regional catalog. Only a library can confirm current stock, access and checkout. Saved notes stay on this device.</p></details><p>Independent project by Reid Slaughter</p>')
+ '<p>Two small neural networks on your device recognize book titles, authors and follow-up requests. If your browser already has a built-in language model, it can also suggest a title from plot clues. Only catalog records supply copy counts.</p><details><summary>Sources and privacy</summary><p>Book searches may go to <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>. Leave personal information out of citations. I use US ZIP centers from Zippopotam.us and library locations from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p><p>The Texas A&amp;M example uses three campus locations and one archived print listing. I check printed books at Downtown, Busse, Hiawatha, Marion, North Liberty and Coralville. Supported catalogs receive a title or ISBN. Counts can change and other libraries may also hold a copy. Only a library can confirm current stock, access and checkout. Saved notes stay on this device.</p></details><p>Independent project by Reid Slaughter</p>')
 }
 function connectPage(){
- modal('Connect your AI assistant','<p>In a compatible assistant, add a remote MCP server using Streamable HTTP with no authentication.</p><code>'+endpoint+'</code><div class="actions">'+ctrl('copy','Copy URL','pill solid','copy')+ctrl('test','Test connection')+'</div><p id="status" role="status"></p><p>Try asking “Which libraries near Texas A&amp;M have a record for the 2013 print edition of The Design of Everyday Things?”</p><p>This read-only server looks up books and nearby libraries. It cannot access a library account or place holds.</p>')
+ modal('Connect your AI assistant','<p>In a compatible assistant, add a remote MCP server using Streamable HTTP with no authentication.</p><code>'+endpoint+'</code><div class="actions">'+ctrl('copy','Copy URL','pill solid','copy')+ctrl('test','Test connection')+'</div><p id="status" role="status"></p><p>Try asking “Which branches within 50 miles of Cedar Rapids have Project Hail Mary in print?”</p><p>This read-only server looks up books and nearby libraries. It cannot access a library account or place holds.</p>')
 }
 function shelf(){
- modal('Saved visits',saved.length?saved.map(({b,p})=>act('<span><b>'+e(b.title)+'</b><small>'+e(p.name)+'</small></span>'+icon('go'),()=>{dlg.close();user('Show my note for '+b.title+'.');book=b;results=null;awaitPlace=false;visit(p)},'row')).join(''):'<p>Open a library in the conversation and select <strong>Save visit note</strong>. Your notes stay in this browser.</p>')
+ modal('Saved visits',saved.length?saved.map(({b,p})=>act('<span><b>'+e(b.title)+'</b><small>'+e(p.name)+'</small></span>'+icon('go'),()=>{dlg.close();user('Show my note for '+b.title+'.');book=b;results=null;awaitPlace=false;visit(p,false,true)},'row')).join(''):'<p>Open a library in the conversation and select <strong>Save visit note</strong>. Your notes stay in this browser.</p>')
 }
 function hint(kind){
  book=branch=results=null;editions=[];mode=kind;awaitPlace=false
@@ -767,67 +824,104 @@ function hint(kind){
  if(kind==='isbn'){reply('<p>Send the 10 or 13 digits above the barcode. Hyphens and spaces are fine.</p>');box.placeholder='Enter an ISBN…'}
  if(kind==='help')reply('<p>Send a title, a citation or an ISBN and I’ll look for an edition. I can also show nearby libraries.</p><div class="actions">'+ctrl('example','Try a reading list','pill','book')+ctrl('libraries','Libraries nearby','pill','pin')+'</div>')
 }
-function ask(raw){
- let s=raw.trim();if(!s)return
+const language=Promise.all([import('/cat-find/reader.mjs'),fetch('/cat-find/english.json').then(r=>r.json())]).then(([api,w])=>({infer:api.model(w),suggest:api.suggestTitle})).catch(()=>null)
+const radii=[1,3,5,10,25,50]
+function rangeMenu(){
+ modal('Search radius',radii.map(r=>act(r+(r===1?' mile':' miles')+(radius===r?'<span>Selected</span>':''),()=>{dlg.close();distance(r)},'menu','pin')).join('')+
+ '<form id="radiusForm"><label for="custom-distance">Other distance in miles (1–50)</label><input type="number" id="custom-distance" name="distance" min="1" max="50" required value="'+radius+'"><button class="pill">Apply distance</button></form>')
+}
+async function ask(raw){
+ const s=raw.trim();if(!s)return
  user(s)
- let lower=s.toLowerCase().replace(/[!?.]+$/,'').trim()
- if(/^(hi|hello|hey|help|how does this work|what can you do|how do i use this|hi cat|hi cat find)$/.test(lower))return hint('help')
- if(/^(thank(s| you)|great|cool)( so much)?$/.test(lower))return reply('<p>You’re welcome. Send the next title whenever you’re ready.</p>')
- const dist=lower.match(/\b([1-5]|one|two|three|four|five)\s*(mi|miles?)\b/)
- const rad=dist?Number(dist[1])||['','one','two','three','four','five'].indexOf(dist[1]):0
- if(rad){
-  if(![1,3,5].includes(rad)){reply('<p>Choose one, three or five miles for this search.</p><div class="actions">'+ctrl('range','Choose distance')+'</div>');return}
+ const turn=token
+ const model=await language
+ if(turn!==token)return
+ const lower=s.toLowerCase().replace(/[!?.]+$/,'').trim()
+ if(/^(thank(s| you)|great|cool)( so much)?$/.test(lower))return reply('You’re welcome. Send the next title whenever you’re ready.')
+ const distanceText=/\b(\d+(?:\.\d+)?|one|two|three|four|five|ten|twenty.five|fifty)[ -]*(mi\b|miles?\b)/i
+ const dist=lower.match(distanceText)
+ const rad=dist?Number(dist[1])||({one:1,two:2,three:3,four:4,five:5,ten:10,fifty:50})[dist[1]]||(/^twenty/.test(dist[1])?25:0):null
+ if(dist){
+  if(!Number.isInteger(rad)||rad<1||rad>50)return reply('Choose a whole number from 1 to 50 miles.<div class="actions">'+ctrl('range','Choose distance')+'</div>')
   radius=rad;update()
  }
- const zipcode=s.match(/(?:^|\b(?:near|in|by|around|zip|from|use|to)\s+)(\d{5})(?=$|[.?!,\s])/i)?.[1]
- const area=zipcode||(/\b(?:texas a\s*(?:&|and)\s*m|tamu|college station)\b/i.test(s)?'tamu':/cedar rapids/i.test(s)?'cedar':'')
+ const zipcode=s.match(/(?:^|\b(?:near|in|by|around|zip|from|use|to|of)\s+)(\d{5})(?=$|[.?!,\s])/i)?.[1]
+ const area=zipcode||(/\b(?:texas a\s*(?:&|and)\s*m|tamu|college station)\b/i.test(s)?'tamu':/cedar rapids/i.test(s)?'cedar':/iowa city/i.test(s)?'52240':/north liberty/i.test(s)?'52317':/coralville/i.test(s)?'52241':'')
  if(area){place=area;point='';update()}
  if(/^(?:check |look up )?(?:an? )?isbn$/.test(lower))return hint('isbn')
  const isbn=s.match(/\b(?:97[89][ -]?)?(?:\d[ -]?){9}[\dXx]\b/)?.[0]?.replace(/[ -]/g,'')
  if(isbn)return search(isbn.toUpperCase())
  const quoted=s.match(/["“]([^"”]{2,185})["”]/)?.[1]
- if(quoted)return search(quoted)
- if(/\bdesign of everyday things\b/i.test(s))return search(s.slice(0,200))
- if(mode==='choose'&&editions.length){
-  const order=lower.match(/^(?:the |option |number |pick |choose )?(first|second|third|fourth|fifth|[1-5])(?: one| edition)?$/)?.[1]
-  const i=order?(Number(order)-1>=0?Number(order)-1:['first','second','third','fourth','fifth'].indexOf(order)):0
-  if(order||/^(yes|yeah|yep|correct|that's it|that’s it|that one|find it|find nearby libraries|yes please|go ahead|nearby|yes,? near .+)$/.test(lower)||area&&editions.length===1&&/^(near |in |at |use )?(\d{5}|cedar rapids|texas a&m)$/.test(lower)){
-    if(!editions[i])return reply('Choose an edition from the list above.')
-    book=editions[i];return nearby()
-  }
-  if(/^(no|nope|none|another edition)$/.test(lower))return reply('What’s different? Send the full title and year or the ISBN so I can narrow it down.')
+ if(/\bdesign of everyday things\b/i.test(s)&&/\b(?:19|20)\d\d\b/.test(s))return search(s.slice(0,200))
+ const core=s.replace(/\b(?:(?:near|in|by|around|from|of|at|zip)\s+)?(?:cedar rapids|texas a\s*(?:&|and)\s*m|tamu|college station|north liberty|iowa city|coralville|\d{5})\b/ig,' ').replace(distanceText,' ').replace(/\b(within|up to|a radius of|miles of|near me|from me|around me|in my area|nearby|radius)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,.?!]+|[\s,.?!]+$/g,'')
+ const prediction=model?.infer(core)||{}
+ const intent=prediction.confidence>.68?prediction.intent:''
+ if(mode==='choose'&&editions.length&&!quoted){
+   const order=lower.match(/^(?:the |option |number |pick |choose )?(first|second|third|fourth|fifth|[1-5])(?: one| edition)?$/)?.[1]
+   const i=order?(Number(order)-1>=0?Number(order)-1:['first','second','third','fourth','fifth'].indexOf(order)):0
+   if(order||/^(yes|yeah|yep|correct|that's it|that’s it|that one|find it|find nearby libraries|yes please|go ahead|nearby|yes,? near .+)$/.test(lower)||area&&!core&&editions.length===1){
+     if(!editions[i])return reply('Choose an edition from the list above.')
+     book=editions[i];return nearby()
+   }
+   if(/^(no|nope|none|another edition)$/.test(lower))return reply('Send the full title and year or the ISBN so I can narrow it down.')
  }
- if(results){
-  const rows=results.libraries.filter(p=>p.within?p.within.includes(radius):p.miles<=radius)
-  const match=rows.find(p=>p.record)
-  const named=rows.find(p=>lower.includes(p.name.toLowerCase())||lower.split(/\s+/).includes(p.name.split(' ')[0].toLowerCase()))
-  const closest=/\b(closest|nearest|first one)\b/.test(lower)
-  if(named||closest||/\b(directions?|available|availability|shelf|stock|call number|which one|catalog|checked out|copy|hours)\b/.test(lower)&&!/^(find|search|look up|i need) /.test(lower)){
-   const p=named||(closest?rows[0]:branch||match||rows[0])
-   if(p)return visit(p,closest&&p===rows[0])
-  }
+ if(!quoted){
+   if(/^(hi|hello|hey|help|how does this work|what can you do|hi cat|hi cat find)$/.test(lower)||intent==='help')return hint('help')
+   if((rad||area)&&(!core||/^(?:only|search|try|use|in|show|please|now|near|expand|expand to|make it|how about|what about|switch to|change to|i am in|i.m in|look|look near|search near|show me libraries|show me|same book|increase to|instead)$/i.test(core)))return nearby()
+   if(intent==='library'||/^(?:show me |find |where are )?(?:the )?(?:libraries|library|nearby libraries|closest library|libraries nearby|libraries near me|a library near me|libraries around me|near me)$/.test(lower))return hint('libraries')
+   if(intent==='hold'||intent==='hours'){
+     const b=branch||results?.libraries.find(inStock)
+     return reply((intent==='hold'?'Only a library can place a hold. Open its catalog to request a copy.':'I don’t have live hours. Check the branch website before making the trip.')+(b?'<div class="actions">'+link(b.record||b.catalog,'Open catalog')+link(b.site,'Branch website')+'</div>':''))
+   }
+   if(branch&&book&&(/^(save|save it|save that|save this)$/.test(lower)||intent==='save')){
+     if(!saved.some(x=>key(x.b,x.p)===key(book,branch)))saved=[{b:book,p:branch},...saved].slice(0,60)
+     try{localStorage.setItem(storage,JSON.stringify(saved));update();reply('Saved this visit on your device. You can reopen it from the bookmark at the top.')}catch{reply('I could only save the visit in this tab.')}
+     return
+   }
+   if(results){
+     const rows=results.libraries,yes=rows.filter(inStock)
+     const named=rows.find(p=>lower.includes(p.name.toLowerCase())||p.name.split(' ')[0].length>4&&lower.split(/\s+/).includes(p.name.split(' ')[0].toLowerCase()))
+     if(named&&!area)return visit(named)
+     if((area||rad)&&['map','near','stock'].includes(intent))return nearby()
+     if(intent==='near'||/^(which is |what is |the )?(closest|nearest)( one)?$/.test(lower)){
+       const first=book?yes[0]:rows[0]
+       if(first)return visit(first,true)
+       return reply('I can’t confirm an available copy. '+(rows[0]?'The closest library is '+e(rows[0].name)+', '+rows[0].miles.toFixed(2)+' mi away.':'Try another starting point.'))
+     }
+     if(intent==='stock'||(intent!=='book'&&/\b(?:available|in stock|copies|on the shelf)\b/i.test(lower))||/^(available|availability|in stock|refresh|check again|any copies)$/.test(lower))return nearby()
+     if(intent==='map'||/\b(directions?|shelf|call number|which one|catalog)\b/.test(lower)){
+       const p=branch||yes[0]||rows.find(x=>x.record)||rows[0]
+       if(p)return visit(p)
+     }
+   }
+   if(/(?:book|novel|story) (?:about|where|in which)|can.t remember the title|forgot (?:the|its) title/i.test(s)){
+     const help='I need one more clue. Try a few words from the title, the author, or the ISBN.'
+     if(!model)return reply(help)
+     return run('Looking for a title on this device',()=>model.suggest(s,AbortSignal.timeout(10000)).catch(()=>null),title=>{
+       if(!title)return reply(help)
+       reply('<p>Could it be <strong>'+e(title)+'</strong>? This is a suggestion from your device’s AI.</p><div class="actions">'+act('Check this title',()=>{user(title);search(title)},'pill solid')+'</div>')
+     },()=>ask(s))
+   }
  }
- if(branch&&book&&/^save( it| that| note| this)?$/.test(lower)){
-   if(!saved.some(x=>key(x.b,x.p)===key(book,branch)))saved=[{b:book,p:branch},...saved].slice(0,60)
-   try{localStorage.setItem(storage,JSON.stringify(saved));reply('Saved this visit on your device. You can reopen it from the bookmark at the top.')}catch{reply('I could only save the visit in this tab.')}
-   return
+ const plain=core.replace(/^(?:(?:please|hey|hi)[, ]+)?(?:(?:can|could|would) you (?:help me )?|where can i |help me |i(?:'m|’m| am) looking for |i need (?:to )?|i want (?:to )?)?(?:(?:find|locate|borrow|get|read|look up|search for|check out|show me) (?:me )?)?(?:(?:an? )?(?:print |physical |paperback )?copy of |the book )?/i,'').trim()
+ const inferred=prediction.intent==='book'&&prediction.title&&/^(?:(?:who|which|where|does|do |is |can |could |would |has |i |i.m |please |show |find |track |what about |locate |looking |help |check |get |read |search |borrow ))/i.test(core)
+ const author=core.match(/\sby\s+([\p{L} .'-]{2,80})$/iu)?.[1]
+ const title=quoted||(inferred?prediction.title.split(/\sby\s/i)[0]:author?plain.slice(0,plain.toLowerCase().lastIndexOf(' by ')):plain)
+ if(!title||title.length>180||/^(a book|books|something|a textbook|my book|a library|it|a copy|book)$/i.test(title))return hint('help')
+ const by=inferred?prediction.author||author:author
+ if(!/\b(?:edition|19\d\d|20\d\d|audiobook|ebook|e-book|kindle|digital|translation)\b/i.test(s)&&!/\b(?:isbn|edition)\b/i.test(title)){
+   book={title,author:by,format:'Print'};results=branch=null;editions=[];awaitPlace=false
+   return nearby()
  }
- if((area||rad)&&!/\b(book|edition|isbn|called|titled|copy of)\b/i.test(s)&&s.split(/\s+/).length<=12&&(!/[A-Za-z]/.test(s)||/^(only|within|show|search near|look near|change|set|make|use|try|in |from|near|at |around|how about|what about|cedar rapids|texas a&m|tamu|[1-5]|one |three |five |zip|can you|i.m in|i am in|switch|now |find librar)/i.test(lower))){
-  if(results&&rad&&!area)return showLibraries(results)
-  return nearby()
- }
- if(/^(?:show me |find |where are )?(?:the )?(?:libraries|library|nearby libraries|closest library|libraries nearby|libraries near me|a library near me|libraries around me|near me)$/.test(lower))return hint('libraries')
- if(/^(?:is it |can i |do you |what is |what.s |where is )/.test(lower)&&!/\b(find|borrow|get|read)\b/.test(lower))return reply('I can look up a book or a library. Send the book title in quotation marks or paste its ISBN.')
- const title=s.replace(/^(?:(?:please|hey|hi)[, ]+)?(?:(?:can|could|would) you (?:help me )?|where can i |help me |i(?:'m|’m| am) looking for |i need (?:to )?|i want (?:to )?)?(?:(?:find|locate|borrow|get|read|look up|search for|check out|show me) (?:me )?)?(?:(?:an? )?(?:print |physical |paperback )?copy of |the book )?/i,'').replace(/\s+(?:nearby|near me|in my area|within (?:one|three|five|\d+) miles?.*|(?:in|near|at|around) (?:cedar rapids|texas a&m|\d{5}).*)[?.!]*$/i,'').replace(/[?!]+$/,'').trim()
- if(!title||title.length>200||/^(a book|books|something|a textbook|my book|a library|it|a copy|book)$/i.test(title))return hint('help')
- search(title)
+ search(quoted||plain)
 }
+document.addEventListener('focusin',ev=>{if(pending&&!pending.contains(ev.target))moveToAnswer=false})
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button[data-do]');if(!el)return
  const op=el.dataset.do
  if(op.startsWith('!')){hints[Number(op.slice(1))-1]?.(el);return}
  switch(op){
-  case 'reset':reset();break
+  case 'reset':reset();box.focus();break
   case 'stop':stop();reply('I stopped the search. Send another request when you’re ready.');break
   case 'close':dlg.close();break
   case 'more':settings();break
@@ -841,8 +935,9 @@ document.addEventListener('click',async ev=>{
   }
   case 'place':locations();break
   case 'device':case 'tamu':case 'cedar':setPlace(op);break
-  case 'range':modal('Search radius',[1,3,5].map(r=>act(r+(r===1?' mile':' miles')+(radius===r?'<span>Selected</span>':''),()=>{dlg.close();distance(r)},'menu','pin')).join(''));break
-  case 'example':ask('Where can I find the 2013 print edition of The Design of Everyday Things near Texas A&M?');break
+  case 'range':rangeMenu();break
+  case 'live':radius=50;place='cedar';point='';update();ask('Who has Project Hail Mary within 50 miles of Cedar Rapids?');break
+  case 'example':radius=5;update();ask('Where can I find the 2013 print edition of The Design of Everyday Things near Texas A&M?');break
   case 'isbn':user('I want to check an ISBN.');hint('isbn');box.focus();break
   case 'libraries':user('Show me nearby libraries.');hint('libraries');break
   case 'shelf':shelf();break
@@ -853,7 +948,8 @@ box.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isCom
 document.addEventListener('submit',ev=>{
  ev.preventDefault()
  if(ev.target.id==='zipForm')return setPlace(new FormData(ev.target).get('zip'))
- if(ev.target.id==='compose'&&!pending){box.blur();ask(box.value)}
+ if(ev.target.id==='radiusForm'){const r=Number(new FormData(ev.target).get('distance'));dlg.close();return distance(r)}
+ if(ev.target.id==='compose'&&!pending)ask(box.value)
 })
 dlg.addEventListener('click',ev=>{if(ev.target===dlg){const r=dlg.getBoundingClientRect();if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right)dlg.close()}})
 if(window.visualViewport){

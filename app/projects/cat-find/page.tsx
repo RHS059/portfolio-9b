@@ -3,7 +3,7 @@ import ProjectLayout from "../../../components/project-layout"
 import ProjectFilm from "../../../components/project-film"
 import styles from "./cat-find.module.css"
 
-const title = "Cat Find | Finding the right edition within five miles"
+const title = "Cat Find | Finding an available copy within 50 miles"
 const description = "An independent design engineering project by Reid Slaughter. A working MCP server and mobile web demo take a book citation from a reading list to a nearby library."
 export const metadata: Metadata = {
   title,
@@ -30,8 +30,8 @@ export default function CatFindProject() {
       <article className={styles.story}>
         <header id="cat-find">
           <div className={styles.kicker}><img width="40" height="32" src="/cat-find/Cat-Find.svg" alt="" /> Cat Find &nbsp; / &nbsp; Independent project &nbsp; / &nbsp; 2026</div>
-          <h1>Finding the right edition within five miles</h1>
-          <p className={styles.lede}>I built a way for students and researchers to take a citation from an AI conversation to a nearby library.</p>
+          <h1>Finding an available copy within 50 miles</h1>
+          <p className={styles.lede}>A library can own nine copies and have none to lend. I built a search agent that checks what’s available before a student makes the trip.</p>
           <div className={styles.links}>
             <a href="/apps/cat-find">Open live demo <span aria-hidden="true">↗</span></a>
             <a href="#mcp">Connect your assistant</a>
@@ -90,8 +90,8 @@ export default function CatFindProject() {
             <iframe title="Interactive Cat Find library search" src="/apps/cat-find" loading="lazy" width="390" height="700" />
             <div>
               <h3>Follow the citation</h3>
-              <p>Tap <strong>Example</strong> on the phone or <strong>Try a reading list</strong> on desktop to start at Texas A&amp;M. Check the year and ISBN, then select <strong>Find nearby libraries</strong>.</p>
-              <p>Ask “Which is closest?” Then open the Evans result and save the visit note. It stays in this browser.</p>
+              <p>Select <strong>Live search</strong> to check <em>Project Hail Mary</em> within 50 miles of downtown Cedar Rapids. Each match shows the edition, branch count and time checked.</p>
+              <p>Ask “Which is closest?” and open the catalog record. For the archived Texas A&amp;M example in the film, choose <strong>Campus</strong> instead.</p>
               <h3>Change the search</h3>
               <p>Send a different title or a US ZIP code in the same conversation. The directory can still help you find a library when there’s no matching item record.</p>
               <a href="/apps/cat-find">Open full screen ↗</a>
@@ -118,9 +118,9 @@ export default function CatFindProject() {
             <dt>search_editions</dt>
             <dd>Looks up a citation, title or ISBN. The reader checks the proposed author, format and year before continuing.</dd>
             <dt>find_nearby_libraries</dt>
-            <dd>Pairs that choice with a starting point the reader provides. It calculates distances up to five miles and returns any matching catalog evidence separately.</dd>
+            <dd>Pairs that choice with a starting point the reader provides. It checks branches up to 50 miles away, measured in a straight line. Matching copies are grouped by branch and edition.</dd>
           </dl>
-          <p>A connected AI assistant interprets the question. The browser demo uses rules to recognize titles, ISBNs, locations and follow-up questions. Both call the same server. That keeps the mobile experience light.</p>
+          <p>I trained two small neural networks to recognize requests and pick out titles and authors in English. They run in the browser alongside rules for ISBNs, locations and distances. The server gets counts directly from library catalogs. A model can guess a book title, but it can’t put a copy on the shelf.</p>
           <div className={styles.endpoint}>
             <strong>Connect Cat Find</strong>
             <p>In a compatible MCP client, add a remote server using Streamable HTTP with no authentication. Paste this address into the server URL field.</p>
@@ -130,7 +130,7 @@ export default function CatFindProject() {
         </section>
         <section id="next">
           <h2 tabIndex={-1}>What I’d test next</h2>
-          <p>The prototype has one archived campus match and no library partner. A wider rollout needs a reliable way to check each library’s inventory, access policies and loan rules. Holds and checkout stay with the library.</p>
+          <p>I connected the Metro Library Network, Coralville and North Liberty public catalogs. That covers six eastern Iowa branches. I label other libraries as unverified and keep the campus example separate. Availability can change between the search and the trip. Each library handles borrowing rules, holds and checkout.</p>
           <p>I’d start with a campus pilot. Give students a reading list with two editions of the same book, including a copy on reserve. Ask them which building they’d visit, what they’d bring and whether they expect to take the book home.</p>
           <p>The result I’d track is how often someone reaches the right desk with the right edition and an accurate expectation of what they can borrow.</p>
         </section>
