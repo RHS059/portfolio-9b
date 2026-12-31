@@ -1,5 +1,7 @@
 "use client"
 
+import FilmAccess from "./film-access"
+
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import ProjectFilm from "./project-film"
@@ -104,10 +106,12 @@ function DotcordLaunchCard() {
             preload="metadata"
             aria-label="Dotcord launch film by Reid Slaughter"
           >
+            <track kind="captions" src="/videos/dotcord.vtt" srcLang="en" label="English" />
             Your browser does not support video playback.
           </video>
         )}
       </div>
+      <FilmAccess film="dotcord" stem={stem} />
       <div className={styles.info}>
         <div>
           <h2 className={styles.t}>Dotcord</h2>
@@ -165,12 +169,12 @@ function Card({ p, onNavigate }: { p: Project; onNavigate: (href: string) => voi
   }
 
   const start = () => {
-    if (count < 2) return
+    if (count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     clear()
     setActive(true)
     leadRef.current = setTimeout(() => {
       setIdx(1)
-      tickRef.current = setInterval(() => setIdx((i) => (i + 1) % count), CFG.shot)
+      leadRef.current = setTimeout(stop, CFG.shot)
     }, CFG.lead)
   }
 
@@ -180,18 +184,7 @@ function Card({ p, onNavigate }: { p: Project; onNavigate: (href: string) => voi
     setIdx(0)
   }
 
-  // Touch devices have no hover, so play the slideshow while the card is in view.
-  useEffect(() => {
-    const media = mediaRef.current
-    if (!media || count < 2 || !window.matchMedia("(hover: none)").matches) return clear
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return clear
-    const observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.7 })
-    observer.observe(media)
-    return () => {
-      observer.disconnect()
-      clear()
-    }
-  }, [count])
+  useEffect(() => clear, [count])
 
   const hover = (fn: () => void) => () => {
     if (window.matchMedia("(hover: hover)").matches) fn()
@@ -228,6 +221,8 @@ function Card({ p, onNavigate }: { p: Project; onNavigate: (href: string) => voi
     <a
       className={styles["card-link"]}
       href={p.href}
+      onFocus={start}
+      onBlur={stop}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
         event.preventDefault()

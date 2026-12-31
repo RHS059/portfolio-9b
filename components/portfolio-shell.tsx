@@ -12,6 +12,7 @@ export default function PortfolioShell({ children, leaving = false, reading = fa
   const Name = reading ? "p" : "h1"
   return (
     <div className={`${styles.page} font-sans`}>
+      <a className="skip-content" href="#work">Skip to main content</a>
       <MobileNav name={Name} workHref={reading ? "/#work" : "#work"} />
       <div className={styles.grid}>
         <div className={`${styles["side-wrap"]} ${styles["route-panel"]} ${leaving ? styles["route-panel-leaving"] : ""}`}>
@@ -36,7 +37,7 @@ export default function PortfolioShell({ children, leaving = false, reading = fa
             {sidebarContent}
           </aside>
         </div>
-        <main id="work" className={`${reading ? styles.reading : styles.stack} ${alignTop ? styles.readingTop : ""} ${styles["route-panel"]} ${leaving ? styles["route-panel-leaving"] : ""}`}>
+        <main id="work" tabIndex={-1} className={`${reading ? styles.reading : styles.stack} ${alignTop ? styles.readingTop : ""} ${styles["route-panel"]} ${leaving ? styles["route-panel-leaving"] : ""}`}>
           {children}
         </main>
         <footer className={styles.foot}>

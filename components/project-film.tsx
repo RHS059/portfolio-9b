@@ -1,5 +1,7 @@
 "use client"
 
+import FilmAccess from "./film-access"
+
 import { useEffect, useState } from "react"
 import styles from "./project-film.module.css"
 
@@ -19,6 +21,7 @@ export default function ProjectFilm({ film }: ProjectFilmProps) {
   const stem = "/videos/" + film + (portrait ? "-vertical" : "-landscape")
   const title = film === "fleet" ? "Collective Data · Redesigning fuel integrations to reduce support tickets" : "Finding a book within five miles with Cat Find"
   return (
+    <>
     <div className={styles.frame}>
       {portrait === null ? (
         <picture>
@@ -40,5 +43,7 @@ export default function ProjectFilm({ film }: ProjectFilmProps) {
         </video>
       )}
     </div>
+    <FilmAccess film={film} stem={stem} />
+    </>
   )
 }

@@ -25,11 +25,12 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
 
   return (
     <div className={`cs-grid${entered ? " is-entered" : ""}`}>
+      <a className="skip-content" href="#work">Skip to main content</a>
       <div className="cs-side-wrap cs-route-panel">
         <ProjectSidebar sections={sections} />
       </div>
 
-      <main className="cs-main cs-route-panel">
+      <main id="work" tabIndex={-1} className="cs-main cs-route-panel">
         <div className={readingStyles.content}>{children}</div>
       </main>
 
@@ -59,7 +60,7 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
           --cs-ink: oklch(0.17 0.032 297);
           --cs-body: oklch(0.31 0.022 297);
           --cs-muted: oklch(0.47 0.02 297);
-          --cs-muted-2: oklch(0.55 0.02 297);
+          --cs-muted-2: oklch(0.46 0.02 297);
           --cs-accent: oklch(0.44 0.2 293);
         }
 
@@ -109,7 +110,7 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
           color: var(--cs-muted);
         }
         .cs-foot > div {
-          white-space: nowrap;
+          overflow-wrap: anywhere; min-width: 0;
           align-self: center;
         }
         .cs-foot-c {
@@ -119,8 +120,9 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
           justify-self: end;
           display: flex;
           align-items: center;
-          gap: 18px;
+          gap: 8px 16px; flex-wrap: wrap;
         }
+        .cs-foot-r a, .cs-foot-r button { display:inline-flex;align-items:center;min-width:24px;min-height:28px; }
         .cs-foot a {
           color: var(--cs-muted);
           text-decoration: none;
@@ -137,7 +139,7 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
 
         @media (max-width: 900px) {
           .cs-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0,1fr);
           }
           .cs-side-wrap {
             grid-row: auto;
@@ -149,7 +151,7 @@ export default function ProjectLayout({ sections, children }: ProjectLayoutProps
           .cs-foot {
             grid-column: 1;
             grid-row: auto;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0,1fr);
             row-gap: 10px;
           }
           .cs-foot-c {

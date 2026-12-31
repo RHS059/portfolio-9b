@@ -40,3 +40,9 @@ test("A catalog redirect cannot change hosts",async t=>{
   assert.equal((await checkSystem("metro","A title")).state,"unavailable")
   assert.equal(requests,1)
 })
+test("exclude companion material but allow a cataloged alternative title",()=>{
+  const replace=t=>book.replace("Project Hail Mary : a novel",t)
+  assert.equal(parseBooks(replace("The Hobbit : an unexpected journey : visual guide"),"The Hobbit").length,0)
+  assert.equal(parseBooks(replace("The hobbit , or, There and back again"),"The Hobbit").length,1)
+  assert.equal(parseBooks(replace("The Hobbit : A Graphic Novel"),"The Hobbit").length,0)
+})

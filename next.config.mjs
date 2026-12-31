@@ -3,6 +3,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/apps/spine", destination: "/apps/cat-find", permanent: true },
+      { source: "/enfusion_field_kit_beta.html", destination: "/enfusion_field_kit_beta", permanent: true },
       // The Texture Wizard's features now live in the Enfusion Field Kit; send its old URL to that case study.
       { source: "/projects/arma-reforger-texture-wizard", destination: "/projects/enfusion-field-kit", permanent: true },
     ]

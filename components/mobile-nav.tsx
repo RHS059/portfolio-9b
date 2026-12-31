@@ -15,17 +15,19 @@ export default function MobileNav({ name: Name, workHref }: { name: "h1" | "p"; 
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false)
+      if (event.key === "Escape") { setOpen(false); toggleRef.current?.focus() }
     }
-    const onPointerDown = (event: PointerEvent) => {
+    const onPointerDown = (event: Event) => {
       const target = event.target as Node
       if (!menuRef.current?.contains(target) && !toggleRef.current?.contains(target)) setOpen(false)
     }
     window.addEventListener("keydown", onKey)
     document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("focusin", onPointerDown)
     return () => {
       window.removeEventListener("keydown", onKey)
       document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("focusin", onPointerDown)
     }
   }, [open])
 
@@ -50,6 +52,7 @@ export default function MobileNav({ name: Name, workHref }: { name: "h1" | "p"; 
       <nav
         ref={menuRef}
         id="mobile-menu"
+        inert={!open}
         aria-label="Mobile navigation"
         className={`${styles["m-menu"]} ${open ? styles["m-open"] : ""}`}
         onClick={(event) => {

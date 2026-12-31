@@ -166,7 +166,7 @@ export default function ProjectSection({ id, title, content, imagesSideBySide = 
                     </button>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center p-4">
-                      <p className="text-gray-500 text-center text-sm leading-relaxed max-w-xs">
+                      <p className="text-gray-700 text-center text-sm leading-relaxed max-w-xs">
                         {card.imagePlaceholder || "Screenshot placeholder"}
                       </p>
                     </div>
@@ -186,7 +186,7 @@ export default function ProjectSection({ id, title, content, imagesSideBySide = 
         const placeholderContent = block.content as { description: string }
         return (
           <div key={index} className="bg-gray-200 rounded-lg p-8 md:p-12 flex items-center justify-center min-h-[200px]">
-            <p className="text-gray-500 text-center text-sm md:text-base leading-relaxed max-w-lg">
+            <p className="text-gray-700 text-center text-sm md:text-base leading-relaxed max-w-lg">
               {placeholderContent.description}
             </p>
           </div>
@@ -196,12 +196,12 @@ export default function ProjectSection({ id, title, content, imagesSideBySide = 
       case "table": {
         const tableContent = block.content as { headers: string[]; rows: string[][] }
         return (
-          <div key={index} className="overflow-x-auto rounded-lg border border-gray-200">
+          <div key={index} tabIndex={0} role="region" aria-label={tableContent.headers.join(", ") + " table"} className="overflow-x-auto rounded-lg border border-gray-200">
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-[#9b95b2]/15">
                   {tableContent.headers.map((header, i) => (
-                    <th key={i} className="px-6 py-3 text-sm font-semibold text-[#181425]">{header}</th>
+                    <th scope="col" key={i} className="px-6 py-3 text-sm font-semibold text-[#181425]">{header}</th>
                   ))}
                 </tr>
               </thead>

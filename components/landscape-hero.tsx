@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useRef, useSyncExternalStore } from "react"
+import { useEffect, useRef, useSyncExternalStore, useState } from "react"
 import type { LandscapeAnimation } from "@/lib/landscape-scene"
 import styles from "@/app/writing/writing.module.css"
 
@@ -19,11 +19,12 @@ export default function LandscapeHero({ image }: { image: Hero }) {
   const host = useRef<HTMLDivElement>(null)
   const reducedMotion = useSyncExternalStore(subscribe, readPreference, serverPreference)
   const animation = image.parallax
+  const [paused,setPaused] = useState(false)
 
   useEffect(() => {
     const element = host.current
     if (!element || !animation) return
-    if (reducedMotion) {
+    if (reducedMotion || paused) {
       element.dataset.sceneReason = "reduced-motion"
       return
     }
@@ -54,11 +55,12 @@ export default function LandscapeHero({ image }: { image: Hero }) {
       controller?.dispose()
       element.dataset.scene = "fallback"
     }
-  }, [animation, image.position, image.src, reducedMotion])
+  }, [animation, image.position, image.src, reducedMotion, paused])
 
   return (
     <div ref={host} className={styles.hero} data-scene="fallback">
       <Image src={image.src} alt={image.alt} width={1920} height={1080} sizes="(max-width: 900px) 100vw, 75vw" loading="eager" className={styles.heroImage} style={{ objectPosition: image.position }} />
+      {animation && !reducedMotion && <button type="button" onClick={()=>setPaused(!paused)} style={{position:"absolute",bottom:12,right:12,padding:"7px 12px",color:"white",background:"#251932",fontSize:14,borderRadius:18,zIndex:2}}>{paused ? "Play" : "Pause"} animation</button>}
     </div>
   )
 }

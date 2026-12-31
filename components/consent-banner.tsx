@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 import Link from "next/link"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
@@ -22,12 +22,48 @@ export default function ConsentBanner() {
   const [open, setOpen] = useState(false)
   const [gpc, setGpc] = useState(false)
 
+  const banner = useRef<HTMLDivElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
+  const [dismissed, setDismissed] = useState(false)
+  const show = ready && ((consent === null && !dismissed) || open)
+
+  useEffect(() => {
+    const panel = banner.current
+    if (!show || !panel) return
+    const measure = () => document.documentElement.style.setProperty("--consent-space", panel.offsetHeight+"px")
+    const observer = new ResizeObserver(measure)
+    observer.observe(panel)
+    measure()
+    const uncover = (event: FocusEvent) => {
+      const item = event.target
+      if (item instanceof HTMLElement && !panel.contains(item) && item.getBoundingClientRect().bottom > panel.getBoundingClientRect().top)
+        item.scrollIntoView({block:"center",behavior:"instant"})
+    }
+    document.addEventListener("focusin", uncover)
+    if (open) panel.querySelector("button")?.focus()
+    return () => {
+      document.removeEventListener("focusin", uncover)
+      document.documentElement.style.removeProperty("--consent-space")
+      observer.disconnect()
+    }
+  }, [show, open])
+
+  function dismiss() {
+    setDismissed(true)
+    setOpen(false)
+    returnTo.current?.focus()
+    returnTo.current = null
+  }
   useEffect(() => {
     setState(getConsent())
     setGpc(hasGlobalPrivacyControl())
     setReady(true)
     const offChange = onConsentChange(setState)
-    const offOpen = onCookieSettingsOpen(() => setOpen(true))
+    const offOpen = onCookieSettingsOpen(() => {
+      const active = document.activeElement as HTMLElement
+      returnTo.current = active?.closest("#mobile-menu") ? document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]') : active
+      setOpen(true)
+    })
     return () => {
       offChange()
       offOpen()
@@ -37,7 +73,7 @@ export default function ConsentBanner() {
   const choose = (value: Consent) => {
     const withdrawing = consent === "accepted" && value === "declined"
     setConsent(value)
-    setOpen(false)
+    dismiss()
     // Loaded scripts cannot be unloaded, so clear their cookies and reload
     // into a page where they never start.
     if (withdrawing) {
@@ -64,8 +100,11 @@ export default function ConsentBanner() {
           <Analytics />
         </>
       )}
-      {(consent === null || open) && (
+      {show && (
         <div
+          ref={banner}
+          onKeyDown={event => { if (event.key === "Escape") dismiss() }}
+          style={{maxHeight:"42dvh",overflowY:"auto"}}
           role="dialog"
           aria-label="Cookie consent"
           className="fixed inset-x-0 bottom-0 z-[100] flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/10 bg-[#181425] px-4 py-2 text-white"

@@ -37,7 +37,7 @@ export default function ArticleRuler({ articles }: { articles: Entry[] }) {
   }, [open])
 
   return (
-    <nav ref={archive} className={styles.archive} aria-label="Published articles" onKeyDown={(event) => {
+    <nav ref={archive} className={styles.archive} aria-label="Published articles" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }} onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         event.preventDefault()
         setOpen(false)
@@ -59,7 +59,7 @@ export default function ArticleRuler({ articles }: { articles: Entry[] }) {
                 const active = article.slug === current?.slug
                 return (
                   <li key={article.slug}>
-                    <Link className={`${styles.date} ${active ? styles.active : ""}`} href={`/writing/${article.slug}`} aria-current={active ? "page" : undefined} aria-label={`${displayDate(article.publishedAt)}: ${article.title}${active ? " (current article)" : ""}`} prefetch={false} onClick={() => setOpen(false)}>
+                    <Link className={`${styles.date} ${active ? styles.active : ""}`} href={`/writing/${article.slug}`} aria-current={active ? "page" : undefined} prefetch={false} onClick={() => setOpen(false)}>
                       <span className={styles.dateRow}><time dateTime={article.publishedAt}>{displayDate(article.publishedAt)}</time>{active ? <span className={styles.selected}>Current</span> : null}</span>
                       <span className={styles.title}>{article.title}</span>
                     </Link>

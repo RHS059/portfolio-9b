@@ -73,9 +73,9 @@ export const landscapeCompositions = {
 
 /** Exactly matches CSS object-fit: cover / object-position, with no overscan. */
 export function coverPlacement(width: number, height: number, imageWidth: number, imageHeight: number, position: string) {
-  const [fx, fy] = position.split(/\s+/).map((value) => parseFloat(value) / 100)
+  const [fx, fy] = position.split(/\s+/).map((value) => parseFloat(value))
   const scale = Math.max(width / imageWidth, height / imageHeight)
   const fullWidth = imageWidth * scale
   const fullHeight = imageHeight * scale
-  return { scale, width: fullWidth, height: fullHeight, left: (width - fullWidth) * fx, top: (height - fullHeight) * fy }
+  return { scale, width: fullWidth, height: fullHeight, left: (width - fullWidth) * fx / 100, top: (height - fullHeight) * fy / 100 }
 }

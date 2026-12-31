@@ -551,7 +551,7 @@ let moveToAnswer=false
 let ready,serial=0,token=0,pending,now,book=null,branch=null,editions=[],results=null,place='',radius=50,point='',mode='',saved=[],hints=[],timer,awaitPlace=false
 try{const s=JSON.parse(localStorage.getItem(storage));if(Array.isArray(s))saved=s.filter(x=>x?.b?.title&&x?.p?.name)}catch{}
 async function rpc(method,params={},notify=false){
- const r=await fetch('/api/cat-find/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(16500)})
+ const r=await fetch('/api/cat-find/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':'2025-11-25'},body:JSON.stringify({jsonrpc:'2.0',id:notify?undefined:++serial,method,params}),signal:AbortSignal.timeout(25000)})
  if(!r.ok)throw Error('Cat Find could not reach the library service. Please try again.')
  if(notify)return
  const data=await r.json()
@@ -723,10 +723,10 @@ function showLibraries(data){
  const b=book,rows=data.libraries,live=rows.filter(p=>p.evidence==='live'),yes=live.filter(inStock)
  const archived=rows.find(p=>p.evidence==='archived')
  const n=yes.length
- const miss=(data.catalogs||[]).filter(c=>c.state==='unavailable').length
+ const miss=(data.catalogs||[]).filter(c=>['unavailable','partial'].includes(c.state)).length
  const info=!b?'Pick a library for directions, or send me a book title.':
  n?'<strong>'+n+(n===1?' branch reports':' branches report')+' available copies.</strong> '+e(yes[0].name)+' is closest at '+yes[0].miles.toFixed(2)+' mi.':
- live.length?'No copies available at the '+live.length+(live.length===1?' matching branch.':' matching branches.')+' Other locations are unconfirmed.':
+ live.length?'No copies reported available for the editions checked at the '+live.length+(live.length===1?' matching branch.':' matching branches.')+' Other locations are unconfirmed.':
  archived?'I found an archived listing at '+e(archived.name)+'. Its current availability is unknown.':
  !data.catalogs?.length?'I don’t have live catalog coverage here. I can show you nearby libraries and directions.':
  miss===data.catalogs.length?'The catalogs didn’t respond. Availability is unknown.':
@@ -746,7 +746,7 @@ function showLibraries(data){
  const retry=act('Refresh availability',()=>refresh(b),'pill','spin')
  const lookup=b&&!b.isbn?act('Find an exact edition',()=>{user('Find an edition of '+b.title);search(b.title)}):''
  const broaden=b?.isbn&&b.title!==b.isbn?act('Try other print editions',()=>pick({title:b.title.split(' : ')[0],author:b.author,format:'Print'})):''
- const notes=(miss?miss+' catalog'+(miss===1?' was':'s were')+' unreachable. ':'')+(data.truncated?'Showing the closest 80 locations plus connected branches. ':'')+e(data.coverage)+' Straight-line distances. Confirm access and status before traveling.'
+ const notes=(b&&data.catalogs?.length?'I check up to four matching print records per catalog. ':'')+(miss?miss+' catalog'+(miss===1?' was':'s were')+' incomplete or unreachable. ':'')+(data.truncated?'Showing the closest 80 locations plus connected branches. ':'')+e(data.coverage)+' Straight-line distances. Confirm access and status before traveling.'
  reply('<p>'+info+'</p>'+title+'<span class="fine">'+sub+'</span><div class="actions">'+(b?retry+broaden+lookup:'')+ctrl('place','Change location','pill','pin')+'</div>'+listing+'<span class="fine">'+notes+'</span>')
 }
 function key(b,p){return [b?.isbn||b?.title,p.site].join('|')}
@@ -756,7 +756,7 @@ function visit(p,closest=false,past=false){
  const b=book
  const lead=closest?'<strong>'+e(p.name)+'</strong> '+(b?'has the closest confirmed copy at ':'is closest at ')+p.miles.toFixed(2)+' miles. ':''
  const info=!b?'Here are the directions and the library’s website.':past?'This is a saved snapshot. Check again before traveling.':p.checkedAt?'The catalog reports '+(inStock(p)?'available copies.':'no available copy of this edition.')+' Confirm borrowing access with the library.':p.record?'This is an archived listing. Check the current catalog.':'I couldn’t verify this edition at this branch. Check with the library before you go.'
- const offers=(p.offers||[]).map(o=>'<div class="holding"><strong>'+o.available+' of '+o.total+' available</strong><span>'+e([o.title,o.author,o.year].filter(Boolean).join(' · '))+'</span><span>'+e([o.isbn?'ISBN '+o.isbn:'ISBN unconfirmed',o.shelf,o.callNumber].filter(Boolean).join(' · '))+'</span><span>Checked '+e(when(o.checkedAt))+'</span>'+link(o.record,'Check library catalog','pill solid')+'</div>').join('')
+ const offers=(p.offers||[]).map(o=>'<div class="holding"><strong>'+e(o.available)+' of '+e(o.total)+' available</strong><span>'+e([o.title,o.author,o.year].filter(Boolean).join(' · '))+'</span><span>'+e([o.isbn?'ISBN '+o.isbn:'ISBN unconfirmed',o.shelf,o.callNumber].filter(Boolean).join(' · '))+'</span><span>Checked '+e(when(o.checkedAt))+'</span>'+link(o.record,'Check library catalog','pill solid')+'</div>').join('')
  const options=(b&&!offers?link(p.record||p.catalog,p.record?'Check library catalog':'Search catalog','pill solid'):'')+link(p.map,'Directions',b&&(p.record||p.catalog)?'pill':'pill solid')+link(p.site,'Library website')
  const exists=()=>saved.some(x=>key(x.b,x.p)===key(b,p))
  const save=b?act(exists()?'Remove note':'Save visit note',el=>{

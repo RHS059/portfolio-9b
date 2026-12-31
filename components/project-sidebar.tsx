@@ -46,9 +46,10 @@ export default function ProjectSidebar({ sections }: ProjectSidebarProps) {
   const handleSectionClick = (id: string) => {
     const element = document.getElementById(id)
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-      const heading = element.querySelector("h2")
-      if (heading) heading.focus()
+      element.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
+      const heading = element.querySelector<HTMLElement>("h1,h2,h3") ?? element
+      heading.tabIndex = -1
+      heading.focus({preventScroll:true})
     }
   }
 

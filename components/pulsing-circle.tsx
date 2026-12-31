@@ -1,22 +1,23 @@
 "use client"
 
 import { PulsingBorder } from "@paper-design/shaders-react"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 
 export default function PulsingCircle() {
+  const reduce = useReducedMotion()
   return (
-    <div className="absolute bottom-8 right-8 z-30">
+    <div aria-hidden="true" className="absolute bottom-8 right-8 z-30">
       <div className="relative w-20 h-20 flex items-center justify-center">
         {/* Pulsing Border Circle */}
         <PulsingBorder
           colors={["#BEECFF", "#E77EDC", "#FF4C3E", "#00FF88", "#FFD700", "#FF6B35", "#8A2BE2"]}
           colorBack="#00000000"
-          speed={1.5}
+          speed={reduce ? 0 : 1.5}
           roundness={1}
           thickness={0.1}
           softness={0.2}
           intensity={5}
-          spotsPerColor={5}
+          spots={4}
           spotSize={0.1}
           pulse={0.1}
           smoke={0.5}
@@ -35,10 +36,10 @@ export default function PulsingCircle() {
         <motion.svg
           className="absolute inset-0 w-full h-full"
           viewBox="0 0 100 100"
-          animate={{ rotate: 360 }}
+          animate={{ rotate: reduce ? 0 : 360 }}
           transition={{
-            duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
+            duration: 4,
+            repeat: 0,
             ease: "linear",
           }}
           style={{ transform: "scale(1.6)" }}

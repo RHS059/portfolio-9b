@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<title>Enfusion Field Kit | Asset tools</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -118,13 +119,32 @@
     .efk-tools { justify-content:flex-start; }
     .efk-toasts { top:auto !important; bottom:16px !important; left:12px; right:12px !important; max-width:none !important; }
   }
+  .efk-stepbtn.is-now .efk-n { color:#a83105 }
+  .efk-stepbtn.is-now { border-bottom-color:#b63e10 }
+  .efk-shell :focus-visible { outline:3px solid #142e78!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff!important }
+  .efk-shell :is(button,input,select,[role=button],[role=checkbox]) { min-height:24px!important;min-width:24px!important }
+  .efk-shell :is(input,select) { border-color:#696969!important }
+  .efk-rail .tab span {white-space:normal!important}
+  .efk-stepbtn {white-space:normal!important;overflow-wrap:anywhere;min-width:0}
+  .efk-card,.efk-main,.efk-rail,.efk-shell,.efk-view { min-width:0;overflow-wrap:anywhere }
+  @media(max-width:600px){
+    .efk-rail .tab {gap:5px!important;padding:8px!important}
+    .efk-rail .tabicon {display:none!important}
+    .efk-head,.efk-brand,.efk-view div[style*="display: flex"] {flex-wrap:wrap}
+    .efk-view :is(div,button,input,select) {min-width:0;max-width:100%;box-sizing:border-box}
+    .efk-view div[style*="display: grid"] {grid-template-columns:minmax(0,1fr)!important}
+    .efk-card {padding:12px}
+    .efk-stepbtn {flex-wrap:wrap;gap:4px!important}
+    .efk-card :is(button,span) {white-space:normal!important;overflow-wrap:anywhere}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important;animation-duration:.01ms!important;transition:none!important}}
 </style>
 </helmet>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#E0E0E0"/><g transform="translate(60 60)"><rect width="80" height="80" fill="none" stroke="#C8A24A" stroke-width="4"/><rect x="0" y="0" width="40" height="40" fill="#C8A24A"/><rect x="40" y="40" width="40" height="40" fill="#A8A8A8"/></g></svg></template>
-<div style="min-height:100vh;background:#E0E0E0;color:#262626;font-family:Inter,'Helvetica Neue',sans-serif;position:relative;padding-top:32px">
+<div role="main" style="min-height:100vh;background:#E0E0E0;color:#262626;font-family:Inter,'Helvetica Neue',sans-serif;position:relative;padding-top:32px">
   <div class="efk-shell">
     <div style="position:relative">
-      <header class="efk-head">
+      <div class="efk-head">
         <div class="efk-brand">
           <div class="efk-mark" aria-hidden="true"><i class="fa-solid fa-cube"></i></div>
           <div style="min-width:0">
@@ -142,7 +162,7 @@
             <button onClick="{{ onDemoMode }}" style="{{ demoBtnStyle }}">Sample model</button>
           </div>
         </div>
-      </header>
+      </div>
 
       <div style="{{ activityWrapStyle }}">
         <div style="{{ activityDotStyle }}"></div>
@@ -158,7 +178,7 @@
 
       <div class="efk-rail" style="{{ railStyle }}">
         <sc-for list="{{ modules }}" as="m" hint-placeholder-count="4">
-          <button class="tab" onClick="{{ m.onSelect }}" style="{{ m.tabStyle }}">
+          <button class="tab" aria-pressed="{{ m.pressed }}" onClick="{{ m.onSelect }}" style="{{ m.tabStyle }}">
             <span class="tabicon" style="{{ m.codeStyle }}">
               <i class="{{ m.icon1 }}" style="{{ m.icon1Style }}"></i>
               <i class="{{ m.icon2 }}" style="{{ m.icon2Style }}"></i>
@@ -199,7 +219,7 @@
               </div>
             <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;flex-direction:column;gap:16px">
-                <div onClick="{{ onPick }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="{{ dropStyle }}">
+                <div tabindex="0" role="button"  onClick="{{ onPick }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="{{ dropStyle }}">
                                     <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#161616,transparent);animation:scanline 3.2s linear infinite;opacity:.5;pointer-events:none"></div>
                   <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none">
                     <div style="position:relative;width:64px;height:52px;animation:hover 3.4s ease-in-out infinite">
@@ -283,10 +303,10 @@
             <div class="h0 h2 efk-view">
                 <div style="border:1px solid #C6C6C6">
                   <div style="display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid #C6C6C6;flex-wrap:wrap">
-                    <div onClick="{{ onToggleAll }}" style="{{ allBoxStyle }}">{{ allBoxMark }}</div>
+                    <div tabindex="0" role="checkbox" aria-label="Select all ready files" aria-checked="{{ allChecked }}" onClick="{{ onToggleAll }}" style="{{ allBoxStyle }}">{{ allBoxMark }}</div>
                     <div style="font-family:Inter,sans-serif;font-size:12px;color:#525252">{{ selectionLabel }}</div>
                     <div style="flex:1"></div>
-                    <div onClick="{{ onToggleBackup }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none">
+                    <div tabindex="0" role="checkbox" aria-checked="{{ backupChecked }}" onClick="{{ onToggleBackup }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none">
                       <div style="{{ backupBoxStyle }}">{{ backupBoxMark }}</div>
                       <div style="font-family:Inter,sans-serif;font-size:12px;color:#525252">Keep a backup (.bak)</div>
                     </div>
@@ -295,8 +315,8 @@
                     <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
                       <div style="border-bottom:1px solid #E0E0E0">
                         <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;transition:background .15s" style-hover="background:#F4F4F4">
-                          <div onClick="{{ row.onToggle }}" style="{{ row.boxStyle }}">{{ row.boxMark }}</div>
-                          <div onClick="{{ row.onExpand }}" style="flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:4px">
+                          <div tabindex="0" role="checkbox" aria-label="Select file" aria-checked="{{ row.checked }}" onClick="{{ row.onToggle }}" style="{{ row.boxStyle }}">{{ row.boxMark }}</div>
+                          <div tabindex="0" role="button" aria-expanded="{{ row.expanded }}" onClick="{{ row.onExpand }}" style="flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:4px">
                             <div style="font-family:Inter,sans-serif;font-size:12px;color:#161616;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ row.name }}</div>
                             <div style="font-family:Inter,sans-serif;font-size:12px;color:#525252;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ row.dir }}</div>
                           </div>
@@ -331,12 +351,12 @@
                   <div style="font-family:Inter,sans-serif;font-size:12px;color:#161616">Default export settings</div>
                   <div style="display:flex;gap:28px;flex-wrap:wrap">
                     <label style="display:flex;align-items:center;gap:12px;font-family:Inter,sans-serif;font-size:12px;color:#525252">Resolution
-                      <select value="{{ defaultRes }}" onChange="{{ onDefaultRes }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
+                      <select aria-label="Default resolution" value="{{ defaultRes }}" onChange="{{ onDefaultRes }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
                         <option value="512">512 × 512</option><option value="1024">1024 × 1024</option><option value="2048">2048 × 2048</option><option value="4096">4096 × 4096</option>
                       </select>
                     </label>
                     <label style="display:flex;align-items:center;gap:12px;font-family:Inter,sans-serif;font-size:12px;color:#525252">Format
-                      <select value="{{ defaultFmt }}" onChange="{{ onDefaultFmt }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
+                      <select aria-label="Default format" value="{{ defaultFmt }}" onChange="{{ onDefaultFmt }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
                         <option value="tga">TGA</option><option value="png">PNG</option>
                       </select>
                     </label>
@@ -348,25 +368,25 @@
                   <div style="display:flex;flex-direction:column;gap:8px;max-width:560px">
                     <sc-for list="{{ aliases }}" as="a" hint-placeholder-count="5">
                       <div style="display:flex;gap:8px;align-items:center">
-                        <select value="{{ a.type }}" onChange="{{ a.onType }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px;width:170px">
+                        <select aria-label="Texture type" value="{{ a.type }}" onChange="{{ a.onType }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px;width:170px">
                           <option value="normal">Normal map</option><option value="ao">Ambient occlusion</option><option value="metallic">Metallic</option><option value="basecolor">Base color</option><option value="roughness">Roughness</option>
                         </select>
-                        <input value="{{ a.alias }}" onChange="{{ a.onAlias }}" style="flex:1;background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px" />
-                        <button onClick="{{ a.onDelete }}" style="appearance:none;border:1px solid #C6C6C6;background:transparent;color:#525252;font-size:12px;padding:8px 12px;cursor:pointer;transition:all .15s" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
+                        <input aria-label="File alias" value="{{ a.alias }}" onChange="{{ a.onAlias }}" style="flex:1;background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px" />
+                        <button aria-label="Delete alias" onClick="{{ a.onDelete }}" style="appearance:none;border:1px solid #C6C6C6;background:transparent;color:#525252;font-size:12px;padding:8px 12px;cursor:pointer;transition:all .15s" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
                       </div>
                     </sc-for>
                     <div style="display:flex;gap:8px;align-items:center;padding-top:12px;border-top:1px solid #C6C6C6">
-                      <select value="{{ newAliasType }}" onChange="{{ onNewAliasType }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px;width:170px">
+                      <select aria-label="New alias type" value="{{ newAliasType }}" onChange="{{ onNewAliasType }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px;width:170px">
                         <option value="normal">Normal map</option><option value="ao">Ambient occlusion</option><option value="metallic">Metallic</option><option value="basecolor">Base color</option><option value="roughness">Roughness</option>
                       </select>
-                      <input value="{{ newAliasPattern }}" onChange="{{ onNewAliasPattern }}" placeholder="_nrm, _rough, _albedo" style="flex:1;background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px" />
+                      <input aria-label="New alias pattern" value="{{ newAliasPattern }}" onChange="{{ onNewAliasPattern }}" placeholder="_nrm, _rough, _albedo" style="flex:1;background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px" />
                       <button onClick="{{ onAddAlias }}" style="appearance:none;border:1px solid #161616;background:transparent;color:#161616;font-size:12px;padding:8px 12px;cursor:pointer">Add</button>
                     </div>
                   </div>
                 </div>
               </div>
             </sc-if>
-              <div onDragOver="{{ onSetsDragOver }}" onDragLeave="{{ onSetsDragLeave }}" onDrop="{{ onSetsDrop }}" onClick="{{ onPickTextures }}" style="{{ emptyDropStyle }}">
+              <div tabindex="0" role="button"  onDragOver="{{ onSetsDragOver }}" onDragLeave="{{ onSetsDragLeave }}" onDrop="{{ onSetsDrop }}" onClick="{{ onPickTextures }}" style="{{ emptyDropStyle }}">
                                 <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#161616,transparent);animation:scanline 3.2s linear infinite;opacity:.5;pointer-events:none"></div>
                 <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;pointer-events:none">
                   <div style="position:relative;display:flex;gap:8px;overflow:visible">
@@ -398,14 +418,14 @@
               <div style="border:1px solid #C6C6C6;display:flex;flex-direction:column;animation:rise .3s ease both">
                 <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #C6C6C6;flex-wrap:wrap">
                   <div style="font-family:Inter,sans-serif;font-size:12px;color:#525252">{{ set.serial }}</div>
-                  <input value="{{ set.name }}" onChange="{{ set.onName }}" style="flex:1;min-width:150px;background:transparent;border:1px solid transparent;color:#161616;font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.015em;padding:4px 8px" style-hover="border-color:#C6C6C6" style-focus="border-color:#161616;outline:none" />
-                  <select value="{{ set.res }}" onChange="{{ set.onRes }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
+                  <input aria-label="Texture set name" value="{{ set.name }}" onChange="{{ set.onName }}" style="flex:1;min-width:150px;background:transparent;border:1px solid transparent;color:#161616;font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.015em;padding:4px 8px" style-hover="border-color:#C6C6C6" style-focus="border-color:#161616;outline:none" />
+                  <select aria-label="Set resolution" value="{{ set.res }}" onChange="{{ set.onRes }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
                     <option value="512">512 × 512</option><option value="1024">1024 × 1024</option><option value="2048">2048 × 2048</option><option value="4096">4096 × 4096</option>
                   </select>
-                  <select value="{{ set.fmt }}" onChange="{{ set.onFmt }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
+                  <select aria-label="Set format" value="{{ set.fmt }}" onChange="{{ set.onFmt }}" style="background:#F4F4F4;border:1px solid #C6C6C6;color:#262626;font-size:12px;padding:8px 8px">
                     <option value="tga">TGA</option><option value="png">PNG</option>
                   </select>
-                  <button onClick="{{ set.onRemove }}" style="appearance:none;border:1px solid #C6C6C6;background:transparent;color:#525252;font-size:12px;padding:8px 12px;cursor:pointer;transition:all .15s" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
+                  <button aria-label="Remove texture set" onClick="{{ set.onRemove }}" style="appearance:none;border:1px solid #C6C6C6;background:transparent;color:#525252;font-size:12px;padding:8px 12px;cursor:pointer;transition:all .15s" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
                 </div>
 
                 <div style="display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #E0E0E0;flex-wrap:wrap;align-items:center">
@@ -421,10 +441,10 @@
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px">
                         <div style="font-family:Inter,sans-serif;font-size:12px;color:#262626">{{ slot.label }}</div>
                         <sc-if value="{{ slot.filled }}" hint-placeholder-val="{{ false }}">
-                          <button onClick="{{ slot.onRemove }}" style="appearance:none;border:none;background:transparent;color:#525252;font-size:12px;cursor:pointer;padding:0 4px;transition:color .15s" style-hover="color:#DA1E28">✕</button>
+                          <button aria-label="Remove texture" onClick="{{ slot.onRemove }}" style="appearance:none;border:none;background:transparent;color:#525252;font-size:12px;cursor:pointer;padding:0 4px;transition:color .15s" style-hover="color:#DA1E28">✕</button>
                         </sc-if>
                       </div>
-                      <div onClick="{{ slot.onPick }}" onDragOver="{{ slot.onDragOver }}" onDragLeave="{{ slot.onDragLeave }}" onDrop="{{ slot.onDrop }}" style="{{ slot.zoneStyle }}">
+                      <div tabindex="0" role="button"  onClick="{{ slot.onPick }}" onDragOver="{{ slot.onDragOver }}" onDragLeave="{{ slot.onDragLeave }}" onDrop="{{ slot.onDrop }}" style="{{ slot.zoneStyle }}">
                         <sc-if value="{{ slot.emptyState }}" hint-placeholder-val="{{ true }}">
                           <div style="display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none">
                             <div style="width:18px;height:18px;border:1px solid #C6C6C6"></div>
@@ -462,7 +482,7 @@
           <div style="display:flex;flex-direction:column;gap:20px;animation:rise .3s ease both">
             <div class="h1 h2 efk-view">
             <sc-if value="{{ hasResizeFiles }}" hint-placeholder-val="{{ false }}">
-              <div onClick="{{ onPickTgas }}" onDragOver="{{ onTgaDragOver }}" onDragLeave="{{ onTgaDragLeave }}" onDrop="{{ onTgaDrop }}" style="{{ tgaDropStyle }}">
+              <div tabindex="0" role="button"  onClick="{{ onPickTgas }}" onDragOver="{{ onTgaDragOver }}" onDragLeave="{{ onTgaDragLeave }}" onDrop="{{ onTgaDrop }}" style="{{ tgaDropStyle }}">
                 <div style="display:flex;align-items:center;gap:16px;pointer-events:none;flex-wrap:wrap;justify-content:center">
                   <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:26px;height:26px">
                     <div style="border:1px solid #161616"></div><div style="border:1px solid #161616;opacity:.6"></div>
@@ -478,7 +498,7 @@
             </sc-if>
 
             <sc-if value="{{ noResizeFiles }}" hint-placeholder-val="{{ true }}">
-              <div onClick="{{ onPickTgas }}" onDragOver="{{ onTgaDragOver }}" onDragLeave="{{ onTgaDragLeave }}" onDrop="{{ onTgaDrop }}" style="{{ tgaEmptyDropStyle }}">
+              <div tabindex="0" role="button"  onClick="{{ onPickTgas }}" onDragOver="{{ onTgaDragOver }}" onDragLeave="{{ onTgaDragLeave }}" onDrop="{{ onTgaDrop }}" style="{{ tgaEmptyDropStyle }}">
                                 <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#161616,transparent);animation:scanline 3.2s linear infinite;opacity:.5;pointer-events:none"></div>
                 <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;pointer-events:none">
                   <div style="position:relative;width:96px;height:96px;display:grid;place-items:center">
@@ -526,7 +546,7 @@
                     </div>
                     <button class="h1" onClick="{{ row.onReduce }}" disabled="{{ row.reduceDisabled }}" style="{{ row.reduceStyle }}" style-hover="filter:brightness(1.14)">{{ row.reduceLabel }}</button>
                     <button class="h1" onClick="{{ row.onUndo }}" disabled="{{ row.undoDisabled }}" style="{{ row.undoStyle }}" style-hover="filter:brightness(1.14)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Undo</button>
-                    <button onClick="{{ row.onRemove }}" style="appearance:none;border:none;background:transparent;color:#525252;font-size:12px;cursor:pointer;padding:0 4px;transition:color .15s" style-hover="color:#DA1E28">✕</button>
+                    <button aria-label="Remove file" onClick="{{ row.onRemove }}" style="appearance:none;border:none;background:transparent;color:#525252;font-size:12px;cursor:pointer;padding:0 4px;transition:color .15s" style-hover="color:#DA1E28">✕</button>
                   </div>
                 </sc-for>
               </div>
@@ -580,19 +600,19 @@
                       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
                         <div style="{{ m.chipStyle }}"><i class="fa-solid fa-chess-board" aria-hidden="true"></i></div>
                         <div style="flex:1;min-width:120px;display:flex;flex-direction:column;gap:4px">
-                          <input class="efk-name" value="{{ m.name }}" onChange="{{ m.onRename }}" style="appearance:none;background:transparent;border:none;border-bottom:1px solid transparent;color:#161616;font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.01em;padding:0px 0;outline:none;min-width:0;width:100%;background-color:transparent !important;" style-focus="border-bottom-color:#161616" />
+                          <input class="efk-name" aria-label="Material name" value="{{ m.name }}" onChange="{{ m.onRename }}" style="appearance:none;background:transparent;border:none;border-bottom:1px solid transparent;color:#161616;font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.01em;padding:0px 0;outline:none;min-width:0;width:100%;background-color:transparent !important;" style-focus="border-bottom-color:#161616" />
                         </div>
                         <div style="display:flex;gap:4px">
                           <sc-for list="{{ m.sizes }}" as="z" hint-placeholder-count="4">
                             <button onClick="{{ z.onClick }}" style="{{ z.style }}">{{ z.label }}</button>
                           </sc-for>
                         </div>
-                        <button onClick="{{ m.onRotate }}" style="{{ m.rotStyle }}" style-hover="border-color:#161616;color:#161616"><i class="fa-solid fa-rotate" aria-hidden="true"></i>{{ m.rotLabel }}</button>
-                        <button onClick="{{ m.onClear }}" style="{{ m.clearStyle }}" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
+                        <button aria-label="Rotate material" onClick="{{ m.onRotate }}" style="{{ m.rotStyle }}" style-hover="border-color:#161616;color:#161616"><i class="fa-solid fa-rotate" aria-hidden="true"></i>{{ m.rotLabel }}</button>
+                        <button aria-label="Clear material" onClick="{{ m.onClear }}" style="{{ m.clearStyle }}" style-hover="border-color:#DA1E28;color:#DA1E28">✕</button>
                       </div>
                       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,96px));gap:8px">
                         <sc-for list="{{ m.slots }}" as="slot" hint-placeholder-count="5">
-                          <div onClick="{{ slot.onPick }}" style="{{ slot.zoneStyle }}">
+                          <div tabindex="0" role="button"  onClick="{{ slot.onPick }}" style="{{ slot.zoneStyle }}">
                             <sc-if value="{{ slot.filled }}" hint-placeholder-val="{{ false }}">
                               {{ slot.thumb }}
                             </sc-if>
@@ -600,7 +620,7 @@
                               <span style="font-family:Inter,sans-serif;font-size:12px;color:#6F6F6F;text-align:center;padding:4px;pointer-events:none">{{ slot.short }}</span>
                             </sc-if>
                             <sc-if value="{{ slot.filled }}" hint-placeholder-val="{{ false }}">
-                              <button onClick="{{ slot.onRemove }}" style="position:absolute;top:0;right:0;z-index:3;appearance:none;border:none;background:rgba(255,255,255,.9);color:#525252;font-size:12px;line-height:1;padding:4px 4px;cursor:pointer;transition:color .15s" style-hover="color:#DA1E28">✕</button>
+                              <button aria-label="Remove texture" onClick="{{ slot.onRemove }}" style="position:absolute;top:0;right:0;z-index:3;appearance:none;border:none;background:rgba(255,255,255,.9);color:#525252;font-size:12px;line-height:1;padding:4px 4px;cursor:pointer;transition:color .15s" style-hover="color:#DA1E28">✕</button>
                             </sc-if>
                           </div>
                         </sc-for>
@@ -622,13 +642,13 @@
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
                       <div style="font-family:Inter,sans-serif;font-size:12px;color:#6F6F6F">Sheet size</div>
                       <div style="display:flex;gap:4px;align-items:center">
-                        <select value="{{ atlasW }}" onChange="{{ onAtlasW }}" style="{{ atlasSelStyle }}">
+                        <select aria-label="Atlas width" value="{{ atlasW }}" onChange="{{ onAtlasW }}" style="{{ atlasSelStyle }}">
                           <sc-for list="{{ atlasSizeOpts }}" as="o" hint-placeholder-count="4">
                             <option value="{{ o.value }}">{{ o.label }}</option>
                           </sc-for>
                         </select>
                         <span style="font-family:Inter,sans-serif;font-size:12px;color:#6F6F6F">×</span>
-                        <select value="{{ atlasH }}" onChange="{{ onAtlasH }}" style="{{ atlasSelStyle }}">
+                        <select aria-label="Atlas height" value="{{ atlasH }}" onChange="{{ onAtlasH }}" style="{{ atlasSelStyle }}">
                           <sc-for list="{{ atlasSizeOpts }}" as="o" hint-placeholder-count="4">
                             <option value="{{ o.value }}">{{ o.label }}</option>
                           </sc-for>
@@ -678,7 +698,7 @@
         </div>
 
         <div class="efk-bar">
-          <div class="efk-status">{{ barTitle }}</div>
+          <div class="efk-status" role="status">{{ barTitle }}</div>
           <div class="efk-bar-actions">
             <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ onStepBack }}" style="{{ utilBtn }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back</button>
@@ -697,7 +717,7 @@
   </div>
 
 
-  <div class="efk-toasts" style="position:fixed;right:20px;top:20px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:360px">
+  <div class="efk-toasts" role="status" style="position:fixed;right:20px;top:20px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:360px">
     <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0">
       <div style="{{ t.style }}">{{ t.message }}</div>
     </sc-for>
@@ -2604,7 +2624,7 @@ class Component extends DCLogic {
       };
       const [a, b, c] = [layer(0), layer(1), layer(2)];
       return {
-      code: m.code, title: m.title, sub: m.sub,
+      code: m.code, title: m.title, sub: m.sub, pressed: String(s.module === m.id),
       icon1: a.cls, icon1Style: a.style,
       icon2: b.cls, icon2Style: b.style,
       icon3: c.cls, icon3Style: c.style,
@@ -2755,13 +2775,13 @@ class Component extends DCLogic {
           expanded: s.expanded === r.id,
           badge: r.status === "ready" ? "needs patch" : r.status === "working" ? "writing…" : r.status === "updated" ? "patched" : r.status === "missing" ? "maps missing" : "error",
           badgeStyle: this.badge(r.status),
-          boxStyle: this.box(r.selected, !selectable), boxMark: r.selected ? "✓" : "",
+          boxStyle: this.box(r.selected, !selectable), checked: String(!!r.selected), boxMark: r.selected ? "✓" : "",
           onToggle: selectable ? () => this.setState(st => ({ rows: st.rows.map(x => x.id === r.id ? Object.assign({}, x, { selected: !x.selected }) : x) })) : () => {},
           onExpand: () => this.setState(st => ({ expanded: st.expanded === r.id ? null : r.id }))
         };
       }),
       selectionLabel: ready.length ? selected + " of " + ready.length + " selected" : (patched ? patched + " patched this run" : "nothing to patch here"),
-      allBoxStyle: this.box(allOn, !ready.length || s.applying), allBoxMark: allOn ? "✓" : "",
+      allBoxStyle: this.box(allOn, !ready.length || s.applying), allChecked: String(!!allOn), backupChecked: String(!!s.backup), allBoxMark: allOn ? "✓" : "",
       onToggleAll: ready.length && !s.applying ? () => this.setState(st => {
         const rd = st.rows.filter(x => x.status === "ready");
         const on = !(rd.length && rd.every(x => x.selected));
@@ -2854,6 +2874,15 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+document.addEventListener('keydown',event=>{
+  if(!event.target.matches('div[role="button"][tabindex],div[role="checkbox"][tabindex]'))return
+  if(event.key===' '||event.key==='Enter'){
+    event.preventDefault()
+    if(!event.repeat)event.target.click()
+  }
+})
 </script>
 </body>
 </html>

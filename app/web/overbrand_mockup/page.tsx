@@ -3,15 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
-import { Instagram, Linkedin, Twitter } from "lucide-react"
+import { Instagram, Linkedin, Twitter, Globe, Wand2, Sparkles, ArrowRight, Loader, Check } from "lucide-react"
 import styles from "./overbrand.module.css"
 
 function Sym({ name, size, className }: { name: string; size: number; className?: string }) {
-  return (
-    <span className={`material-symbols-outlined ${className ?? ""}`} style={{ fontSize: size }} aria-hidden="true" translate="no">
-      {name}
-    </span>
-  )
+  const icons = { language:Globe, auto_fix_high:Wand2, auto_awesome:Sparkles, arrow_forward:ArrowRight, progress_activity:Loader, check:Check }
+  const Icon = icons[name as keyof typeof icons]
+  return <Icon aria-hidden="true" size={size} className={className} />
 }
 
 const SLIDES = [
@@ -81,11 +79,6 @@ export default function OverbrandMockup() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  useEffect(() => {
-    if (reduceMotion) return
-    const id = window.setTimeout(() => setActive((i) => (i + 1) % SLIDES.length), 6000)
-    return () => window.clearTimeout(id)
-  }, [active, reduceMotion])
 
   const focusForm = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -151,6 +144,8 @@ export default function OverbrandMockup() {
 
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
+              <button type="button" className={styles.nextExample} onClick={()=>setActive((i)=>(i+1)%SLIDES.length)}>Next example · {active+1} of {SLIDES.length}</button>
+              <span className={styles.srOnly} role="status">{SLIDES[active].alt}</span>
               <motion.h1 className={`${styles.display} ${styles.h1}`} {...rise(0)}>
                 Your website.
                 <span className={styles.h1Accent}>We’ll build the rest.</span>

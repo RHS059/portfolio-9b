@@ -664,3 +664,10 @@
     animation: none;
   }
 }
+
+.nextExample {margin-bottom:16px;padding:8px 12px;border-radius:18px;background:#fff;color:#161427;font-weight:600;border:1px solid #34234e;cursor:pointer;font-size:14px}
+.page .cta {white-space:normal;text-align:center}
+.page .icon svg,.page .cta svg {flex-shrink:0}
+.page .headerInner {height:auto;min-height:68px;gap:10px;flex-wrap:wrap;padding-block:8px}
+.page .heroCopy, .page .form, .page .input {min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media (max-width:440px) { .page .ctaSmall{font-size:13px;max-width:42%;padding:5px 8px} .page .headerInner {padding-inline:10px} .page .logo {font-size:19px;gap:4px} .page .ctaSmall svg {display:none} }
