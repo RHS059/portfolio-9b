@@ -6,7 +6,7 @@ const sectionContent = [
   {
     id: "the-problem-surface-level",
     nav: "Support burden",
-    title: "Why a fuel receipt became an engineering ticket",
+    title: "Why fuel imports kept pulling engineers into support",
     content: [
       {
         type: "paragraph" as const,
@@ -116,7 +116,7 @@ const sectionContent = [
   {
     id: "impact",
     nav: "Results",
-    title: "What changed for support",
+    title: "From weeks to hours",
     content: [
       {
         type: "stat" as const,
@@ -174,6 +174,13 @@ const sectionContent = [
   },
 ]
 
+// Preserve links to sections combined in the revised case study.
+const previousAnchors: Record<string, string | undefined> = {
+  impact: "results",
+  "system-architecture": "how-i-knew-what-to-do",
+  "the-problem-surface-level": "the-problem-under-the-hood",
+}
+
 const sections = [
   { id: "overview", title: "Collective Data" },
   ...sectionContent.map(({ id, nav }) => ({ id, title: nav })),
@@ -191,9 +198,9 @@ export default function FleetFuelIntegrationProject() {
             Redesigning fuel integrations to reduce support tickets
           </h1>
           <p className="max-w-[58ch] text-lg md:text-xl leading-relaxed text-[#292536]">
-            Collective Data wanted fewer support tickets. Fuel import errors kept pulling engineers off product work
-            to repair customer records. I redesigned the workflow so customers could catch
-            and correct errors themselves.
+            Collective Data wanted to reduce support tickets. Errors in fuel imports kept forcing engineers to put
+            product work on hold. I redesigned how we checked incoming purchases so customers could correct
+            errors themselves.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
             <a className="inline-flex items-center gap-2 rounded-md bg-[#152320] px-4 py-3 text-white" href="/apps/fleet-management">
@@ -215,13 +222,14 @@ export default function FleetFuelIntegrationProject() {
         </header>
 
         {sectionContent.map((section) => (
-          <ProjectSection
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            content={section.content}
-            imagesSideBySide={section.id === "system-architecture" || section.id === "planning-collaboration"}
-          />
+          <div key={section.id} id={previousAnchors[section.id]}>
+            <ProjectSection
+              id={section.id}
+              title={section.title}
+              content={section.content}
+              imagesSideBySide={section.id === "system-architecture" || section.id === "planning-collaboration"}
+            />
+          </div>
         ))}
       </article>
     </ProjectLayout>
