@@ -47,17 +47,17 @@ export default function CatFindProject() {
           <p>One important distinction emerged when people looked at different versions of a book. A reader could move from a list of editions to a single record and still have to work out which view they were in. I designed a consistent header that changed with the task, from searching to comparing formats to viewing one edition.</p>
           <h3>Three decisions I carried into Cat Find</h3>
           <div className={styles.decisions}>
-            <div>
+            <div className={styles.decision}>
               <h4>Keep the edition in view</h4>
-              <p>In a conversation, the equivalent of losing a page heading is having to scroll back to remember which book you picked. I put the year and format alongside the title in the library results and the visit note.</p>
+              <p>Once a reader picks an edition, the year and format travel with the title into the results and the visit note. They can check the book at the desk without scrolling back through the conversation.</p>
               <div className={styles.sample}><span>Selected edition</span><strong>The Design of Everyday Things</strong><small>2013 · Print · ISBN 9780465050659</small></div>
             </div>
-            <div>
+            <div className={styles.decision}>
               <h4>Say what each number counts</h4>
-              <p>I rewrote the earlier app’s holdings copy because a reader could mistake a count of copies for a count of editions. In Cat Find, I separated the number of nearby libraries from the evidence about the book. The example below uses the campus demo.</p>
+              <p>I rewrote the earlier app’s descriptions of library holdings because readers could mistake five copies for five editions. Cat Find separates the number of nearby libraries from the number with a catalog record for the chosen book.</p>
               <div className={styles.sample}><span>Within five miles</span><strong>3 libraries nearby</strong><small>1 archived listing · Availability unknown</small></div>
             </div>
-            <div>
+            <div className={styles.decision}>
               <h4>Let readers change one constraint</h4>
               <p>I adapted a desktop query builder for mobile, using the team’s design system to lay out advanced search controls. In Cat Find, a student can change the radius with a three-word reply. The search keeps the same edition and starting point.</p>
               <div className={styles.sample}><span>Follow-up</span><strong>“Within one mile.”</strong><small>Same edition · Same starting point · New radius</small></div>
