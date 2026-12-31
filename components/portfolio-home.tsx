@@ -29,16 +29,16 @@ const projects: Project[] = [
     slug: "fleet-fuel",
     film: "fleet",
     demo: "/apps/fleet-management",
-    title: "Streamlining Fuel Management for Large Fleets",
+    title: "Collective Data",
     date: "2021",
     role: "Product Designer",
-    business: "Collective Data: Enterprise fleet management",
-    outcome: "90% faster resolution of fuel-integration data issues.",
+    business: "Fuel integrations · Enterprise software",
+    outcome: "To cut repeat support tickets, I redesigned fuel imports so customers could fix errors without waiting for engineers. Resolution time fell from weeks to hours.",
     tools: ["Claude Code", "ChatGPT Codex"],
     href: "/projects/fleet-fuel-integration",
     hero: "/fleet-management-overview.webp",
     rest: [
-      { src: "/fleet-management-fuel-logs.webp", alt: "Fleet Management prototype fuel log with flagged transactions explained in line" },
+      { src: "/fleet-management-fuel-logs.webp", alt: "Collective Data demo fuel log with flagged transactions explained in line" },
       { src: "/fleet-management-vehicles.webp", alt: "Collective Fleet vehicle management interface showing fleet asset records" },
       { src: "/fleet-management-live-map.webp", alt: "Collective Fleet live map interface showing fleet vehicles and asset locations" },
     ],
@@ -131,7 +131,8 @@ function FilmCard({ p }: { p: Project }) {
         <div>
           <h2 className={styles.t}><a href={p.href}>{p.title}</a></h2>
           <p className={styles.sub}>{p.business}<br />{p.role} · {p.date}</p>
-          <ul className={styles.chips} aria-label="AI tools used">
+          <ul className={styles.chips} aria-label={p.film === "fleet" ? "AI tools used for the 2026 demo" : "AI tools used"}>
+            {p.film === "fleet" && <li className={styles.chip}>2026 demo</li>}
             {p.tools.map((tool) => <li className={styles.chip} key={tool}>{tool}</li>)}
           </ul>
         </div>

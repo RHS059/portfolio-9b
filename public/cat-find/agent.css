@@ -1,19 +1,22 @@
 :root{
-  --primary:#2a0e16;
+  /* Sampled from the book, whiskers and eyes in preview.webp. */
+  --primary:#172c8c;
+  --ink:#0d1116;
+  --deep:#132646;
   --accent:#8f302b;
   --canvas:#d9d3de;
   --surface:#fff;
   --on-primary:#fff;
-  --muted:#57434b;
-  --line:#d8cdd2;
-  --tint:#faf0ef;
-  --ring:#8f302b32;
+  --muted:#2d3648;
+  --line:#9ba7bf;
+  --tint:#eef3ff;
+  --ring:#172c8c38;
 }
-.cat-page{color:var(--primary);accent-color:var(--accent);caret-color:var(--accent)}
+.cat-page{color:var(--ink);accent-color:var(--primary);caret-color:var(--primary)}
 .cat-page ::selection{background:var(--primary);color:var(--on-primary)}
 .cat-agent{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:2px;border-radius:30%}
-.cat-agent:active{cursor:grabbing}.cat-agent:focus-visible{outline:2px solid var(--accent)}
-.cat-agent:after{position:absolute;content:"";inset:90% 20% 2%;z-index:-1;background:radial-gradient(ellipse closest-side,#2a0e164d,transparent)}
+.cat-agent:active{cursor:grabbing}.cat-agent:focus-visible{outline:3px solid var(--primary)}
+.cat-agent:after{position:absolute;content:"";inset:90% 20% 2%;z-index:-1;background:radial-gradient(ellipse closest-side,#13264647,transparent)}
 .cat-agent img,.cat-agent canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cat-agent canvas{opacity:0}.cat-agent img[hidden]{display:none}
 [data-mini]{width:77px;flex:none;margin:-5px 0}[data-mini] .cat-agent{pointer-events:none}[data-mini] .cat-agent:after{display:none}
 

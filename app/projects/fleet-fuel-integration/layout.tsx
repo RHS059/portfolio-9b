@@ -2,32 +2,32 @@ import type { Metadata } from "next"
 import StructuredData from "../../../components/structured-data"
 
 export const metadata: Metadata = {
-  title: "Fleet Fuel Integration UX Case Study | Reid Slaughter",
-  description: "UX case study by Reid Slaughter on redesigning a fleet fuel integration framework to detect bad data earlier and reduce resolution time from weeks to hours.",
+  title: "Collective Data | Redesigning fuel integrations | Reid Slaughter",
+  description: "Collective Data wanted fewer support tickets. Reid Slaughter redesigned fuel imports so customers could correct errors in hours without waiting on engineers.",
   alternates: { canonical: "/projects/fleet-fuel-integration" },
   openGraph: {
-    title: "Fleet Fuel Integration UX Case Study | Reid Slaughter",
-    description: "UX case study by Reid Slaughter on redesigning a fleet fuel integration framework to detect bad data earlier and reduce resolution time from weeks to hours.",
+    title: "Collective Data | Redesigning fuel integrations | Reid Slaughter",
+    description: "Collective Data wanted fewer support tickets. Reid Slaughter redesigned fuel imports so customers could correct errors in hours without waiting on engineers.",
     url: "https://www.reidhslaughter.com/projects/fleet-fuel-integration",
     type: "website",
-    images: [{ url: "/fleet-dashboard.png", alt: "Fleet Fuel Integration UX Case Study | Reid Slaughter" }],
+    images: [{ url: "/videos/fleet-landscape.webp", alt: "Collective Data set out to reduce support tickets caused by fuel import errors." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fleet Fuel Integration UX Case Study | Reid Slaughter",
-    description: "UX case study by Reid Slaughter on redesigning a fleet fuel integration framework to detect bad data earlier and reduce resolution time from weeks to hours.",
-    images: ["/fleet-dashboard.png"],
+    title: "Collective Data | Redesigning fuel integrations | Reid Slaughter",
+    description: "Collective Data wanted fewer support tickets. Reid Slaughter redesigned fuel imports so customers could correct errors in hours without waiting on engineers.",
+    images: ["/videos/fleet-landscape.webp"],
   },
 }
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  name: "Fleet Fuel Integration UX Case Study",
+  name: "Collective Data | Redesigning fuel integrations",
   url: "https://www.reidhslaughter.com/projects/fleet-fuel-integration",
-  description: "UX case study by Reid Slaughter on redesigning a fleet fuel integration framework to detect bad data earlier and reduce resolution time from weeks to hours.",
-  image: "https://www.reidhslaughter.com/fleet-dashboard.png",
-  keywords: ["UX Design","Enterprise UX","Fleet Management","Systems Design","API Integration"],
+  description: "Collective Data wanted fewer support tickets. Reid Slaughter redesigned fuel imports so customers could correct errors in hours without waiting on engineers.",
+  image: "https://www.reidhslaughter.com/videos/fleet-landscape.webp",
+  keywords: ["UX Design","Enterprise UX","Collective Data","Fuel Integrations","Systems Design","API Integration"],
   creator: {
     "@type": "Person",
     "@id": "https://www.reidhslaughter.com/#reid-slaughter",

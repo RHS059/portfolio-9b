@@ -17,7 +17,7 @@ export default function ProjectFilm({ film }: ProjectFilmProps) {
   }, [])
 
   const stem = "/videos/" + film + (portrait ? "-vertical" : "-landscape")
-  const title = film === "fleet" ? "Resolving fuel import errors" : "Finding a book within five miles with Cat Find"
+  const title = film === "fleet" ? "Collective Data · Redesigning fuel integrations to reduce support tickets" : "Finding a book within five miles with Cat Find"
   return (
     <div className={styles.frame}>
       {portrait === null ? (
