@@ -96,6 +96,8 @@ async function test(route,width) {
       await scan("error")
     }
     if(route==="/apps/cat-find"){
+      assert.equal((await p.locator("#where").innerText()).trim(),"Cedar Rapids")
+      assert.equal((await p.locator("#range").innerText()).trim(),"50 mi")
       for(const selector of ["#where","#range","#shelf","nav [data-do=more]","[data-do=connect]"]){
         const opener=p.locator(selector).first()
         await opener.press("Enter")

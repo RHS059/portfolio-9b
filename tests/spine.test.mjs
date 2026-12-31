@@ -71,3 +71,15 @@ test('ISBN requests do not silently select a different edition',async t=>{
  assert.equal(result.records[0].record,'https://openlibrary.org/books/OL222M')
  assert.equal((await call('search_editions',{query:'9780141439519'})).structuredContent.records.length,0)
 })
+
+test("An omitted search origin defaults to the live Cedar Rapids area without geolocation",async t=>{
+  const info=(await (await post(req("tools/list"))).json()).result.tools.find(x=>x.name==="find_nearby_libraries")
+  assert.deepEqual(info.inputSchema.required,["query"])
+  assert.equal(info.inputSchema.properties.place.default,"cedar")
+  t.mock.method(globalThis,"fetch",async()=>Response.json({elements:[]}))
+  const r=(await call("find_nearby_libraries",{query:"library directory"})).structuredContent
+  assert.equal(r.origin,"Downtown Library, Cedar Rapids")
+  assert.equal(r.radius_miles,50)
+  assert.equal(r.libraries.length,6)
+  assert.equal(r.libraries[0].miles,0)
+})
