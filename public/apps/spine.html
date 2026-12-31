@@ -94,7 +94,7 @@ body[data-still] #welcome-light span { animation-play-state: paused }
 }
 h1,h2,h3,h4,h5,h6,button,input,textarea,a,select { font-family: var(--cat-font) }
 button,a,input,textarea { font: inherit; color: inherit; touch-action: manipulation }
-button, a.pill {
+button, :where(a.pill) {
   display: inline-flex;
   align-items: center;
   justify-content: center;

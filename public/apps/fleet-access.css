@@ -14,3 +14,10 @@
 #root [data-dc-tpl="773"] span {color:inherit!important;opacity:1!important}
 #root :is(.m-scroll,.pane-scroll) [style*="text-overflow: ellipsis"] {white-space:normal!important;overflow-wrap:anywhere}
 #root :is([data-dc-tpl="302"],[data-dc-tpl="496"],[data-dc-tpl="565"],[data-dc-tpl="738"]) {background:#4a4088!important;color:#fff!important}
+
+@media(forced-colors:active){
+  #root, #root [data-dc-tpl], #root [data-dc-tpl] * {color:CanvasText!important}
+  #root a[href], #root a[href] * {color:LinkText!important;text-decoration:underline}
+  #root :is(button,input,select,[role=button]) {color:ButtonText!important;background:ButtonFace!important;border:1px solid ButtonText!important}
+  #root :focus-visible {outline:3px solid Highlight!important}
+}

@@ -55,3 +55,6 @@
   .compare div { flex-wrap:wrap; gap: 4px; }
   .compare b { font-size: .875rem; }
 }
+
+.tryIt iframe {height:min(700px,max(300px,calc(100svh - 80px - var(--consent-space,0px))))}
+@media(max-height:510px){.tryIt iframe {display:none}.story .tryIt {grid-template-columns:minmax(0,1fr)}}

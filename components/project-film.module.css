@@ -3,3 +3,5 @@
 @media (max-width: 900px) and (orientation: portrait) {
   .frame { aspect-ratio: 9 / 16; max-width: 56.25svh; margin-inline: auto; }
 }
+
+.frame {max-height:calc(100svh - 56px - var(--consent-space,0px))}

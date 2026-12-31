@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
-import { Instagram, Linkedin, Twitter, Globe, Wand2, Sparkles, ArrowRight, Loader, Check } from "lucide-react"
+import CookieSettingsLink from "@/components/cookie-settings-link"
+import { Globe, Wand2, Sparkles, ArrowRight, Loader, Check } from "lucide-react"
 import styles from "./overbrand.module.css"
 
 function Sym({ name, size, className }: { name: string; size: number; className?: string }) {
@@ -118,7 +119,7 @@ export default function OverbrandMockup() {
           <nav aria-label="Primary" className={styles.nav}>
             <a href="#top" className={styles.navLink}>Examples</a>
             <a href="#how-it-works" className={styles.navLink}>How It Works</a>
-            <a href="#top" className={styles.navLink}>Free Email Signature</a>
+            <a href="#work-email" onClick={focusForm} className={styles.navLink}>Free Email Signature</a>
           </nav>
           <a href="#top" onClick={focusForm} className={`${styles.cta} ${styles.ctaSmall}`}>
             Get Your Free Preview
@@ -252,30 +253,14 @@ export default function OverbrandMockup() {
         <div className={`${styles.container} ${styles.footerGrid}`}>
           <div>
             <Logo />
-            <ul className={styles.social} aria-label="Social media">
-              <li>
-                <a href="#" aria-label="overbrand.ai on LinkedIn" className={styles.socialLink}>
-                  <Linkedin size={20} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a href="#" aria-label="overbrand.ai on X" className={styles.socialLink}>
-                  <Twitter size={20} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a href="#" aria-label="overbrand.ai on Instagram" className={styles.socialLink}>
-                  <Instagram size={20} aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
+            <p>Interactive concept by Reid Slaughter</p>
           </div>
           <nav aria-label="Footer">
             <ul className={styles.footerLinks}>
-              <li><a href="#" className={styles.footerLink}>Log In</a></li>
+              <li><a href="/" className={styles.footerLink}>Back to portfolio</a></li>
               <li><a href="#how-it-works" className={styles.footerLink}>How It Works</a></li>
-              <li><a href="#" className={styles.footerLink}>Privacy Policy</a></li>
-              <li><a href="#" className={styles.footerLink}>Cookie Settings</a></li>
+              <li><a href="/privacy" className={styles.footerLink}>Privacy Policy</a></li>
+              <li className={styles.footerLink}><CookieSettingsLink /></li>
             </ul>
           </nav>
         </div>

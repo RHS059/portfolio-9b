@@ -30,14 +30,15 @@ export default function ConsentBanner() {
   useEffect(() => {
     const panel = banner.current
     if (!show || !panel) return
-    const measure = () => document.documentElement.style.setProperty("--consent-space", panel.offsetHeight+"px")
+    const measure = () => document.documentElement.style.setProperty("--consent-space", (getComputedStyle(panel).position==="fixed" ? panel.offsetHeight : 0)+"px")
     const observer = new ResizeObserver(measure)
     observer.observe(panel)
+    window.addEventListener("resize",measure)
     measure()
     const uncover = (event: FocusEvent) => {
       const item = event.target
-      if (item instanceof HTMLElement && !panel.contains(item) && item.getBoundingClientRect().bottom > panel.getBoundingClientRect().top)
-        item.scrollIntoView({block:"center",behavior:"instant"})
+      if (getComputedStyle(panel).position==="fixed" && item instanceof HTMLElement && !panel.contains(item) && item.getBoundingClientRect().bottom > panel.getBoundingClientRect().top)
+        item.scrollIntoView({block:item.tagName==="VIDEO" ? "end" : "center",behavior:"instant"})
     }
     document.addEventListener("focusin", uncover)
     if (open) panel.querySelector("button")?.focus()
@@ -45,6 +46,7 @@ export default function ConsentBanner() {
       document.removeEventListener("focusin", uncover)
       document.documentElement.style.removeProperty("--consent-space")
       observer.disconnect()
+      window.removeEventListener("resize",measure)
     }
   }, [show, open])
 
@@ -103,6 +105,7 @@ export default function ConsentBanner() {
       {show && (
         <div
           ref={banner}
+          data-consent={open ? "settings" : "notice"}
           onKeyDown={event => { if (event.key === "Escape") dismiss() }}
           style={{maxHeight:"42dvh",overflowY:"auto"}}
           role="dialog"

@@ -85,10 +85,12 @@ function DotcordLaunchCard() {
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 900px)")
-    const update = () => setPortrait(query.matches)
+    const vertical = window.matchMedia("(orientation: portrait)")
+    const update = () => setPortrait(query.matches && vertical.matches)
     update()
     query.addEventListener("change", update)
-    return () => query.removeEventListener("change", update)
+    vertical.addEventListener("change", update)
+    return () => {query.removeEventListener("change", update); vertical.removeEventListener("change", update)}
   }, [])
 
   const stem = portrait ? "dotcord-vertical" : "dotcord-landscape"

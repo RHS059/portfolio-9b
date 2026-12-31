@@ -154,3 +154,18 @@ body :focus-visible {outline: 3px solid #161026 !important; outline-offset: 3px 
 .film-access details[open] {flex-basis:100%;padding-bottom:10px}
 .film-access details p {font-size:1rem!important;color:#332d40!important;margin:6px 0 10px!important;line-height:1.6}
 .film-access details a {text-decoration:underline!important;color:#392567!important}
+
+@media (forced-colors: active) {
+  body, body * {color:CanvasText!important;border-color:CanvasText!important}
+  body a[href],body a[href] * {color:LinkText!important;text-decoration:underline}
+  body :is(button,input,textarea,summary) {color:ButtonText!important;background-color:ButtonFace!important;outline:1px solid ButtonText}
+  body :is(input,textarea)::placeholder {color:GrayText!important}
+  body :focus-visible {outline:3px solid Highlight!important;outline-offset:2px!important}
+  body video {forced-color-adjust:auto}
+}
+
+@media (max-height: 759px) {
+  [data-consent="notice"] {position:relative;max-height:none!important;overflow:visible!important}
+  html {scroll-padding-block:64px 12px}
+}
+body video:focus-visible {outline-offset:-4px!important}

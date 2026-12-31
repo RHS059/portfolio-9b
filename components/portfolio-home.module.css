@@ -143,3 +143,8 @@
 .foot-r {row-gap:8px}
 .grid > * {min-width:0}
 .page .links a span {opacity:1}
+
+@media (max-width:900px) and (orientation:landscape) {
+  .launch-media {aspect-ratio:16/9;background-image:url('/videos/dotcord-landscape.webp')}
+}
+.launch-media {max-height:calc(100svh - 86px - var(--consent-space,0px))}

@@ -671,3 +671,6 @@
 .page .headerInner {height:auto;min-height:68px;gap:10px;flex-wrap:wrap;padding-block:8px}
 .page .heroCopy, .page .form, .page .input {min-width:0;max-width:100%;overflow-wrap:anywhere}
 @media (max-width:440px) { .page .ctaSmall{font-size:13px;max-width:42%;padding:5px 8px} .page .headerInner {padding-inline:10px} .page .logo {font-size:19px;gap:4px} .page .ctaSmall svg {display:none} }
+
+.page .skip:focus {position:fixed;top:16px;transition:none}
+.page .footerLink a {color:inherit}

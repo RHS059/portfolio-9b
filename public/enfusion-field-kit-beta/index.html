@@ -138,6 +138,13 @@
     .efk-card :is(button,span) {white-space:normal!important;overflow-wrap:anywhere}
   }
   @media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important;animation-duration:.01ms!important;transition:none!important}}
+  .efk-shell .efk-stepbtn:not(.is-now) {color:#555!important}
+  .efk-shell .efk-stepbtn:disabled {color:#6b6b6b!important}
+  .efk-shell .efk-progress {flex-wrap:wrap;gap:8px!important;pointer-events:none}
+  .efk-progress div {max-width:100%;overflow-wrap:anywhere;white-space:normal!important}
+  .efk-shell:focus-within .efk-progress,.efk-shell:focus-within ~ .efk-toasts {position:relative!important;inset:auto!important}
+  .efk-shell:focus-within .efk-progress[style*="opacity: 0;"] {position:absolute!important}
+  @media(forced-colors:active) { .efk-shell button {border:1px solid ButtonText!important} .efk-shell button[aria-pressed=true],.efk-shell .is-now{border-bottom:4px solid Highlight!important} }
 </style>
 </helmet>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#E0E0E0"/><g transform="translate(60 60)"><rect width="80" height="80" fill="none" stroke="#C8A24A" stroke-width="4"/><rect x="0" y="0" width="40" height="40" fill="#C8A24A"/><rect x="40" y="40" width="40" height="40" fill="#A8A8A8"/></g></svg></template>
@@ -164,7 +171,7 @@
         </div>
       </div>
 
-      <div style="{{ activityWrapStyle }}">
+      <div class="efk-progress" aria-live="polite" aria-atomic="true" style="{{ activityWrapStyle }}">
         <div style="{{ activityDotStyle }}"></div>
         <div style="font-family:Inter,sans-serif;font-size:12px;color:#262626;white-space:nowrap">{{ activityLabel }}</div>
         <div style="flex:1;min-width:120px;height:4px;background:#E0E0E0;overflow:hidden">
@@ -2720,7 +2727,7 @@ class Component extends DCLogic {
         (s.activity ? "transform:translateY(0);opacity:1" : "transform:translateY(calc(-100% - 30px));opacity:0;pointer-events:none"),
       activityLabel: s.activity ? s.activity.label : "",
       activityCount: s.activity && s.activity.total > 1 ? s.activity.done + "/" + s.activity.total : "",
-      activityPercent: s.activity ? (s.activity.total ? Math.round((s.activity.done / s.activity.total) * 100) + "%" : "…") : "0%",
+      activityPercent: s.activity ? (s.activity.total ? Math.round((s.activity.done / s.activity.total) * 100) + "%" : "…") : "",
       activityBarStyle: "height:100%;background:#161616;transition:width .25s ease;" +
         (s.activity
           ? (s.activity.total ? "width:" + Math.round((s.activity.done / s.activity.total) * 100) + "%"
