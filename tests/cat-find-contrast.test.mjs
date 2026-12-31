@@ -48,3 +48,23 @@ test('Cat Find field boundaries, action icons and keyboard focus meet 3 to 1', (
   }
   check('primary','surface-container-highest',3)
 })
+
+const app = readFileSync(new URL('../public/apps/spine.html', import.meta.url), 'utf8')
+test('Welcome colors keep labels and outlines readable throughout the animation', () => {
+  // Layering translucent tints on white cannot make any channel darker than
+  // its lowest source value. Test that bound even when the tints overlap.
+  const tones = Array.from(app.matchAll(/--tone:\s*(\d+) (\d+) (\d+);/g), m => m.slice(1).map(Number))
+  assert.equal(tones.length, 4)
+  const darkest = [0,1,2].map(i => Math.min(...tones.map(rgb => rgb[i])))
+  roles['welcome-bound'] = '#' + darkest.map(x => x.toString(16).padStart(2,'0')).join('')
+  for (const role of ['on-surface', 'on-surface-variant']) check(role,'welcome-bound',4.5)
+  for (const role of ['outline', 'primary']) check(role,'welcome-bound',3)
+})
+
+test('Only the welcome state animates, with system and reader motion preferences', () => {
+  assert.match(app, /\.started #welcome-light\s*{\s*display: none/)
+  assert.match(app, /body:has\(dialog\[open\]\) #welcome-light\s*{\s*visibility: hidden/)
+  assert.match(app, /@media \(prefers-reduced-motion: no-preference\)\s*{\s*#welcome-light span\s*{\s*animation: cat-find-drift/)
+  assert.equal(app.match(/animation: cat-find-drift/g)?.length, 1)
+  assert.match(app, /body\[data-still\] #welcome-light span\s*{\s*animation-play-state: paused/)
+})

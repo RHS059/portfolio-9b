@@ -29,7 +29,68 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  isolation: isolate;
   -webkit-font-smoothing: antialiased;
+}
+/* Each color fades to transparent over paper. Animate the layers, never the text. */
+#welcome-light {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+#welcome-light span {
+  position: absolute;
+  width: 106%;
+  height: 114%;
+  margin: 0;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse closest-side,
+    rgb(var(--tone)) 0%, rgb(var(--tone) / .84) 24%,
+    rgb(var(--tone) / .43) 51%, rgb(var(--tone) / .10) 78%,
+    rgb(var(--tone) / 0) 100%);
+}
+#welcome-light .lilac {
+  --tone: 237 223 248;
+  left: 12%; top: 6%;
+  --dx: 17vw; --dy: 15vh; --period: 29s; --phase: -3s;
+}
+#welcome-light .sky {
+  --tone: 201 231 255;
+  left: 91%; top: 13%;
+  --dx: -16vw; --dy: 22vh; --period: 23s; --phase: -19s;
+}
+#welcome-light .periwinkle {
+  --tone: 211 221 255;
+  left: 3%; top: 88%;
+  --dx: 19vw; --dy: -21vh; --period: 31s; --phase: -25s;
+}
+#welcome-light .aqua {
+  --tone: 218 243 246;
+  left: 84%; top: 96%;
+  --dx: -15vw; --dy: -19vh; --period: 26s; --phase: -1s;
+}
+@media (orientation: portrait) {
+  #welcome-light span { width: 143%; height: 89% }
+}
+@keyframes cat-find-drift {
+  0%, 100% { transform: translate(0,0) scale(1) }
+  31% { transform: translate(var(--dx),calc(-.4 * var(--dy))) scale(1.09,.96) }
+  65% { transform: translate(calc(-.33 * var(--dx)),var(--dy)) scale(.93,1.1) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #welcome-light span { animation: cat-find-drift var(--period) var(--phase) ease-in-out infinite }
+}
+.started #welcome-light { display: none }
+body:has(dialog[open]) #welcome-light { visibility: hidden }
+body:has(dialog[open]) #welcome-light span,
+body[data-still] #welcome-light span { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  #inside .ambient-choice { display: none }
+}
+@media (forced-colors: active), (prefers-contrast: more), print {
+  #welcome-light, #inside .ambient-choice { display: none }
 }
 h1,h2,h3,h4,h5,h6,button,input,textarea,a,select { font-family: var(--cat-font) }
 button,a,input,textarea { font: inherit; color: inherit; touch-action: manipulation }
@@ -148,6 +209,7 @@ h1 {
   content: "";
   position: absolute;
   inset: 4px 0;
+  background: var(--paper);
   border: 1px solid var(--outline);
   border-radius: inherit;
   z-index: -1;
@@ -263,6 +325,17 @@ h2 { font: var(--md-sys-typescale-headline-small); letter-spacing: -.025em; min-
 }
 .menu svg { color: var(--primary) }
 .menu span { margin-left: auto; font: var(--md-sys-typescale-body-medium); color: var(--muted); text-align: right }
+.ambient-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px;
+  min-height: 52px;
+  border-top: 1px solid var(--divider);
+  cursor: pointer;
+}
+.ambient-choice input { width: 21px; height: 21px; margin: 0 4px; padding: 0; flex: none }
 .reading-size { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; border-block: 1px solid var(--divider); padding: 10px 4px; font-weight: 500 }
 .reading-size select { font: inherit; color: var(--ink); background: var(--container); padding: 6px 12px; min-height: 48px; max-width: 100%; border: 1px solid var(--outline); border-radius: 8px }
 #zipForm { display: flex; gap: 10px; margin: 14px 0 20px; flex-wrap: wrap }
@@ -404,6 +477,10 @@ button:not(:disabled):active,a.pill:active,#starters button:active::before { box
 }
 </style></head>
 <body class="cat-page">
+<div id="welcome-light" aria-hidden="true">
+  <span class="lilac"></span><span class="sky"></span>
+  <span class="periwinkle"></span><span class="aqua"></span>
+</div>
 <header>
   <button id="brand" data-do="reset" aria-label="Cat Find, new chat"><img alt="" width="40" height="32" src="/cat-find/Cat-Find.svg">Cat Find</button>
   <nav aria-label="Chat tools">
@@ -637,6 +714,10 @@ async function copy(s){
  try{await navigator.clipboard.writeText(s);if(dlg.open){$('#status').textContent='Copied to clipboard.'}else toast('Copied to clipboard')}
  catch{modal('Select and copy','<code style="white-space:pre-line">'+e(s)+'</code>')}
 }
+const motionKey='cat-find.welcome-motion'
+let animateWelcome=true
+try{animateWelcome=localStorage.getItem(motionKey)!=='off'}catch{}
+if(!animateWelcome)document.body.setAttribute('data-still','')
 const sizes=[100,125,150,200]
 let textSize=100
 function applyTextSize(value){
@@ -653,6 +734,12 @@ try{
  if(preferred!==100&&sizes.includes(preferred))applyTextSize(preferred)
 }catch{}
 document.addEventListener('change',event=>{
+ if(event.target.id==='animate-welcome'){
+   animateWelcome=event.target.checked
+   document.body.toggleAttribute('data-still',!animateWelcome)
+   try{localStorage.setItem(motionKey,animateWelcome?'on':'off')}catch{}
+   return
+ }
  if(event.target.id!=='text-size')return
  applyTextSize(Number(event.target.value))
  try{localStorage.setItem('cat-find.text-size',String(textSize))}catch{}
@@ -664,6 +751,7 @@ function settings(){
  '<a href="/cat-find/model.html" class="menu" target="_top">'+icon('cube')+'Explore the cat in 3D</a>'+
  (motion.hidden?'':ctrl('pause',e(motion.textContent)+' character motion','menu','spin'))+
  '<a href="/projects/cat-find" class="menu" target="_top">'+icon('book')+'Read the case study</a>'+
+ '<label class="ambient-choice">Animate welcome background<input id="animate-welcome" type="checkbox"'+(animateWelcome?' checked':'')+'></label>'+
  '<label class="reading-size" for="text-size">Text size<select id="text-size">'+sizes.map(n=>'<option value="'+n+'"'+(n===textSize?' selected':'')+'>'+n+'%</option>').join('')+'</select></label>'+
  '<p>This browser demo understands book and library requests using a small set of rules. Connect the same tools to your AI assistant for open-ended questions.</p><details><summary>Sources and privacy</summary><p>Book searches may go to <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>. Leave personal information out of citations. I use US ZIP centers from Zippopotam.us and library locations from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p><p>The Texas A&amp;M example uses three campus locations and one archived print listing. Cedar Rapids links to the regional catalog. Only a library can confirm current stock, access and checkout. Saved notes stay on this device.</p></details><p>Independent project by Reid Slaughter</p>')
 }
