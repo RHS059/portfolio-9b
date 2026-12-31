@@ -1,25 +1,47 @@
-:root{
-  /* Sampled from the book, whiskers and eyes in preview.webp. */
-  --primary:#172c8c;
-  --ink:#0d1116;
-  --deep:#132646;
-  --accent:#8f302b;
-  --canvas:#d9d3de;
-  --surface:#fff;
-  --on-primary:#fff;
-  --muted:#2d3648;
-  --line:#9ba7bf;
-  --tint:#eef3ff;
-  --ring:#172c8c38;
+/* Cat Find's light Material 3 theme. The primary comes from the cat's book. */
+:root {
+  color-scheme: light;
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-on-surface: #191c20;
+  --md-sys-color-on-surface-variant: #40454d;
+  --md-sys-color-surface-container-low: #f6f8fb;
+  --md-sys-color-surface-container: #eef1f6;
+  --md-sys-color-surface-container-high: #e2e6ef;
+  --md-sys-color-surface-container-highest: #d8dfea;
+  --md-sys-color-primary: #2341ae;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e4ecff;
+  --md-sys-color-on-primary-container: #191c20;
+  --md-sys-color-outline: #747983;
+  --md-sys-color-outline-variant: #c8ced8;
+  --md-sys-color-inverse-surface: #293038;
+  --md-sys-color-inverse-on-surface: #ffffff;
+  --md-sys-color-scrim: #14171f66;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 999px;
+  --md-sys-typescale-body-large: 400 1rem/1.5 var(--cat-font);
+  --md-sys-typescale-body-medium: 400 .875rem/1.43 var(--cat-font);
+  --md-sys-typescale-label-large: 500 .875rem/1.43 var(--cat-font);
+  --md-sys-typescale-title-large: 600 1.375rem/1.27 var(--cat-font);
+  --md-sys-typescale-headline-small: 600 1.5rem/1.33 var(--cat-font);
 }
-.cat-page{color:var(--ink);accent-color:var(--primary);caret-color:var(--primary)}
-.cat-page ::selection{background:var(--primary);color:var(--on-primary)}
+.cat-page {
+  background:var(--md-sys-color-surface);
+  color:var(--md-sys-color-on-surface);
+  font:var(--md-sys-typescale-body-large);
+  accent-color:var(--md-sys-color-primary);
+  caret-color:var(--md-sys-color-primary);
+}
+.cat-page ::selection {background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.cat-page :focus-visible {outline:3px solid var(--md-sys-color-primary);outline-offset:3px}
 .cat-agent{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:2px;border-radius:30%}
-.cat-agent:active{cursor:grabbing}.cat-agent:focus-visible{outline:3px solid var(--primary)}
+.cat-agent:active{cursor:grabbing}
 .cat-agent:after{position:absolute;content:"";inset:90% 20% 2%;z-index:-1;background:radial-gradient(ellipse closest-side,#13264647,transparent)}
 .cat-agent img,.cat-agent canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cat-agent canvas{opacity:0}.cat-agent img[hidden]{display:none}
 [data-mini]{width:77px;flex:none;margin:-5px 0}[data-mini] .cat-agent{pointer-events:none}[data-mini] .cat-agent:after{display:none}
 
 .cat-agent canvas.effects{visibility:hidden;opacity:1}
 .cat-agent[data-state="dizzy"] .effects,.cat-agent[data-state="sick"] .effects{visibility:visible}
-.cat-page{background-color:var(--canvas)}
