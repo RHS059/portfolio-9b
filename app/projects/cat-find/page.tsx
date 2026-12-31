@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const sections = [
   { id: "cat-find", title: "Cat Find" },
+  { id: "decisions", title: "Design decisions" },
   { id: "question", title: "The reading list" },
   { id: "evidence", title: "Comparing libraries" },
   { id: "demo", title: "Live demo" },
@@ -36,8 +37,35 @@ export default function CatFindProject() {
             <a href="#mcp">Connect your assistant</a>
           </div>
           <ProjectFilm film="spine" />
-          <p className={styles.role}>I designed the product and the character, built the mobile web app and MCP server, and made the film.</p>
+          <p className={styles.role}>For Cat Find, I designed the experience and character, built the mobile web app and MCP server, and made the film.</p>
         </header>
+        <section id="decisions">
+          <h2 tabIndex={-1}>Where the design came from</h2>
+          <p>As a UX designer on an earlier library app, I helped define the first release for iOS and Android. I designed the search screens, from wireframes to high-fidelity mockups. Years later, I revisited three of those decisions in Cat Find, an independent prototype.</p>
+          <h3>What I asked the team to try</h3>
+          <p>We had a responsive site and a choice about where to spend our design time. I persuaded the product owner to put the site in front of people during interviews. That gave us a working search to watch before I spent time drawing new screens.</p>
+          <p>One important distinction emerged when people looked at different versions of a book. A reader could move from a list of editions to a single record and still have to work out which view they were in. I designed a consistent header that changed with the task, from searching to comparing formats to viewing one edition.</p>
+          <h3>Three decisions I carried into Cat Find</h3>
+          <div className={styles.decisions}>
+            <div>
+              <h4>Keep the edition in view</h4>
+              <p>In a conversation, the equivalent of losing a page heading is having to scroll back to remember which book you picked. I put the year and format alongside the title in the library results and the visit note.</p>
+              <div className={styles.sample}><span>Selected edition</span><strong>The Design of Everyday Things</strong><small>2013 · Print · ISBN 9780465050659</small></div>
+            </div>
+            <div>
+              <h4>Say what each number counts</h4>
+              <p>I rewrote the earlier app’s holdings copy because a reader could mistake a count of copies for a count of editions. In Cat Find, I separated the number of nearby libraries from the evidence about the book. The example below uses the campus demo.</p>
+              <div className={styles.sample}><span>Within five miles</span><strong>3 libraries nearby</strong><small>1 archived listing · Availability unknown</small></div>
+            </div>
+            <div>
+              <h4>Let readers change one constraint</h4>
+              <p>I adapted a desktop query builder for mobile, using the team’s design system to lay out advanced search controls. In Cat Find, a student can change the radius with a three-word reply. The search keeps the same edition and starting point.</p>
+              <div className={styles.sample}><span>Follow-up</span><strong>“Within one mile.”</strong><small>Same edition · Same starting point · New radius</small></div>
+            </div>
+          </div>
+          <h3>What I’d change about my process</h3>
+          <p>I waited too long to bring separate design reviews together on the earlier project. A decision on a later screen could send me back to redraw an earlier one. In Cat Find, I use one reading-list question to walk through the whole trip, right down to what someone can show a librarian.</p>
+        </section>
         <section id="question">
           <h2 tabIndex={-1}>A title leaves out the hard part.</h2>
           <p>Imagine your professor assigns a chapter from the revised edition of Don Norman’s <em>The Design of Everyday Things</em>. You have an hour between classes. Can you find the right copy before the next one?</p>
@@ -77,11 +105,11 @@ export default function CatFindProject() {
             <img src="/cat-find/preview.webp" width="512" height="512" alt="Smooth blue cat holding an open book in two floating paws" loading="lazy" />
             <figcaption>
               <h3>One character at two sizes</h3>
-              <p>I kept the navigation icon simple. In the conversation, the cat holds a book, scans the pages and looks up. I attached the paws to the book so they stay on the covers as it moves. The model uses color directly on its surfaces and weighs 392 KB.</p>
+              <p>I kept the navigation icon simple. In the conversation, the cat holds a book, scans the pages and looks up. The paws move with the book. I used vertex colors to keep the model to 392 KB. Tap the cat to spin it. Try three spins in a row.</p>
               <a href="/cat-find/model.html">Turn the model around ↗</a>
             </figcaption>
           </figure>
-          <p>On devices without WebGL, a swipe steps through sixteen renders of the same model. The search works independently of the 3D viewer.</p>
+          <p>On devices without WebGL, a swipe steps through sixteen still views of the same model. The search works independently of the 3D viewer.</p>
         </section>
         <section id="mcp">
           <h2 tabIndex={-1}>One search, two ways in.</h2>

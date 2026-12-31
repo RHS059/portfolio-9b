@@ -2,58 +2,58 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Cat Find · Your library assistant</title>
-<meta name="theme-color" content="#f7faff">
+<meta name="theme-color" content="#2a0e16">
 <meta name="description" content="Find the edition on your reading list and check libraries within five miles. An independent project by Reid Slaughter.">
 <link rel="canonical" href="https://www.reidhslaughter.com/apps/cat-find">
 <link rel="icon" href="/cat-find/Cat-Find.svg">
 <link rel="stylesheet" href="/cat-find/fonts.css"><link rel="stylesheet" href="/cat-find/agent.css">
-<style>:root{--ink:#132141;--muted:#566683;--blue:#145cb2;--line:#d9e3f1;--white:#fff;--font:var(--cat-font);--width:740px;--gutter:clamp(16px,4vw,44px)}
+<style>:root{--ink:#2a0e16;--muted:#655159;--line:#e0d3d7;--white:#fff;--font:var(--cat-font);--width:740px;--gutter:clamp(16px,4vw,44px)}
 *{box-sizing:border-box}
 [hidden],#motion{display:none!important}
 body,h1,h2,h3,p{margin:0}
-html{background:#f7faff;color:var(--ink)}
-body{font:400 16px/1.5 var(--font);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse 55% 53% at 50% 42%,#e1f2ff 0%,#e8f4ffab 50%,transparent 100%),linear-gradient(173deg,#f7faff,#f9fbff 76%,#fff);-webkit-font-smoothing:antialiased}
-body.started{background:linear-gradient(#f7fbff,#fcfdff 24%)}
+html{background:#f9f5f4;color:var(--ink)}
+body{font:400 16px/1.5 var(--font);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.started{background:linear-gradient(#f8f2ee,#fcf9f7 24%)}
 h1,h2,h3,h4,h5,h6,button,input,textarea,a,select{font-family:var(--font)}
 button,a,input,textarea{color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation}
-a{color:var(--blue);text-underline-offset:4px}
+a{color:var(--ember);text-underline-offset:4px}
 button{display:inline-flex;align-items:center;justify-content:center;text-align:left;background:none;cursor:pointer;gap:8px;border:0;padding:0;min-height:44px}
 button:disabled{cursor:default}button:active:not(:disabled){transform:scale(.98)}
-:focus-visible{outline:3px solid #4281cc;outline-offset:3px}
+:focus-visible{outline:3px solid #832625;outline-offset:3px}
 svg{width:20px;height:20px;flex:none;display:block}
 header,nav,.tools,.sheet-top,#foot,#starters,.actions,.row{display:flex;align-items:center}
 header{justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 10px;flex-shrink:0}
 #brand{font-size:24px;font-weight:700;letter-spacing:-.038em;gap:8px}
 #brand img{display:block;width:43px;height:auto}
-nav{gap:5px}.icon{width:44px;border-radius:50%;color:#334969;position:relative}.icon svg{width:21px;height:21px}
-#shelf.full:after{content:"";position:absolute;top:9px;right:10px;background:#218fe0;width:7px;height:7px;border-radius:50%;border:2px solid white}
+nav{gap:5px}.icon{width:44px;border-radius:50%;color:#482637;position:relative}.icon svg{width:21px;height:21px}
+#shelf.full:after{content:"";position:absolute;top:9px;right:10px;background:#da7857;width:7px;height:7px;border-radius:50%;border:2px solid white}
 main{width:100%;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0 var(--gutter);overscroll-behavior:contain}
 #welcome{margin-top:auto;text-align:center;flex-shrink:0}
 #portrait{width:clamp(168px,27svh,272px);margin:0 auto -4px;aspect-ratio:1}
 h1{font-size:clamp(32px,3.6vw,53px);letter-spacing:-.037em;line-height:1.1;font-weight:600;text-wrap:balance}
 #dock{width:min(100%,var(--width));margin:32px auto auto;flex:none;padding-bottom:max(25px,5vh)}
-#compose{background:white;box-shadow:0 12px 32px -13px #31589934,0 3px 6px #28436907;border:1px solid #d4e1f0;border-radius:28px;padding:18px 17px 13px;transition:border-color .2s,box-shadow .2s}
-#compose:focus-within{border-color:#8bb4e9;box-shadow:0 0 0 3px #82bfff29,0 13px 38px -12px #3158992a}
+#compose{background:white;box-shadow:0 12px 32px -13px #2a0e1642,0 3px 6px #2a0e160d;border:1px solid #d9cacf;border-radius:28px;padding:18px 17px 13px;transition:border-color .2s,box-shadow .2s}
+#compose:focus-within{border-color:#8f302b;box-shadow:0 0 0 3px #8f302b23,0 13px 38px -12px #2a0e163a}
 #q{width:100%;resize:none;display:block;padding:1px 5px 6px;min-height:63px;max-height:136px;font-size:18px;line-height:1.42;outline:none;border:0;letter-spacing:-.008em;background:none;overflow:auto;touch-action:auto}
-#q::placeholder{opacity:1;color:#687996}
+#q::placeholder{opacity:1;color:#715d65}
 .tools{gap:5px;justify-content:flex-start}
-.tools button{font-size:14px;font-weight:500;letter-spacing:-.005em;color:#405673;padding:0 10px;border-radius:16px;white-space:nowrap}
+.tools button{font-size:14px;font-weight:500;letter-spacing:-.005em;color:#553540;padding:0 10px;border-radius:16px;white-space:nowrap}
 .tools svg{width:17px;height:17px}.tools button:first-child{margin-left:-4px;min-width:0;max-width:62%}
 #where span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tools #send,.tools #stop{background:var(--ink);color:white;margin-left:auto;padding:0;width:44px;height:44px;border-radius:50%;flex:none}
-.tools #send:disabled{background:#e6effa;color:#6f87a5}
+.tools #send:disabled{background:#e6dce0;color:#795f68}
 .tools #send svg,.tools #stop svg{width:23px;height:23px}
 #starters{margin:21px auto 0;gap:10px;justify-content:center;flex-wrap:wrap}
-#starters button,.pill{font-size:14px;line-height:1.3;font-weight:500;padding:9px 16px;border:1px solid var(--line);background:#ffffffc9;border-radius:24px;color:#304562;letter-spacing:-.005em}
-#starters svg{width:17px;height:17px;color:#38689c}
+#starters button,.pill{font-size:14px;line-height:1.3;font-weight:500;padding:9px 16px;border:1px solid var(--line);background:#ffffffa6;border-radius:24px;color:#2a0e16;letter-spacing:-.005em}
+#starters svg{width:17px;height:17px;color:#862c29}
 #foot{justify-content:center;gap:10px;color:var(--muted);font-size:13px;margin-top:18px}
 .started #chat{overflow:hidden}
 .started #dock{margin:0 auto;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
 .started #compose{padding:13px 14px 10px;border-radius:23px}
 .started #q{min-height:36px;height:36px;font-size:16px}
 .started #foot,.started #starters,.started #welcome{display:none}
-#history{flex:1;overflow:auto;overscroll-behavior:contain;width:min(calc(var(--width) + 24px),100% + 24px);min-height:0;padding:12px 12px 15px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#c7d8ee transparent}
-.me{width:fit-content;margin:16px 0 28px auto;padding:12px 17px;max-width:83%;background:#e6f0ff;border-radius:22px 22px 5px 22px;overflow-wrap:anywhere;white-space:pre-line}
+#history{flex:1;overflow:auto;overscroll-behavior:contain;width:min(calc(var(--width) + 24px),100% + 24px);min-height:0;padding:12px 12px 15px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#cbbac2 transparent}
+.me{width:fit-content;margin:16px 0 28px auto;padding:12px 17px;max-width:83%;background:#e8e2eb;border-radius:22px 22px 5px 22px;overflow-wrap:anywhere;white-space:pre-line}
 .turn{position:relative;display:grid;grid-template-columns:53px minmax(0,1fr);gap:11px;margin:0 0 26px;align-items:start;letter-spacing:-.005em}
 .turn .speech{margin-top:10px;min-width:0;overflow-wrap:anywhere}
 .turn .avatar{width:53px;height:53px;position:relative}
@@ -63,33 +63,33 @@ h1{font-size:clamp(32px,3.6vw,53px);letter-spacing:-.037em;line-height:1.1;font-
 @keyframes breathe{to{opacity:0}}
 .actions{gap:9px;flex-wrap:wrap;margin-top:13px}
 button.pill,a.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;min-height:44px}
-.pill svg{width:17px;height:17px}.pill.solid{color:#fff;background:#18376a;border-color:#18376a}
+.pill svg{width:17px;height:17px}.pill.solid{color:#fff;background:#8f302b;border-color:#8f302b}
 .row,.card,.item{border:1px solid var(--line);border-radius:19px;background:#fff;text-align:left;width:100%;padding:15px;margin-top:12px;gap:12px}
 .row{justify-content:space-between}.row b,.row span,.row small,.item span,.card span{display:block}
 .row b,.item b,h3{font-size:17px;line-height:1.3;letter-spacing:-.024em;font-weight:600}
 small,.fine,.item span,.card span{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
 .fine{display:block;margin-top:14px}.row .dist{white-space:nowrap;font-weight:500;font-size:14px}
-.row.hit{background:#eff9f6;border-color:#b4dfd0}.row.hit small{color:#07614c}
+.row.hit{background:#e6f2f2;border-color:#8cbac4}.row.hit small{color:#215059}
 .card p{font-size:15px}.card h3{margin-bottom:8px}
-summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--blue);padding:8px 0}
-dialog{border:1px solid var(--line);padding:20px 24px 27px;border-radius:26px;max-height:86dvh;color:var(--ink);width:min(94%,455px);background:white;box-shadow:0 25px 90px #17274e22}
-dialog::backdrop{background:#152a4747;backdrop-filter:blur(4px)}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ember);padding:8px 0}
+dialog{border:1px solid var(--line);padding:20px 24px 27px;border-radius:26px;max-height:86dvh;color:var(--ink);width:min(94%,455px);background:white;box-shadow:0 25px 90px #2a0e1622}
+dialog::backdrop{background:#2a0e165e;backdrop-filter:blur(4px)}
 .sheet-top{justify-content:space-between;margin-bottom:12px}
 h2{font-size:26px;letter-spacing:-.035em;line-height:1.12;font-weight:600}
-#inside{font-size:15px}#inside p{margin:10px 0 14px;color:#425572}#inside a.pill{margin:2px 0 5px}
-.menu{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:13px;min-height:51px;padding:10px 6px;text-decoration:none;border-top:1px solid #e5ebf5;font-weight:500;color:var(--ink)}
-.menu svg{color:#3263a1}.menu span{margin-left:auto;color:var(--muted);font-size:13px}
+#inside{font-size:15px}#inside p{margin:10px 0 14px;color:#654752}#inside a.pill{margin:2px 0 5px}
+.menu{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:13px;min-height:51px;padding:10px 6px;text-decoration:none;border-top:1px solid #e6dce0;font-weight:500;color:var(--ink)}
+.menu svg{color:#8f302b}.menu span{margin-left:auto;color:var(--muted);font-size:13px}
 #zipForm{display:flex;gap:12px;margin:14px 0 20px}
-input,code{font:inherit;padding:12px;border:1px solid var(--line);background:#f7faff;display:block;border-radius:12px;width:100%;overflow-wrap:anywhere;font-size:16px;min-width:0}
+input,code{font:inherit;padding:12px;border:1px solid var(--line);background:#f9f5f4;display:block;border-radius:12px;width:100%;overflow-wrap:anywhere;font-size:16px;min-width:0}
 code{user-select:all;font-size:14px}
-#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:white;background:#132141;border-radius:35px;pointer-events:none;font-size:14px;max-width:90%;padding:12px 19px;text-align:center}#notice:empty{display:none}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:white;background:#2a0e16;border-radius:35px;pointer-events:none;font-size:14px;max-width:90%;padding:12px 19px;text-align:center}#notice:empty{display:none}
 @media(hover:hover){
-.icon:hover,.tools button:not([disabled]):hover,.menu:hover{background:#e8f0fa}
-#starters button:hover,.row:hover,.pill:not(.solid):hover{border-color:#9fbce0;background:#f0f7ff}
-.pill.solid:hover,.tools #send:enabled:hover{background:#245594}
-#foot button:hover{color:var(--blue);text-decoration:underline}}
+.icon:hover,.tools button:not([disabled]):hover,.menu:hover{background:#efdee0}
+#starters button:hover,.row:hover,.pill:not(.solid):hover{border-color:#bb866c;background:#fff6ed}
+.pill.solid:hover,.tools #send:enabled:hover{background:#682027}
+#foot button:hover{color:var(--ember);text-decoration:underline}}
 @media(max-width:620px){
-body{background:radial-gradient(ellipse 95% 54% at 50% 34%,#e0f2ff,transparent),linear-gradient(#f5faff,#fff);font-size:16px}
+body{font-size:16px}
 header{padding:calc(6px + env(safe-area-inset-top)) 12px 6px 16px}
 #brand{font-size:21px;gap:6px}#brand img{width:35px}nav{gap:0}.icon{width:41px}
 #portrait{width:clamp(144px,28svh,232px)}
@@ -121,8 +121,29 @@ dialog{padding:14px 18px 23px}
 }
 @media(max-width:345px){#starters button{padding:7px;gap:4px}#starters svg{width:14px}#starters{gap:5px}}
 @media(max-width:310px){#starters button [data-icon]{display:none}}
+
+body:not(.started) header,body:not(.started) .icon{color:#fff8f2}
+body:not(.started) header :focus-visible{outline-color:white}
+body:not(.started) .icon:hover{background:#ffffff20}
+#brand img{filter:drop-shadow(0 1px 3px #2a0e1633)}
+body:not(.started) #compose{background:#fffdfbfa;border-color:#fffaf5;box-shadow:0 13px 38px -14px #36112549,0 2px 3px #3816270a}
+body:not(.started) #compose:focus-within{border-color:var(--ember);box-shadow:0 0 0 3px #fff6,0 15px 38px -14px #36112549}
+body:not(.started) #starters button{background:#fffaf0bf;border-color:#fff9ec99;box-shadow:0 2px 5px #3615210a;font-weight:500}
+body:not(.started) #starters button:hover{background:#fffdf8}
+#foot{color:#4b303b}
+#send:enabled,.tools #stop{background:var(--ember)}
+#q:focus{outline:none}
+#portrait{margin-bottom:3px}
+body.started{background:linear-gradient(#f8f1ef 0%,#fcfaf9 18%,#fcfaf9 85%,#ece7ee)}
+.started header{border-bottom:1px solid #3c172008}
+@media(min-width:621px){#welcome h1{font-size:clamp(34px,3.5vw,52px)}#portrait{width:clamp(164px,29svh,320px)}}
+@media(max-height:560px){.ember-sky:not(.started):before{background:linear-gradient(var(--plum),var(--ember) 15%,#d9b4a3 40%,var(--mist) 72%,var(--lilac))}#portrait{width:112px}}
+/* Selected edition */
+.edition-summary{margin:14px 0 12px;border-left:3px solid var(--clay);padding-left:12px;line-height:1.3}
+.edition-summary small,.card small,.edition-summary span{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+.edition-summary span{color:var(--ember);font-size:14px}
 </style></head>
-<body>
+<body class="ember-sky">
 <header>
   <button id="brand" data-do="reset" aria-label="Cat Find, new chat"><img alt="" width="40" height="32" src="/cat-find/Cat-Find.svg">Cat Find</button>
   <nav>
@@ -291,6 +312,8 @@ function locatePrompt(){
  reply('<p>Where should I start? Send a US ZIP code or pick a location.</p><div class="actions">'+ctrl('place','Choose location','pill solid','pin')+ctrl('tamu','Texas A&amp;M')+ctrl('cedar','Cedar Rapids')+'</div>')
 }
 const details=b=>[b.author,b.year,b.edition,b.format].filter(Boolean).map(e).join(' · ')
+const editionLine=b=>[b.year,b.format,b.isbn?'ISBN '+b.isbn:''].filter(Boolean).join(' · ')
+const chosenBook=b=>'<strong>'+e(b.title)+'</strong>'+(editionLine(b)?'<small>'+e(editionLine(b))+'</small>':'')
 function search(query){
  book=branch=results=null;awaitPlace=false;mode='search';editions=[]
  run('Checking the title and edition',()=>call('search_editions',{query}),d=>{
@@ -323,11 +346,13 @@ function showLibraries(data){
  const b=book,rows=data.libraries.filter(x=>x.within?x.within.includes(radius):x.miles<=radius)
  const n=rows.length,match=rows.find(x=>x.record)
  const intro=!n?'I couldn’t find a library in that area. Try changing the distance or starting point.':!b?'Choose a library to get directions or share a book title to check its catalog.':match?'I found an archived listing at <strong>'+e(match.name)+'</strong>. Check the catalog before you leave.':'I can show you nearby libraries. I couldn’t confirm a copy of this book.'
+ const count=rows.filter(x=>x.record).length
+ const summary=b?'<div class="edition-summary">'+chosenBook(b)+(n?'<span>'+n+' '+(n===1?'library':'libraries')+' nearby'+(count?' · '+count+' archived listing'+(count===1?'':'s')+' · Availability unknown':'')+'</span>':'')+'</div>':''
  const row=p=>act(`<span><b>${e(p.name)}</b><small>${!b?'Directions and website':p.record?'Archived listing · Check availability':p.catalog?'Search its catalog':'No verified item record'}</small></span><span class="dist">${p.miles.toFixed(2)} mi</span>`,()=>{user('Show me '+p.name+'.');book=b;results=data;visit(p)},'row'+(b&&p.record?' hit':''))
- reply(`<p>${intro}</p><span class="fine">${e(data.origin)} · ${radius} mi radius</span>${rows.slice(0,5).map(row).join('')}${n>5?'<details><summary>Show '+(n-5)+' more</summary>'+rows.slice(5).map(row).join('')+'</details>':''}<span class="fine">${e(data.coverage)} Distances are straight-line estimates.</span><div class="actions">${match&&b?act('Show the call number',()=>{user('What’s the call number?');book=b;results=data;visit(match)},'pill solid'):''}${ctrl('place','Change location','pill','pin')}</div>`)
+ reply(`<p>${intro}</p>${summary}<span class="fine">${e(data.origin)} · ${radius} mi radius</span>${rows.slice(0,5).map(row).join('')}${n>5?'<details><summary>Show '+(n-5)+' more</summary>'+rows.slice(5).map(row).join('')+'</details>':''}<span class="fine">${e(data.coverage)} Distances are straight-line estimates.</span><div class="actions">${match&&b?act('Show the call number',()=>{user('What’s the call number?');book=b;results=data;visit(match)},'pill solid'):''}${ctrl('place','Change location','pill','pin')}</div>`)
 }
 function key(b,p){return [b?.isbn||b?.title,p.site].join('|')}
-function note(b,p){return [b?.title,b?.author,b?.year,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,b?'Availability unknown. Check before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
+function note(b,p){return [b?.title,b?.author,b?.year,b?.format,b?.isbn,p.name,b?p.holdings:'',p.location,p.callNumber,b?'Availability unknown. Check before visiting.':'',b?p.record||p.catalog||p.site:p.site,p.map].filter(Boolean).join('\n')}
 function visit(p,closest=false){
  branch=p;mode='visit'
  const b=book
@@ -340,7 +365,7 @@ function visit(p,closest=false){
    el.innerHTML=icon('save')+(had?'Save visit note':'Remove note');update()
    try{localStorage.setItem(storage,JSON.stringify(saved));toast(had?'Note removed':'Visit note saved on this device')}catch{toast('Changes apply to this tab only')}
  },'pill','save'):''
- reply(`<p>${lead}${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+e(b.title)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
+ reply(`<p>${lead}${info}</p><div class="card"><h3>${e(p.name)}</h3>${b?'<p>'+chosenBook(b)+'</p>':''}${p.record&&b?'<span>'+e(p.location)+'</span><strong>'+e(p.callNumber)+'</strong>':''}<div class="actions">${options}</div></div><div class="actions">${save}${act('Copy note',()=>copy(note(b,p)),'pill','copy')}</div>`)
 }
 const emptyHint=typeof matchMedia==='function'&&matchMedia('(max-width: 620px)').matches?'Ask for a book or paste a citation…':'Ask about a book, paste a citation or enter an ISBN…';box.placeholder=emptyHint
 async function copy(s){
