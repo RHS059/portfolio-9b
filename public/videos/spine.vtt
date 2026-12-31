@@ -1,31 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.180
+00:00:00.000 --> 00:00:04.250
 [Instrumental music]
-My class needs the 2013 edition.
-Where can I find it nearby?
+Who has Project Hail Mary within
+50 miles of Cedar Rapids, Iowa?
 
-00:00:04.180 --> 00:00:08.670
-I built Cat Find, an MCP server for library search.
-Find a print copy of The Design of Everyday Things
-within five miles of campus.
+00:00:04.250 --> 00:00:08.500
+Cat Find’s AI reads the question.
+The app uses the title, city and radius.
 
-00:00:08.670 --> 00:00:13.000
-Your assistant checks the ISBN, then searches nearby.
-9780465050659
+00:00:08.500 --> 00:00:12.650
+I connected three live catalogs.
+Six branches reported print copies.
 
-00:00:13.000 --> 00:00:17.290
-The closest library has no confirmed match.
-Cushing Memorial, 0.35 miles.
+00:00:12.650 --> 00:00:15.300
+10 available copies at 4 branches.
+Dec 31, 2026 at 10:43 AM CST.
 
-00:00:17.290 --> 00:00:22.000
-Evans has an archived catalog match.
-Evans Library & Annex, 0.38 miles.
+00:00:15.300 --> 00:00:17.800
+Downtown 2, Busse 4, Hiawatha 1
+and North Liberty 3.
 
-00:00:22.000 --> 00:00:26.360
-Check availability before you go.
-Call number TS171.4 .N67 2013. Current stock unknown.
+00:00:17.800 --> 00:00:21.800
+Marion had 0 of 6 available.
+Downtown had 2 of 9 in that edition.
 
-00:00:26.360 --> 00:00:30.000
+00:00:21.800 --> 00:00:26.400
+“Which is closest?” Downtown Library.
+Save the call number SCI FI WEIR.
+
+00:00:26.400 --> 00:00:30.000
 Cat Find. Designed and built by Reid Slaughter.
 reidhslaughter.com/apps/cat-find

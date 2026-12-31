@@ -52,7 +52,7 @@ const projects: Project[] = [
     date: "2026",
     role: "Product Designer & Design Engineer",
     business: "Independent project · Library search",
-    outcome: "I built a book search agent that checks live catalogs at six Iowa branches within a 50-mile search radius.",
+    outcome: "I built an AI library assistant that found 10 available copies of Project Hail Mary within 50 miles of Cedar Rapids.",
     tools: ["Google Flow", "ChatGPT Codex"],
     href: "/projects/cat-find",
     demo: "/apps/cat-find",
